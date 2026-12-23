@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "xcrxhWuW89M=",
+  "success": true,
+  "projectFilePath": "D:\\BODH.HRMS\\BODH.HRMS.API\\EaSa.HRMS.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\hp\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.16\\microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
+    "C:\\Users\\hp\\.nuget\\packages\\microsoft.openapi\\2.13.0\\microsoft.openapi.2.13.0.nupkg.sha512"
+  ],
+  "logs": []
+}

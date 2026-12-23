@@ -1,0 +1,12 @@
+salaru=ycomponent - basic hrx , allowances'
+slarystructure 
+paygrade   salarygrades
+payrollcycle monthly,weeklypayroll
+taxRegime  
+Deductionmaster
+Allowancemaster
+bonustype
+reimbursemnttype
+loantype
+staturayc --pf,esi, other contrunbusons
+payrollpoilicy  --payrollcalcualtion policy

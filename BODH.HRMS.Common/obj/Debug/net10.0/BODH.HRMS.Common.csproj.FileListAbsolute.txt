@@ -1,0 +1,12 @@
+D:\BODH.HRMS\BODH.HRMS.Common\bin\Debug\net10.0\BODH.HRMS.Common.deps.json
+D:\BODH.HRMS\BODH.HRMS.Common\bin\Debug\net10.0\BODH.HRMS.Common.dll
+D:\BODH.HRMS\BODH.HRMS.Common\bin\Debug\net10.0\BODH.HRMS.Common.pdb
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.GeneratedMSBuildEditorConfig.editorconfig
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.AssemblyInfoInputs.cache
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.AssemblyInfo.cs
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.csproj.CoreCompileInputs.cache
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.dll
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\refint\BODH.HRMS.Common.dll
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRMS.Common.pdb
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\ref\BODH.HRMS.Common.dll
+D:\BODH.HRMS\BODH.HRMS.Common\obj\Debug\net10.0\BODH.HRM.FD7671CD.Up2Date

@@ -1,0 +1,12 @@
+D:\BODH.HRMS\BODH.HRMS.DataLayer\bin\Debug\net10.0\BODH.HRMS.DataLayer.deps.json
+D:\BODH.HRMS\BODH.HRMS.DataLayer\bin\Debug\net10.0\BODH.HRMS.DataLayer.dll
+D:\BODH.HRMS\BODH.HRMS.DataLayer\bin\Debug\net10.0\BODH.HRMS.DataLayer.pdb
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.GeneratedMSBuildEditorConfig.editorconfig
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.AssemblyInfoInputs.cache
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.AssemblyInfo.cs
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.csproj.CoreCompileInputs.cache
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.dll
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\refint\BODH.HRMS.DataLayer.dll
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRMS.DataLayer.pdb
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\ref\BODH.HRMS.DataLayer.dll
+D:\BODH.HRMS\BODH.HRMS.DataLayer\obj\Debug\net10.0\BODH.HRM.33BDD736.Up2Date
