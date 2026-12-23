@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EaSa.HRMS.Common")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+454bdeb282b965a11e7e02e7e86ea93392ae188c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e200973ae1330dde5ee2d861ffccd5f0931db12")]
 [assembly: System.Reflection.AssemblyProductAttribute("EaSa.HRMS.Common")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EaSa.HRMS.Common")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
