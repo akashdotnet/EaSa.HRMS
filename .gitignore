@@ -26,3 +26,15 @@ bld/
 *.snupkg
 packages/
 .vscode/
+
+# Match .vs folder, .vs files, and contents at any depth
+**/.vs/
+**/.vs
+*.vsidx
+*.suo
+*.user
+
+# Match obj and bin folders (any casing) at any depth
+**/[Oo]bj/
+**/[Bb]in/
+
