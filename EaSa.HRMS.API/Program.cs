@@ -1,10 +1,18 @@
+using EaSa.HRMS.DataLayer.Implementation;
+using EaSa.HRMS.DataLayer.Interface;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var hrmsConnectionString = builder.Configuration.GetConnectionString("HRMS");
+if (string.IsNullOrWhiteSpace(hrmsConnectionString))
+{
+    throw new InvalidOperationException("Connection string 'HRMS' is not configured.");
+}
 
+builder.Services.AddScoped<IEmployeeRepository>(_ => new EmployeeRepository(hrmsConnectionString));
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -12,6 +20,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

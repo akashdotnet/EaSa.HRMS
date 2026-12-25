@@ -1,5 +1,5 @@
 ﻿namespace EaSa.HRMS.Common.Model.V1.Entity;
 
-public class EmployeeDetails
+public class AttendanceDetails
 {
 }
