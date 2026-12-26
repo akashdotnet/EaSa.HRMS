@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace EaSa.HRMS.API.Models;
+namespace EaSa.HRMS.DataLayer.EF.Models;
 
 public partial class EaSaHRMSContext : DbContext
 {

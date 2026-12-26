@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace EaSa.HRMS.API.Models
+namespace EaSa.HRMS.DataLayer.EF.Models
 {
-    public partial class usp_Employee_GetByIdResult
+    public partial class usp_Employee_ListResult
     {
         public int EmployeeId { get; set; }
         public int CompanyId { get; set; }

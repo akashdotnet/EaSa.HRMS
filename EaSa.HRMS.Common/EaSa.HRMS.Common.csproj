@@ -11,7 +11,6 @@
     <Folder Include="Implementation\" />
     <Folder Include="Helper\" />
     <Folder Include="Model\V1\Enum\" />
-    <Folder Include="Model\V1\Response\" />
   </ItemGroup>
 
 </Project>

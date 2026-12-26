@@ -10,7 +10,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace EaSa.HRMS.API.Models
+namespace EaSa.HRMS.DataLayer.EF.Models
 {
     public static class DbContextExtensions
     {

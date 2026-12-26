@@ -1,6 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="todo.txt" />
+  </Folder>
   <Project Path="EaSa.HRMS.API/EaSa.HRMS.API.csproj" />
-  <Project Path="EaSa.HRMS.BusinessLayer/EaSa.HRMS.BusinessLayer.csproj" />
   <Project Path="EaSa.HRMS.Common/EaSa.HRMS.Common.csproj" />
   <Project Path="EaSa.HRMS.DataLayer/EaSa.HRMS.DataLayer.csproj" />
 </Solution>
