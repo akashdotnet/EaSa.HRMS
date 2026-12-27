@@ -15,6 +15,7 @@ public static class ApiRouteCatalogue
         ("GET", "dashboard/recruitment-trends"),
         ("GET", "dashboard/job-status"),
         ("GET", "dashboard/application-funnel"),
+        ("GET", "dashboard/recent-applications"),
         ("GET", "dashboard/recruiter-performance"),
         ("GET", "dashboard/upcoming-interviews"),
 
@@ -204,6 +205,7 @@ public static class ApiRouteCatalogue
         ("GET", "dashboard/recruitment-trends"),
         ("GET", "dashboard/job-status"),
         ("GET", "dashboard/application-funnel"),
+        ("GET", "dashboard/recent-applications"),
         ("GET", "dashboard/recruiter-performance"),
         ("GET", "dashboard/upcoming-interviews"),
         ("GET", "companies"),

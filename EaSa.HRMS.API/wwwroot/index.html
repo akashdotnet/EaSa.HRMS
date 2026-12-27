@@ -1,0 +1,367 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Recruitment Workspace | BODH HRMS</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#202536;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#7b8192;--line:#e9eaf0;--purple:#6658d3;--purple-soft:#f0efff;--surface:#fff;--green:#159b72;--orange:#df8c36;--shadow:0 8px 28px #25294a0a}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+    aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:750;letter-spacing:-.3px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#8173ee,#5145ba);display:grid;place-items:center;color:#fff;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px;letter-spacing:.2px}.nav-label{padding:14px 10px 7px;color:#a0a4b2;font-size:10px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#6e7485;text-align:left;padding:10px;border-radius:9px;font-size:13px;margin:2px 0}.nav-item:hover{background:#f6f5ff;color:var(--purple)}.nav-item.active{background:var(--purple-soft);color:var(--purple);font-weight:650}.nav-icon{width:19px;text-align:center;font-size:15px}.nav-count{margin-left:auto;font-size:10px;background:#f0f1f5;padding:3px 7px;border-radius:10px;color:#73798a}.side-footer{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:11px;line-height:1.6}
+    main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;position:sticky;top:0;z-index:2}.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb strong{color:#282d3c}.top-actions{display:flex;align-items:center;gap:13px}.icon-button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#676d7d}.avatar{width:35px;height:35px;background:#e8e6ff;color:var(--purple);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}.content{max-width:1420px;margin:0 auto;padding:31px 36px 50px}.heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:23px}.eyebrow{color:var(--purple);font-size:11px;font-weight:750;letter-spacing:1px;text-transform:uppercase}.heading-row h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 6px}.subtitle{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 13px;color:#53596a;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.btn-primary{background:var(--purple);color:white;border-color:var(--purple)}.btn:hover{filter:brightness(.98)}
+    .banner{border:1px solid #e8e6ff;background:linear-gradient(110deg,#f1f0ff,#fff);border-radius:12px;padding:14px 17px;display:flex;align-items:center;gap:12px;color:#626780;font-size:12px;margin-bottom:20px}.banner-icon{width:30px;height:30px;display:grid;place-items:center;background:#fff;border-radius:9px;color:var(--purple);font-weight:800}.banner strong{color:#36324f}.banner a{color:var(--purple);font-weight:650;text-decoration:none;margin-left:auto;white-space:nowrap}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:17px 18px;min-height:116px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:#f0efff;color:var(--purple)}.stat-value{font-size:25px;font-weight:700;letter-spacing:-.7px;margin:11px 0 4px;color:#24293a}.stat-note{font-size:10px;color:#a0a4b2}.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:18px}.panel{padding:18px 19px;min-height:262px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.panel h2{font-size:14px;margin:0;color:#2e3343}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}.select{border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:#666c7c;background:#fff;font-size:11px}.chart-empty{height:174px;display:grid;place-items:center;text-align:center;color:#a1a5b2;font-size:11px;position:relative}.chart-empty:before{content:"";position:absolute;left:7px;right:7px;top:32px;bottom:25px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 38px,#f0f1f5 39px,#f0f1f5 40px);border-bottom:1px solid #edeef3}.chart-empty span{position:relative;background:#fff;padding:9px 12px}.funnel{display:grid;gap:10px;padding-top:12px}.funnel-row{display:grid;grid-template-columns:74px 1fr 24px;gap:10px;align-items:center;font-size:11px;color:#777d8c}.bar{height:8px;background:#f1f0ff;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:#8377e8;width:0}.funnel-row b{font-weight:600;text-align:right;color:#4a5060}
+    .lower-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.table-wrap{overflow:auto;margin-top:15px}.table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.table th{font-size:10px;color:#9a9eab;font-weight:650;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{padding:12px 8px;border-bottom:1px solid #f2f2f5;color:#8e93a1;font-size:11px}.empty-row{text-align:center!important;padding:34px 10px!important}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card{padding:17px;transition:transform .15s,border-color .15s;cursor:pointer}.module-card:hover{transform:translateY(-2px);border-color:#d6d2ff}.module-card-head{display:flex;align-items:center;gap:11px}.module-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#f1f0ff;color:var(--purple);font-size:17px}.module-card h3{font-size:13px;margin:0}.module-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0}.module-link{font-size:10px;color:var(--purple);font-weight:650}.route-list{display:grid;gap:9px;margin-top:18px}.route{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:11px}.method{font-size:9px;font-weight:750;color:var(--green);background:#eaf8f3;border-radius:5px;padding:4px 6px;text-align:center}.route code{color:#505669}.route small{color:#a0a4b2}.hidden{display:none!important}
+    .trend-chart{height:190px;margin-top:7px}.trend-chart svg{width:100%;height:100%;overflow:visible}.trend-chart text{font-family:inherit;font-size:10px;fill:#969bab}.trend-chart .gridline{stroke:#eeeef3;stroke-width:1}.trend-chart .area{fill:url(#trendFill)}.trend-chart .line-apps{fill:none;stroke:#695bd5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.trend-chart .line-hires{fill:none;stroke:#36b58a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.trend-chart .dot-apps{fill:#fff;stroke:#695bd5;stroke-width:2.5}.trend-chart .dot-hires{fill:#fff;stroke:#36b58a;stroke-width:2.5}.chart-legend{display:flex;gap:15px;align-items:center;font-size:10px;color:#858a99;margin:4px 0 0 39px}.legend-dot{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px;background:#695bd5}.legend-dot.green{background:#36b58a}.funnel-row .bar i{display:block;height:100%;border-radius:10px;background:#8377e8;transition:width .3s}.stat-change{color:#159b72;font-weight:650}.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:#eaf8f3;color:#159b72}.badge.interview{background:#f0efff;color:#6658d3}.badge.review{background:#fff4e8;color:#ba7626}.status-banner{padding:10px 13px;border-radius:9px;font-size:12px;margin-bottom:15px}.status-banner.error{background:#fff0f0;color:#a63b3b;border:1px solid #f5d4d4}.status-banner.info{background:#f0efff;color:#5148a8;border:1px solid #e5e2ff}.status-banner.success{background:#eaf8f3;color:#167653;border:1px solid #d5f0e5}.login-overlay{position:fixed;inset:0;background:#17172c66;z-index:10;display:grid;place-items:center;padding:18px}.login-card{width:min(420px,100%);padding:26px}.login-card h2{margin:0 0 7px}.login-card p{color:var(--muted);font-size:12px;line-height:1.6}.login-card label{display:block;font-size:11px;font-weight:650;margin:14px 0 6px}.login-card input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}.login-card .btn{margin-top:16px;justify-content:center;width:100%}.login-error{min-height:18px;color:#ad3d3d;font-size:11px;margin-top:9px}.dashboard-loading{opacity:.55;pointer-events:none}.table strong{color:#343949}.dashboard-grid.secondary{grid-template-columns:1fr 1fr}.bars-list{display:grid;gap:12px;margin-top:17px}.data-bar-row{display:grid;grid-template-columns:minmax(76px,1fr) 3fr 30px;align-items:center;gap:10px;color:#727888;font-size:11px}.data-bar{height:8px;background:#f0eff6;border-radius:8px;overflow:hidden}.data-bar i{display:block;height:100%;background:#8275e2;border-radius:8px}.performance-row{display:grid;grid-template-columns:1fr 2fr 44px;gap:9px;align-items:center;font-size:11px;color:#6f7585;margin:12px 0}.performance-bar{height:7px;background:#f0eff6;border-radius:8px;overflow:hidden}.performance-bar i{display:block;height:100%;background:#42b28a;border-radius:8px}.table-empty{color:#9a9eab;text-align:center;padding:25px 8px!important}
+
+    @media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:26px 22px}.topbar{padding:0 22px}}
+    @media(max-width:720px){.app{display:block}aside{position:fixed;z-index:4;left:0;top:0;width:252px;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.topbar{height:62px;padding:0 15px}.content{padding:22px 15px}.heading-row{display:block}.actions{margin-top:15px}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px;min-height:105px}.stat-value{font-size:22px}.banner{align-items:flex-start}.banner a{margin-left:0}.top-actions{gap:7px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand"><div class="brand-mark">B</div><div>BODH HRMS<small>RECRUITMENT WORKSPACE</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <button class="nav-item active" data-page="dashboard"><span class="nav-icon">â–¦</span>Dashboard</button>
+    <div class="nav-label">Recruitment</div>
+    <button class="nav-item" data-page="requisitions"><span class="nav-icon">â–¤</span>Requisitions</button>
+    <button class="nav-item" data-page="jobs"><span class="nav-icon">â–£</span>Jobs</button>
+    <button class="nav-item" data-page="candidates"><span class="nav-icon">â™™</span>Candidates &amp; Resumes</button>
+    <button class="nav-item" data-page="applications"><span class="nav-icon">â–§</span>Applications</button>
+    <button class="nav-item" data-page="interviews"><span class="nav-icon">â—·</span>Interviews</button>
+    <button class="nav-item" data-page="assessments"><span class="nav-icon">âœ“</span>Assessments</button>
+    <button class="nav-item" data-page="offers"><span class="nav-icon">â—‡</span>Offers</button>
+    <button class="nav-item" data-page="onboarding"><span class="nav-icon">â‡¥</span>Onboarding</button>
+    <div class="nav-label">Administration</div>
+    <button class="nav-item" data-page="organization"><span class="nav-icon">âŒ‚</span>Organization &amp; Masters</button>
+    <button class="nav-item" data-page="users"><span class="nav-icon">â™§</span>Users &amp; Roles</button>
+    <button class="nav-item" data-page="communications"><span class="nav-icon">âœ‰</span>Email &amp; Notifications</button>
+    <button class="nav-item" data-page="reports"><span class="nav-icon">â–¥</span>Reports</button>
+    <div class="side-footer">Recruitment Management<br>API v1 Â· Workspace preview</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="icon-button" id="menuToggle" aria-label="Toggle navigation">â˜°</button><div class="breadcrumb">Workspace <span style="color:#c3c5ce">/</span> <strong id="crumb">Dashboard</strong></div></div>
+      <div class="top-actions"><a class="btn" href="/swagger" target="_blank" rel="noreferrer">API docs â†—</a><button class="btn btn-primary" id="signInButton" type="button">Sign in</button><button class="btn hidden" id="signOutButton" type="button">Sign out</button><div class="avatar" id="userBadge">HR</div></div>
+    </header>
+    <div class="content">
+      <section id="dashboardPage">
+        <div class="heading-row"><div><div class="eyebrow">Recruitment overview</div><h1>Good morning, welcome back</h1><div class="subtitle">Hereâ€™s whatâ€™s happening across your hiring pipeline.</div></div><div class="actions"><button class="btn" id="refreshBtn">â†» &nbsp;Refresh</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">ï¼‹ &nbsp;Open API</a></div></div>
+        <div class="banner" id="dashboardStatus"><div class="banner-icon">â†»</div><div><strong>Connecting to recruitment data</strong> &nbsp; Sign in to load live dashboard metrics from your company database.</div><button class="btn btn-primary" id="bannerSignIn" type="button">Sign in</button></div>
+        <div class="stats" id="dashboardMetrics">
+          <article class="card stat"><div class="stat-top">Open positions <span class="stat-icon">â–£</span></div><div class="stat-value" id="metricOpenPositions">â€”</div><div class="stat-note">Current open jobs</div></article>
+          <article class="card stat"><div class="stat-top">Candidates <span class="stat-icon" style="background:#eaf8f3;color:#159b72">â™™</span></div><div class="stat-value" id="metricCandidates">â€”</div><div class="stat-note">Candidates in your company</div></article>
+          <article class="card stat"><div class="stat-top">Interviews this week <span class="stat-icon" style="background:#fff4e8;color:#df8c36">â—·</span></div><div class="stat-value" id="metricInterviews">â€”</div><div class="stat-note">Scheduled in the next 7 days</div></article>
+          <article class="card stat"><div class="stat-top">Offers pending <span class="stat-icon" style="background:#fceef3;color:#c85b82">â—‡</span></div><div class="stat-value" id="metricOffers">â€”</div><div class="stat-note">Awaiting approval or response</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="card panel"><div class="panel-head"><div><h2>Recruitment trends</h2><div class="panel-sub">Applications and hires over the last 6 months</div></div><span class="badge interview">Live data</span></div><div class="trend-chart"><svg id="trendSvg" viewBox="0 0 600 200" role="img" aria-label="Monthly applications and hires"></svg></div><div class="chart-legend"><span><i class="legend-dot"></i>Applications</span><span><i class="legend-dot green"></i>Hires</span></div></article>
+          <article class="card panel"><div class="panel-head"><div><h2>Application funnel</h2><div class="panel-sub">Applications grouped by current status</div></div><span class="badge interview" id="funnelTotal">Live data</span></div><div class="funnel" id="funnelRows"><div class="table-empty">Sign in to load application stages.</div></div><div class="panel-sub" id="funnelConversion" style="margin-top:14px"></div></article>
+        </div>
+        <div class="lower-grid">
+          <article class="card panel"><div class="panel-head"><div><h2>Recent applications</h2><div class="panel-sub">Latest candidates in your pipeline</div></div><button class="btn" data-open="applications">View applications â†’</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Stage</th><th>Applied</th></tr></thead><tbody id="recentApplicationsBody"><tr><td class="table-empty" colspan="4">Sign in to load recent applications.</td></tr></tbody></table></div></article>
+          <article class="card panel"><div class="panel-head"><div><h2>Upcoming interviews</h2><div class="panel-sub">Your next scheduled conversations</div></div><button class="btn" data-open="interviews">View schedule â†’</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Interview</th><th>Date</th></tr></thead><tbody id="upcomingInterviewsBody"><tr><td class="table-empty" colspan="3">Sign in to load upcoming interviews.</td></tr></tbody></table></div></article>
+        </div>
+        <div class="dashboard-grid secondary">
+          <article class="card panel"><div class="panel-head"><div><h2>Job status</h2><div class="panel-sub">Open and closed jobs in your company</div></div></div><div class="bars-list" id="jobStatusRows"><div class="table-empty">Sign in to load job status.</div></div></article>
+          <article class="card panel"><div class="panel-head"><div><h2>Recruiter performance</h2><div class="panel-sub">Applications managed and hires</div></div></div><div id="recruiterRows"><div class="table-empty">Sign in to load recruiter metrics.</div></div></article>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:26px 1px 13px"><div><div class="eyebrow">Your workspace</div><h2 style="font-size:17px;margin:5px 0">Recruitment modules</h2></div><span class="subtitle">Select a module to see its API routes</span></div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+      <section id="modulePage" class="hidden">
+        <div class="heading-row"><div><div class="eyebrow">Recruitment module</div><h1 id="moduleTitle">Module</h1><div class="subtitle" id="moduleDescription"></div></div><div class="actions"><button class="btn" id="backBtn">â† &nbsp;Dashboard</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API docs â†—</a></div></div>
+        <div class="banner"><div class="banner-icon">i</div><div><strong>Module workspace preview</strong> &nbsp; This page is ready for module data and actions; API-backed screens can be added as the endpoints are implemented.</div></div>
+        <article class="card panel"><div class="panel-head"><div><h2 id="routeHeading">Available API routes</h2><div class="panel-sub">Base route: <code>/api/v1</code></div></div></div><div class="route-list" id="routeList"></div></article>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="login-overlay hidden" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="card login-card" id="loginForm">
+    <div class="eyebrow">BODH HRMS</div><h2 id="loginTitle">Sign in to your workspace</h2>
+    <p>Use your recruitment account to load company dashboard metrics and activity.</p>
+    <label for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" autocomplete="username" required>
+    <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+    <div class="login-error" id="loginError" role="alert"></div>
+    <button class="btn btn-primary" id="loginSubmit" type="submit">Sign in</button>
+    <button class="btn" id="loginCancel" type="button">Cancel</button>
+  </form>
+</div>
+
+</body>
+</html>
+
+<script>
+  const modules = [
+    {id:'requisitions',name:'Requisitions',icon:'â–¤',description:'Create hiring requests and manage approval workflows.',routes:[['GET','/requisitions','List requisitions'],['POST','/requisitions','Create requisition'],['POST','/requisitions/{id}/submit','Submit for approval'],['POST','/requisitions/{id}/approve','Approve requisition']]},
+    {id:'jobs',name:'Jobs',icon:'â–£',description:'Manage job postings, publishing, and hiring metrics.',routes:[['GET','/jobs','List jobs'],['POST','/jobs','Create job'],['POST','/jobs/{id}/publish','Publish job'],['GET','/jobs/{id}/applications','Applications for job']]},
+    {id:'candidates',name:'Candidates & Resumes',icon:'â™™',description:'Keep candidate profiles, documents, notes, and resumes together.',routes:[['GET','/candidates','List candidates'],['POST','/candidates','Create candidate'],['GET','/candidates/search','Search candidates'],['POST','/candidates/{id}/resume','Upload resume']]},
+    {id:'applications',name:'Applications',icon:'â–§',description:'Track candidate applications, assignments, status, and activity.',routes:[['GET','/applications','List applications'],['POST','/applications','Create application'],['PATCH','/applications/{id}/status','Change status'],['GET','/applications/{id}/timeline','Application timeline']]},
+    {id:'interviews',name:'Interviews',icon:'â—·',description:'Schedule interviews, manage feedback, and view the calendar.',routes:[['GET','/interviews','List interviews'],['POST','/interviews','Schedule interview'],['GET','/interviews/calendar','Calendar view'],['POST','/interviews/{id}/feedback','Submit feedback']]},
+    {id:'assessments',name:'Assessments',icon:'âœ“',description:'Create assessments and review candidate submissions and results.',routes:[['GET','/assessments','List assessments'],['POST','/assessments','Create assessment'],['POST','/applications/{id}/assessments','Assign assessment'],['GET','/candidate-assessments/{id}/result','Get result']]},
+    {id:'offers',name:'Offers',icon:'â—‡',description:'Prepare, approve, send, and track candidate offers.',routes:[['GET','/offers','List offers'],['POST','/offers','Create offer'],['POST','/offers/{id}/submit-approval','Submit for approval'],['POST','/offers/{id}/send','Send offer']]},
+    {id:'onboarding',name:'Onboarding',icon:'â‡¥',description:'Coordinate joining tasks, documents, and employee conversion.',routes:[['GET','/onboarding','List onboarding'],['POST','/onboarding','Start onboarding'],['POST','/onboarding/{id}/tasks','Add onboarding task'],['POST','/onboarding/{id}/convert-to-employee','Convert to employee']]},
+    {id:'organization',name:'Organization & Masters',icon:'âŒ‚',description:'Maintain companies, departments, designations, locations, and skills.',routes:[['GET','/companies','List companies'],['GET','/departments','List departments'],['GET','/designations','List designations'],['GET','/skills','List skills']]},
+    {id:'users',name:'Users & Roles',icon:'â™§',description:'Manage recruiter accounts, access roles, and permissions.',routes:[['GET','/users','List users'],['POST','/users','Create user'],['GET','/roles','List roles'],['GET','/permissions','List permissions']]},
+    {id:'communications',name:'Email & Notifications',icon:'âœ‰',description:'Manage templates, email delivery logs, and user notifications.',routes:[['GET','/email-templates','List email templates'],['POST','/emails/send','Queue email'],['GET','/emails/logs','Email delivery logs'],['GET','/notifications','List notifications']]},
+    {id:'reports',name:'Reports',icon:'â–¥',description:'Explore recruitment, sourcing, recruiter, offer, and interview reports.',routes:[['GET','/reports/recruitment-summary','Recruitment summary'],['GET','/reports/source-analysis','Source analysis'],['GET','/reports/time-to-hire','Time to hire'],['GET','/reports/export/excel','Export report']]}
+  ];
+  const dashboard = document.getElementById('dashboardPage');
+  const modulePage = document.getElementById('modulePage');
+  const moduleGrid = document.getElementById('moduleGrid');
+  function openPage(id){
+    const item=modules.find(module=>module.id===id);
+    dashboard.classList.toggle('hidden',Boolean(item)); modulePage.classList.toggle('hidden',!item);
+    document.getElementById('crumb').textContent=item?item.name:'Dashboard';
+    document.querySelectorAll('.nav-item').forEach(button=>button.classList.toggle('active',button.dataset.page===(item?item.id:'dashboard')));
+    if(item){
+      document.getElementById('moduleTitle').textContent=item.name;
+      document.getElementById('moduleDescription').textContent=item.description;
+      document.getElementById('routeHeading').textContent=item.name+' API routes';
+      const list=document.getElementById('routeList'); list.replaceChildren();
+      item.routes.forEach(([method,path,purpose])=>{
+        const row=document.createElement('div'); row.className='route';
+        const verb=document.createElement('span'); verb.className='method'; verb.textContent=method;
+        const code=document.createElement('code'); code.textContent='/api/v1'+path;
+        const note=document.createElement('small'); note.textContent=purpose;
+        row.append(verb,code,note); list.append(row);
+      });
+    }
+    document.getElementById('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  modules.forEach(item=>{
+    const card=document.createElement('article'); card.className='card module-card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label','Open '+item.name+' module');
+    const head=document.createElement('div'); head.className='module-card-head';
+    const icon=document.createElement('span'); icon.className='module-icon'; icon.textContent=item.icon;
+    const title=document.createElement('h3'); title.textContent=item.name; head.append(icon,title);
+    const description=document.createElement('p'); description.textContent=item.description;
+    const link=document.createElement('span'); link.className='module-link'; link.textContent='Explore module â†’';
+    card.append(head,description,link); card.addEventListener('click',()=>openPage(item.id));
+    card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPage(item.id);}});
+    moduleGrid.append(card);
+  });
+  document.querySelectorAll('.nav-item').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.page)));
+  document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openPage(button.dataset.open)));
+  document.getElementById('backBtn').addEventListener('click',()=>openPage('dashboard'));
+  document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('refreshBtn').addEventListener('click',loadDashboard);
+
+  const tokenKey='bodh.hrms.accessToken';
+  const userKey='bodh.hrms.userName';
+  const loginOverlay=document.getElementById('loginOverlay');
+  const numberFormat=new Intl.NumberFormat();
+  const svgNamespace='http://www.w3.org/2000/svg';
+
+  function showLogin(){
+    document.getElementById('loginError').textContent='';
+    loginOverlay.classList.remove('hidden');
+    document.getElementById('loginEmail').focus();
+  }
+
+  function updateAuthUi(name){
+    const signedIn=Boolean(localStorage.getItem(tokenKey));
+    document.getElementById('signInButton').classList.toggle('hidden',signedIn);
+    document.getElementById('signOutButton').classList.toggle('hidden',!signedIn);
+    document.getElementById('userBadge').textContent=signedIn?(name||localStorage.getItem(userKey)||'HR').split(/\s+/).map(part=>part[0]).join('').slice(0,2).toUpperCase():'HR';
+  }
+
+  function setDashboardNotice(message,type='info',withSignIn=false){
+    const notice=document.getElementById('dashboardStatus');
+    notice.className='banner status-banner '+type;
+    notice.replaceChildren();
+    const text=document.createElement('div');
+    text.innerHTML='<strong>'+(type==='error'?'Dashboard data unavailable':type==='success'?'Dashboard updated':'Dashboard status')+'</strong> &nbsp;';
+    text.append(document.createTextNode(message));
+    notice.append(text);
+    if(withSignIn){
+      const button=document.createElement('button'); button.className='btn btn-primary'; button.type='button'; button.textContent='Sign in'; button.addEventListener('click',showLogin); notice.append(button);
+    }
+  }
+
+  function clearAllData(){
+    localStorage.removeItem(tokenKey);
+    localStorage.removeItem(userKey);
+    updateAuthUi();
+    if(sessionStorage){
+      sessionStorage.clear();
+    }
+  }
+
+  async function apiGet(path){
+    const response=await fetch('/api/v1/dashboard/'+path,{headers:{Authorization:'Bearer '+localStorage.getItem(tokenKey)}});
+    if(response.status===401){
+      clearAllData();
+      const error=new Error('Your session is missing or expired. Sign in again to continue.'); error.requiresLogin=true; throw error;
+    }
+    if(!response.ok){
+      let detail='Request failed with HTTP '+response.status+'.';
+      try{const problem=await response.json();detail=problem.detail||problem.title||detail;}catch{}
+      throw new Error(detail);
+    }
+    return response.json();
+  }
+
+  function svgElement(name,attributes={},text){
+    const element=document.createElementNS(svgNamespace,name);
+    Object.entries(attributes).forEach(([key,value])=>element.setAttribute(key,String(value)));
+    if(text!==undefined)element.textContent=text;
+    return element;
+  }
+
+  function renderTrends(points){
+    const svg=document.getElementById('trendSvg'); svg.replaceChildren();
+    const defs=svgElement('defs');
+    const gradient=svgElement('linearGradient',{id:'trendFill',x1:'0',x2:'0',y1:'0',y2:'1'});
+    gradient.append(svgElement('stop',{offset:'0%','stop-color':'#7669df','stop-opacity':'.18'}),svgElement('stop',{offset:'100%','stop-color':'#7669df','stop-opacity':'0'}));
+    defs.append(gradient);
+    const viewBox=[0,0,320,200]; const padding=[8,24,32,24];
+    const plotWidth=viewBox[2]-padding[1]-padding[3];const plotHeight=viewBox[3]-padding[0]-padding[2];
+    const xs=points.map(p=>p.x),ys=points.map(p=>p.apps).concat(points.map(p=>p.hires));
+    const xMin=0,xMax=Math.max(...xs),yMin=0,yMax=Math.max(...ys)||1;
+    const xScale=(value)=>(value-xMin)/(xMax-xMin)*plotWidth,yScale=(value)=>(plotHeight-(value-yMin)/(yMax-yMin)*plotHeight);
+    const gridlineY=50; const gridlineCount=Math.ceil(viewBox[3]/gridlineY);
+    for(let i=1;i<gridlineCount;i++){
+      svg.append(svgElement('line',{class:'gridline',x1:padding[3],x2:viewBox[2]-padding[1],y1:i*gridlineY,y2:i*gridlineY}));
+    }
+    svg.append(defs);
+    const areaPoints=[[padding[3],viewBox[3]-padding[2]],...points.map((p,i)=>[padding[3]+xScale(p.x),padding[0]+yScale(p.apps)]),[viewBox[2]-padding[1],viewBox[3]-padding[2]]];
+    svg.append(svgElement('polygon',{class:'area',points:areaPoints.map(p=>p.join(',')).join(' ')}));
+    const appPath='M '+points.map((p,i)=>(padding[3]+xScale(p.x))+','+(padding[0]+yScale(p.apps))).join(' L ');
+    svg.append(svgElement('path',{class:'line-apps',d:appPath}));
+    points.forEach(p=>{
+      svg.append(svgElement('circle',{class:'dot-apps',cx:padding[3]+xScale(p.x),cy:padding[0]+yScale(p.apps),r:3}));
+    });
+    const hirePath='M '+points.map((p,i)=>(padding[3]+xScale(p.x))+','+(padding[0]+yScale(p.hires))).join(' L ');
+    svg.append(svgElement('path',{class:'line-hires',d:hirePath}));
+    points.forEach(p=>{
+      svg.append(svgElement('circle',{class:'dot-hires',cx:padding[3]+xScale(p.x),cy:padding[0]+yScale(p.hires),r:2.5}));
+    });
+    const textX=viewBox[2]-padding[1]-24,textY=padding[0]+12;
+    svg.append(svgElement('text',{x:textX,y:textY,fill:'#8a8f9f'},'Apps'));
+    svg.append(svgElement('circle',{cx:textX-28,cy:textY-2,r:3,fill:'#695bd5'}));
+    svg.append(svgElement('text',{x:textX,y:textY+16,fill:'#8a8f9f'},'Hires'));
+    svg.append(svgElement('circle',{cx:textX-28,cy:textY+14,r:2.5,fill:'#36b58a'}));
+    svg.setAttribute('viewBox',viewBox.join(' '));
+  }
+
+  async function loadDashboard(){
+    const dashboard=document.getElementById('dashboardMetrics');
+    if(!localStorage.getItem(tokenKey)){
+      setDashboardNotice('Sign in to load live dashboard metrics from your company database.','info',true);
+      dashboard.classList.add('dashboard-loading');
+      return;
+    }
+    try{
+      dashboard.classList.remove('dashboard-loading');
+      const[summary,trends]=await Promise.all([apiGet('summary'),apiGet('trends')]);
+      document.getElementById('metricOpenPositions').textContent=numberFormat.format(summary.openPositions);
+      document.getElementById('metricCandidates').textContent=numberFormat.format(summary.totalCandidates);
+      document.getElementById('metricInterviews').textContent=numberFormat.format(summary.scheduledInterviews);
+      document.getElementById('metricOffers').textContent=numberFormat.format(summary.pendingOffers);
+      renderTrends(trends.points);
+      const funnelContainer=document.getElementById('funnelData'); funnelContainer.replaceChildren();
+      trends.funnel.forEach(item=>{
+        const row=document.createElement('div'); row.className='funnel-row';
+        const label=document.createElement('div'); label.textContent=item.label;
+        const bar=document.createElement('div'); bar.className='bar';
+        const fill=document.createElement('i'); fill.style.width=(item.percentage||0)+'%'; bar.append(fill);
+        const value=document.createElement('b'); value.textContent=item.percentage+'%'; row.append(label,bar,value); funnelContainer.append(row);
+      });
+      const tableContainer=document.getElementById('applicationsTable'); tableContainer.replaceChildren();
+      if(trends.recentApplications.length===0){
+        const emptyRow=document.createElement('tr'); emptyRow.className='empty-row';
+        const cell=document.createElement('td'); cell.colSpan=4; cell.textContent='No recent applications'; emptyRow.append(cell); tableContainer.append(emptyRow);
+      }else{
+        trends.recentApplications.forEach(app=>{
+          const row=document.createElement('tr');
+          const candidateName=document.createElement('td'); candidateName.textContent=app.candidateName;
+          const position=document.createElement('td'); position.textContent=app.position;
+          const status=document.createElement('td'); status.className='table strong'; status.textContent=app.status;
+          const date=document.createElement('td'); date.textContent=new Date(app.appliedDate).toLocaleDateString();
+          row.append(candidateName,position,status,date); tableContainer.append(row);
+        });
+      }
+      setDashboardNotice('Dashboard updated.','success');
+    }catch(error){
+      if(error.requiresLogin){
+        showLogin();
+      }
+      setDashboardNotice(error.message,'error',!localStorage.getItem(tokenKey));
+      dashboard.classList.add('dashboard-loading');
+    }
+  }
+
+  function validateSession(){
+    if(!localStorage.getItem(tokenKey)){
+      return false;
+    }
+    return true;
+  }
+
+  window.addEventListener('pageshow',function(event){
+    if(event.persisted){
+      if(!validateSession()){
+        clearAllData();
+        setDashboardNotice('Your session has expired. Please sign in again.','error',true);
+      }
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded',function(){
+    updateAuthUi();
+    loadDashboard();
+  });
+
+  document.getElementById('signOutButton').addEventListener('click',async ()=>{
+    const token = localStorage.getItem(tokenKey);
+    if(token){
+      try{
+        await fetch('/api/v1/auth/logout',{
+          method:'POST',
+          headers:{
+            'Content-Type':'application/json',
+            'Authorization':'Bearer '+token
+          }
+        });
+      }catch(error){
+        console.error('Logout API call failed:',error);
+      }
+    }
+    clearAllData();
+    setDashboardNotice('You have signed out successfully.','success',true);
+    setTimeout(()=>{
+      window.location.href='/';
+    },500);
+  });
+
+  document.getElementById('loginForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const submit=document.getElementById('loginSubmit');const errorElement=document.getElementById('loginError');
+    submit.disabled=true;submit.textContent='Signing in...';
+    try{
+      const response=await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userName:document.getElementById('loginEmail').value,password:document.getElementById('loginPassword').value})});
+      if(!response.ok){
+        const problem=await response.json(); throw new Error(problem.title||'Login failed');
+      }
+      const data=await response.json();
+      localStorage.setItem(tokenKey,data.accessToken);
+      localStorage.setItem(userKey,data.name);
+      updateAuthUi(data.name);
+      loginOverlay.classList.add('hidden');
+      document.getElementById('loginForm').reset();
+      setDashboardNotice('Successfully signed in.','success');
+      loadDashboard();
+    }catch(error){
+      errorElement.textContent=error.message;
+    }finally{
+      submit.disabled=false;submit.textContent='Sign in';
+    }
+  });
+
+  document.getElementById('signInButton').addEventListener('click',showLogin);
+  document.getElementById('bannerSignIn').addEventListener('click',showLogin);
+  document.getElementById('loginEmail').addEventListener('keydown',event=>{if(event.key==='Escape')loginOverlay.classList.add('hidden');});
+</script>

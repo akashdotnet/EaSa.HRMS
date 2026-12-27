@@ -14,6 +14,7 @@ if (string.IsNullOrWhiteSpace(hrmsConnectionString))
 builder.Services.AddScoped<IEmployeeRepository>(_ => new EmployeeRepository(hrmsConnectionString));
 builder.Services.AddScoped<IAuthenticationRepository>(_ => new AuthenticationRepository(hrmsConnectionString));
 builder.Services.AddScoped<IRecruitmentRepository>(_ => new RecruitmentRepository(hrmsConnectionString));
+builder.Services.AddScoped<IRecruitmentDashboardRepository>(_ => new RecruitmentDashboardRepository(hrmsConnectionString));
 builder.Services.AddAuthentication("Bearer")
     .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, AuthSessionAuthenticationHandler>("Bearer", _ => { });
 builder.Services.AddAuthorization(options =>
@@ -61,6 +62,17 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
+    context.Response.Headers.Pragma = "no-cache";
+    context.Response.Headers.Expires = "0";
+    await next();
+});
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

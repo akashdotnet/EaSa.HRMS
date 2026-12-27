@@ -11,8 +11,9 @@ Use SQL Server 2017 or later. Select or create an empty target database, then ru
 3. `003_Seed_Reference_Data.sql` — idempotent shared lookup values.
 4. `005_Recruitment_Table1.sql` — recruitment, users, roles, candidates, applications, interviews, offers, onboarding, and communications tables in the `recruitment` schema.
 5. `006_Authentication_Sessions.sql` — access-session and password-reset token storage for API authentication.
+6. `007_Recruitment_Dashboard_Mock_Data.sql` — optional, rerunnable demo recruitment records for dashboard and module previews.
 
-The schema script is for a clean database and is not a migration or safe-to-rerun script. Back up any existing database and use versioned migrations before applying schema changes to a live system.
+The schema script is for a clean database and is not a migration or safe-to-rerun script. Back up any existing database and use versioned migrations before applying schema changes to a live system. The optional dashboard mock-data script can be rerun; it creates sample records for the `DEMO` company and does not clean up or overwrite existing records.
 
 ## Included routines
 
