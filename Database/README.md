@@ -6,9 +6,11 @@ These scripts provide a SQL Server starter database for the HRMS modules in this
 
 Use SQL Server 2017 or later. Select or create an empty target database, then run these scripts in order using SQL Server Management Studio or `sqlcmd`:
 
-1. `001_HRMS_Schema.sql` — master and business tables, constraints, and indexes.
+1. `001_HRMS_Schema.sql` — HRMS master and employee tables, constraints, and indexes.
 2. `002_HRMS_Routines.sql` — functions and common employee, leave, attendance, and payroll procedures.
 3. `003_Seed_Reference_Data.sql` — idempotent shared lookup values.
+4. `005_Recruitment_Table1.sql` — recruitment, users, roles, candidates, applications, interviews, offers, onboarding, and communications tables in the `recruitment` schema.
+5. `006_Authentication_Sessions.sql` — access-session and password-reset token storage for API authentication.
 
 The schema script is for a clean database and is not a migration or safe-to-rerun script. Back up any existing database and use versioned migrations before applying schema changes to a live system.
 
@@ -30,7 +32,9 @@ Leave day counts are supplied by the caller because weekends, holidays, half-day
 - Encrypt bank and other sensitive fields in the application or an approved key-management system; restrict DB access and audit access.
 - Store documents in protected file storage and keep only a controlled file reference in the database.
 - The SQL uses foreign keys for record integrity. Company ownership across multiple foreign keys must also be validated in application logic or additional company-scoped constraints.
-- In Development, the API uses `(localdb)\\MSSQLLocalDB` and database `EaSaHRMS_Dev`. Create that database, then run the three scripts above. For other environments, override `ConnectionStrings:HRMS` using environment-specific configuration or a secret store.
+- In Development, the API uses `(localdb)\\MSSQLLocalDB` and database `EaSaHRMS_Dev`. Create that database, then run the scripts above in order. For other environments, override `ConnectionStrings:HRMS` using environment-specific configuration or a secret store.
 - Employee endpoints are `GET /api/employee`, `GET /api/employee/{id}`, `POST /api/employee`, `PUT /api/employee/{id}`, and `DELETE /api/employee/{id}`. List supports `companyId`, `search`, `pageNumber`, and `pageSize` query parameters.
 - Employee profile updates do not edit employment history. Use a dedicated effective-dated workflow for department, role, manager, or employment changes.
-- The API currently has no authentication/authorization configured. Add and enforce authorization before exposing employee data outside a trusted local development environment.
+- The API requires bearer authentication by default; login, refresh-token, forgot-password, and reset-password are anonymous. Authentication uses opaque bearer access tokens backed by `recruitment.AuthSessions` and `recruitment.RefreshTokens`; refresh tokens rotate, and logout/password reset revoke sessions. Passwords and reset tokens are stored as secure password hashes/SHA-256 hashes, never plaintext. Run `006_Authentication_Sessions.sql` after `005_Recruitment_Table1.sql` before using authentication routes.
+- The authentication routes require existing `recruitment.Users` records with passwords hashed by ASP.NET Core Identity's `PasswordHasher<object>`. `/api/v1/auth/me` and `/api/v1/auth/logout` require `Authorization: Bearer <accessToken>`.
+- Password reset email requires `Smtp:Host`, `Smtp:From`, and `Authentication:PasswordResetUrl`; optional SMTP settings are `Smtp:Port`, `Smtp:EnableSsl`, `Smtp:UserName`, and `Smtp:Password`. Supply secrets through environment variables or a secret store.
