@@ -69,7 +69,7 @@ public sealed class RecruitmentRepository(string connectionString) : IRecruitmen
         await connection.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(cancellationToken);
         await using (var command = new SqlCommand(
-            "INSERT INTO dbo.JobPostings (Id, RequisitionId, Title, Slug, Description, Requirements, Location, EmploymentType, Status, ClosingDate) SELECT @Id, Id, @Title, @Slug, @Description, @Requirements, @Location, @EmploymentType, 'Paused', @ClosingDate FROM dbo.JobRequisitions WHERE Id = @RequisitionId AND IsDeleted = 0 AND Status = 'Approved';",
+            "INSERT INTO [recruitment].[Jobs] (JobId, RequisitionId, JobTitle, Slug, Description, Status, CreatedAtUtc) SELECT @Id, RequisitionId, @Title, @Slug, @Description, 'Paused', SYSUTCDATETIME() FROM [recruitment].[JobRequisitions] WHERE RequisitionId = @RequisitionId AND Status = 'Approved';",
             connection, transaction))
         {
             AddParameters(command,
@@ -84,7 +84,7 @@ public sealed class RecruitmentRepository(string connectionString) : IRecruitmen
         }
 
         await using (var stages = new SqlCommand(
-            "INSERT INTO dbo.PipelineStages (JobPostingId, Name, OrderIndex) VALUES (@Id, N'Applied', 1), (@Id, N'Screening', 2), (@Id, N'Interview', 3), (@Id, N'Offer', 4)",
+            "INSERT INTO [recruitment].[PipelineStages] (JobId, StageName, OrderIndex) VALUES (@Id, N'Applied', 1), (@Id, N'Screening', 2), (@Id, N'Interview', 3), (@Id, N'Offer', 4)",
             connection, transaction))
         {
             stages.Parameters.AddWithValue("@Id", jobId);
@@ -102,3 +102,4 @@ public sealed class RecruitmentRepository(string connectionString) : IRecruitmen
         }
     }
 }
+

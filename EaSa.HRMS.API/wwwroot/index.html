@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
-  <title>Recruitment Workspace | BODH HRMS</title>
+  <title>Recruitment Workspace | EaSa HRMS</title>
   <style>
     :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#202536;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#7b8192;--line:#e9eaf0;--purple:#6658d3;--purple-soft:#f0efff;--surface:#fff;--green:#159b72;--orange:#df8c36;--shadow:0 8px 28px #25294a0a}
     *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
@@ -17,12 +17,18 @@
 
     @media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:26px 22px}.topbar{padding:0 22px}}
     @media(max-width:720px){.app{display:block}aside{position:fixed;z-index:4;left:0;top:0;width:252px;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.topbar{height:62px;padding:0 15px}.content{padding:22px 15px}.heading-row{display:block}.actions{margin-top:15px}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px;min-height:105px}.stat-value{font-size:22px}.banner{align-items:flex-start}.banner a{margin-left:0}.top-actions{gap:7px}}
+    .loading-spinner{width:17px;height:17px;flex:0 0 17px;border:2px solid #d7d3ff;border-top-color:var(--purple);border-radius:50%;animation:spin .75s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+  <style>
+    .module-workspace{display:grid;gap:15px}.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.module-toolbar h2{margin:0;font-size:16px}.module-toolbar-actions,.module-tabs,.module-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.module-search,.module-form input,.module-form textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}.module-search{min-width:220px;background:#fff}.module-tabs{border-bottom:1px solid var(--line);padding-bottom:10px}.module-tab{border:1px solid var(--line);border-radius:8px;background:#fff;color:#606779;padding:8px 11px;font-size:11px}.module-tab.active{background:var(--purple-soft);border-color:#dedaff;color:var(--purple);font-weight:650}.module-data{overflow:auto}.module-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.module-table th{font-size:10px;color:#9297a5;text-transform:uppercase;letter-spacing:.5px;padding:11px 10px;border-bottom:1px solid var(--line)}.module-table td{font-size:12px;color:#555b6c;padding:11px 10px;border-bottom:1px solid #f0f0f4;max-width:280px;overflow:hidden;text-overflow:ellipsis}.module-state{padding:22px;border-radius:9px;background:#f8f8fb;color:var(--muted);font-size:12px}.module-state.error{background:#fff0f0;color:#a63b3b}.module-form{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:1/-1}.module-form h3{margin:0;font-size:14px}.module-form label{display:grid;gap:6px;font-size:11px;color:#5e6474}.module-form textarea{min-height:85px;resize:vertical}.module-form .form-actions{display:flex;justify-content:flex-end;gap:8px}.module-row-actions .btn{padding:6px 8px;font-size:10px}.module-count{font-size:11px;color:var(--muted)}
+    @media(max-width:720px){.module-form{grid-template-columns:1fr}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:auto}.module-search{min-width:0;width:100%}}
   </style>
 </head>
 <body>
 <div class="app">
   <aside id="sidebar">
-    <div class="brand"><div class="brand-mark">B</div><div>BODH HRMS<small>RECRUITMENT WORKSPACE</small></div></div>
+    <div class="brand"><div class="brand-mark">B</div><div>EaSa HRMS<small>RECRUITMENT WORKSPACE</small></div></div>
     <div class="nav-label">Workspace</div>
     <button class="nav-item active" data-page="dashboard"><span class="nav-icon">â–¦</span>Dashboard</button>
     <div class="nav-label">Recruitment</div>
@@ -39,7 +45,7 @@
     <button class="nav-item" data-page="users"><span class="nav-icon">â™§</span>Users &amp; Roles</button>
     <button class="nav-item" data-page="communications"><span class="nav-icon">âœ‰</span>Email &amp; Notifications</button>
     <button class="nav-item" data-page="reports"><span class="nav-icon">â–¥</span>Reports</button>
-    <div class="side-footer">Recruitment Management<br>API v1 Â· Workspace preview</div>
+    <div class="side-footer">Recruitment Management<br>API v1 | Recruitment workspace</div>
   </aside>
   <main>
     <header class="topbar">
@@ -72,16 +78,15 @@
         <div class="module-grid" id="moduleGrid"></div>
       </section>
       <section id="modulePage" class="hidden">
-        <div class="heading-row"><div><div class="eyebrow">Recruitment module</div><h1 id="moduleTitle">Module</h1><div class="subtitle" id="moduleDescription"></div></div><div class="actions"><button class="btn" id="backBtn">â† &nbsp;Dashboard</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API docs â†—</a></div></div>
-        <div class="banner"><div class="banner-icon">i</div><div><strong>Module workspace preview</strong> &nbsp; This page is ready for module data and actions; API-backed screens can be added as the endpoints are implemented.</div></div>
-        <article class="card panel"><div class="panel-head"><div><h2 id="routeHeading">Available API routes</h2><div class="panel-sub">Base route: <code>/api/v1</code></div></div></div><div class="route-list" id="routeList"></div></article>
+        <div class="heading-row"><div><div class="eyebrow">Recruitment workspace</div><h1 id="moduleTitle">Module</h1><div class="subtitle" id="moduleDescription"></div></div><div class="actions"><button class="btn" id="backBtn">â† &nbsp;Dashboard</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API docs â†—</a></div></div>
+        <div id="moduleWorkspace" class="module-workspace" aria-live="polite"></div>
       </section>
     </div>
   </main>
 </div>
 <div class="login-overlay hidden" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <form class="card login-card" id="loginForm">
-    <div class="eyebrow">BODH HRMS</div><h2 id="loginTitle">Sign in to your workspace</h2>
+    <div class="eyebrow">EaSa HRMS</div><h2 id="loginTitle">Sign in to your workspace</h2>
     <p>Use your recruitment account to load company dashboard metrics and activity.</p>
     <label for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" autocomplete="username" required>
     <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
@@ -96,19 +101,22 @@
 
 <script>
   const modules = [
-    {id:'requisitions',name:'Requisitions',icon:'â–¤',description:'Create hiring requests and manage approval workflows.',routes:[['GET','/requisitions','List requisitions'],['POST','/requisitions','Create requisition'],['POST','/requisitions/{id}/submit','Submit for approval'],['POST','/requisitions/{id}/approve','Approve requisition']]},
-    {id:'jobs',name:'Jobs',icon:'â–£',description:'Manage job postings, publishing, and hiring metrics.',routes:[['GET','/jobs','List jobs'],['POST','/jobs','Create job'],['POST','/jobs/{id}/publish','Publish job'],['GET','/jobs/{id}/applications','Applications for job']]},
-    {id:'candidates',name:'Candidates & Resumes',icon:'â™™',description:'Keep candidate profiles, documents, notes, and resumes together.',routes:[['GET','/candidates','List candidates'],['POST','/candidates','Create candidate'],['GET','/candidates/search','Search candidates'],['POST','/candidates/{id}/resume','Upload resume']]},
-    {id:'applications',name:'Applications',icon:'â–§',description:'Track candidate applications, assignments, status, and activity.',routes:[['GET','/applications','List applications'],['POST','/applications','Create application'],['PATCH','/applications/{id}/status','Change status'],['GET','/applications/{id}/timeline','Application timeline']]},
-    {id:'interviews',name:'Interviews',icon:'â—·',description:'Schedule interviews, manage feedback, and view the calendar.',routes:[['GET','/interviews','List interviews'],['POST','/interviews','Schedule interview'],['GET','/interviews/calendar','Calendar view'],['POST','/interviews/{id}/feedback','Submit feedback']]},
-    {id:'assessments',name:'Assessments',icon:'âœ“',description:'Create assessments and review candidate submissions and results.',routes:[['GET','/assessments','List assessments'],['POST','/assessments','Create assessment'],['POST','/applications/{id}/assessments','Assign assessment'],['GET','/candidate-assessments/{id}/result','Get result']]},
-    {id:'offers',name:'Offers',icon:'â—‡',description:'Prepare, approve, send, and track candidate offers.',routes:[['GET','/offers','List offers'],['POST','/offers','Create offer'],['POST','/offers/{id}/submit-approval','Submit for approval'],['POST','/offers/{id}/send','Send offer']]},
-    {id:'onboarding',name:'Onboarding',icon:'â‡¥',description:'Coordinate joining tasks, documents, and employee conversion.',routes:[['GET','/onboarding','List onboarding'],['POST','/onboarding','Start onboarding'],['POST','/onboarding/{id}/tasks','Add onboarding task'],['POST','/onboarding/{id}/convert-to-employee','Convert to employee']]},
-    {id:'organization',name:'Organization & Masters',icon:'âŒ‚',description:'Maintain companies, departments, designations, locations, and skills.',routes:[['GET','/companies','List companies'],['GET','/departments','List departments'],['GET','/designations','List designations'],['GET','/skills','List skills']]},
-    {id:'users',name:'Users & Roles',icon:'â™§',description:'Manage recruiter accounts, access roles, and permissions.',routes:[['GET','/users','List users'],['POST','/users','Create user'],['GET','/roles','List roles'],['GET','/permissions','List permissions']]},
-    {id:'communications',name:'Email & Notifications',icon:'âœ‰',description:'Manage templates, email delivery logs, and user notifications.',routes:[['GET','/email-templates','List email templates'],['POST','/emails/send','Queue email'],['GET','/emails/logs','Email delivery logs'],['GET','/notifications','List notifications']]},
-    {id:'reports',name:'Reports',icon:'â–¥',description:'Explore recruitment, sourcing, recruiter, offer, and interview reports.',routes:[['GET','/reports/recruitment-summary','Recruitment summary'],['GET','/reports/source-analysis','Source analysis'],['GET','/reports/time-to-hire','Time to hire'],['GET','/reports/export/excel','Export report']]}
+    {id:'requisitions',name:'Requisitions',icon:'â–¤',description:'Create hiring requests and manage approval workflows.',action:'requisitions',resources:[{label:'Requisitions',path:'requisitions',available:true}],fields:[{key:'departmentId',label:'Department ID',required:true},{key:'requestedById',label:'Requested by user ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'headcount',label:'Headcount',type:'number',required:true},{key:'budgetMin',label:'Minimum budget',type:'number',required:true},{key:'budgetMax',label:'Maximum budget',type:'number',required:true}],updateFields:['departmentId','title','headcount','budgetMin','budgetMax']},
+    {id:'jobs',name:'Jobs',icon:'â–£',description:'Manage job postings, publishing, and hiring metrics.',action:'jobs',resources:[{label:'Jobs',path:'jobs',available:true}],fields:[{key:'requisitionId',label:'Approved requisition ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'slug',label:'Slug',required:true,maxLength:180},{key:'description',label:'Description',type:'textarea',required:true},{key:'requirements',label:'Requirements',type:'textarea'},{key:'location',label:'Location',required:true,maxLength:100},{key:'employmentType',label:'Employment type',required:true,maxLength:30},{key:'closingDate',label:'Closing date',type:'date'}],updateFields:['title','slug','description','requirements','location','employmentType','closingDate']},
+    {id:'candidates',name:'Candidates & Resumes',icon:'â™™',description:'Keep candidate profiles, documents, notes, and resumes together.',action:'candidates',resources:[{label:'Candidates',path:'candidates',available:true}],fields:[{key:'firstName',label:'First name',required:true},{key:'lastName',label:'Last name',required:true},{key:'email',label:'Email',type:'email',required:true},{key:'phone',label:'Phone',required:true},{key:'linkedInUrl',label:'LinkedIn URL',type:'url'},{key:'portfolioUrl',label:'Portfolio URL',type:'url'},{key:'resumeUrl',label:'Resume URL',type:'url',required:true},{key:'source',label:'Source',required:true}],updateFields:['firstName','lastName','email','phone','linkedInUrl','portfolioUrl','resumeUrl','source']},
+    {id:'applications',name:'Applications',icon:'â–§',description:'Track candidate applications, assignments, status, and activity.',action:'applications',resources:[{label:'Applications',path:'applications',available:true}],fields:[{key:'jobPostingId',label:'Job ID',required:true},{key:'candidateId',label:'Candidate ID',required:true}]},
+    {id:'interviews',name:'Interviews',icon:'â—·',description:'Schedule interviews, manage feedback, and view the calendar.',action:'interviews',resources:[{label:'Interviews',path:'interviews',available:true},{label:'Calendar',path:'interviews/calendar',available:true,allowCreate:false,actions:false}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'roundName',label:'Interview round',required:true},{key:'scheduledAt',label:'Scheduled date and time',type:'datetime-local',required:true},{key:'durationMinutes',label:'Duration (minutes)',type:'number',required:true},{key:'meetingLink',label:'Meeting link',type:'url'},{key:'location',label:'Location'}],updateFields:['roundName','scheduledAt','durationMinutes','meetingLink','location']},
+    {id:'assessments',name:'Assessments',icon:'âœ“',description:'Create assessments and review candidate submissions and results.',resources:[{label:'Assessments',path:'assessments',available:false}]},
+    {id:'offers',name:'Offers',icon:'â—‡',description:'Prepare, approve, send, and track candidate offers.',action:'offers',resources:[{label:'Offers',path:'offers',available:true}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'offeredSalary',label:'Offered salary',type:'number',required:true},{key:'joiningDate',label:'Joining date',type:'date',required:true},{key:'expiryDate',label:'Expiry date',type:'date',required:true},{key:'offerLetterUrl',label:'Offer letter URL',type:'url'}],updateFields:['offeredSalary','joiningDate','expiryDate','offerLetterUrl']},
+    {id:'onboarding',name:'Onboarding',icon:'â‡¥',description:'Coordinate joining tasks, documents, and employee conversion.',resources:[{label:'Onboarding',path:'onboarding',available:false}]},
+    {id:'organization',name:'Organization & Masters',icon:'âŒ‚',description:'Maintain companies, departments, designations, locations, and skills.',resources:[{label:'Companies',path:'companies',available:false},{label:'Departments',path:'departments',available:false},{label:'Designations',path:'designations',available:false},{label:'Locations',path:'locations',available:false},{label:'Skills',path:'skills',available:false},{label:'Employment types',path:'employment-types',available:false}]},
+    {id:'users',name:'Users & Roles',icon:'â™§',description:'Manage recruiter accounts, access roles, and permissions.',resources:[{label:'Users',path:'users',available:false},{label:'Roles',path:'roles',available:false},{label:'Permissions',path:'permissions',available:false}]},
+    {id:'communications',name:'Email & Notifications',icon:'âœ‰',description:'Manage templates, email delivery logs, and user notifications.',resources:[{label:'Email templates',path:'email-templates',available:false},{label:'Email logs',path:'emails/logs',available:false},{label:'Notifications',path:'notifications',available:false}]},
+    {id:'reports',name:'Reports',icon:'â–¥',description:'Explore recruitment, sourcing, recruiter, offer, and interview reports.',resources:[{label:'Recruitment summary',path:'reports/recruitment-summary',available:false},{label:'Source analysis',path:'reports/source-analysis',available:false},{label:'Recruiter performance',path:'reports/recruiter-performance',available:false},{label:'Time to hire',path:'reports/time-to-hire',available:false},{label:'Offer conversion',path:'reports/offer-conversion',available:false},{label:'Interview analysis',path:'reports/interview-analysis',available:false}]}
   ];
+  let activeModule=null;
+  let activeResourceIndex=0;
+  let moduleLoadVersion=0;
   const dashboard = document.getElementById('dashboardPage');
   const modulePage = document.getElementById('modulePage');
   const moduleGrid = document.getElementById('moduleGrid');
@@ -118,17 +126,10 @@
     document.getElementById('crumb').textContent=item?item.name:'Dashboard';
     document.querySelectorAll('.nav-item').forEach(button=>button.classList.toggle('active',button.dataset.page===(item?item.id:'dashboard')));
     if(item){
+      activeModule=item; activeResourceIndex=0;
       document.getElementById('moduleTitle').textContent=item.name;
       document.getElementById('moduleDescription').textContent=item.description;
-      document.getElementById('routeHeading').textContent=item.name+' API routes';
-      const list=document.getElementById('routeList'); list.replaceChildren();
-      item.routes.forEach(([method,path,purpose])=>{
-        const row=document.createElement('div'); row.className='route';
-        const verb=document.createElement('span'); verb.className='method'; verb.textContent=method;
-        const code=document.createElement('code'); code.textContent='/api/v1'+path;
-        const note=document.createElement('small'); note.textContent=purpose;
-        row.append(verb,code,note); list.append(row);
-      });
+      loadModuleResource(item,0);
     }
     document.getElementById('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -149,8 +150,8 @@
   document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
   document.getElementById('refreshBtn').addEventListener('click',loadDashboard);
 
-  const tokenKey='bodh.hrms.accessToken';
-  const userKey='bodh.hrms.userName';
+  const tokenKey='EaSa.hrms.accessToken';
+  const userKey='EaSa.hrms.userName';
   const loginOverlay=document.getElementById('loginOverlay');
   const numberFormat=new Intl.NumberFormat();
   const svgNamespace='http://www.w3.org/2000/svg';
@@ -168,12 +169,17 @@
     document.getElementById('userBadge').textContent=signedIn?(name||localStorage.getItem(userKey)||'HR').split(/\s+/).map(part=>part[0]).join('').slice(0,2).toUpperCase():'HR';
   }
 
-  function setDashboardNotice(message,type='info',withSignIn=false){
+  function setDashboardNotice(message,type='info',withSignIn=false,loading=false){
     const notice=document.getElementById('dashboardStatus');
     notice.className='banner status-banner '+type;
+    notice.setAttribute('aria-busy',String(loading));
     notice.replaceChildren();
+    if(loading){
+      const spinner=document.createElement('span'); spinner.className='loading-spinner'; spinner.setAttribute('aria-hidden','true');
+      notice.append(spinner);
+    }
     const text=document.createElement('div');
-    text.innerHTML='<strong>'+(type==='error'?'Dashboard data unavailable':type==='success'?'Dashboard updated':'Dashboard status')+'</strong> &nbsp;';
+    text.innerHTML='<strong>'+(type==='error'?'Dashboard data unavailable':type==='success'?'Dashboard updated':loading?'Loading dashboard':'Dashboard status')+'</strong> &nbsp;';
     text.append(document.createTextNode(message));
     notice.append(text);
     if(withSignIn){
@@ -190,8 +196,9 @@
     }
   }
 
-  async function apiGet(path){
-    const response=await fetch('/api/v1/dashboard/'+path,{headers:{Authorization:'Bearer '+localStorage.getItem(tokenKey)}});
+  async function apiRequest(path,options={}){
+    const headers=Object.assign({},options.headers||{},{Authorization:'Bearer '+localStorage.getItem(tokenKey)});
+    const response=await fetch('/api/v1/'+path,Object.assign({},options,{headers}));
     if(response.status===401){
       clearAllData();
       const error=new Error('Your session is missing or expired. Sign in again to continue.'); error.requiresLogin=true; throw error;
@@ -199,9 +206,210 @@
     if(!response.ok){
       let detail='Request failed with HTTP '+response.status+'.';
       try{const problem=await response.json();detail=problem.detail||problem.title||detail;}catch{}
-      throw new Error(detail);
+      const error=new Error(detail); error.status=response.status; throw error;
     }
-    return response.json();
+    if(response.status===204)return null;
+    const contentType=response.headers.get('content-type')||'';
+    return contentType.includes('application/json')?response.json():response.blob();
+  }
+
+  async function apiGet(path){
+    return apiRequest('dashboard/'+path);
+  }
+
+  function getProperty(record,name){
+    if(!record)return undefined;
+    const key=Object.keys(record).find(property=>property.toLowerCase()===name.toLowerCase());
+    return key===undefined?undefined:record[key];
+  }
+
+  function displayValue(value){
+    if(value===null||value===undefined||value==='')return '—';
+    if(typeof value==='object')return JSON.stringify(value);
+    return String(value);
+  }
+
+  function resourceKeys(records){
+    const allKeys=Object.keys(records[0]||{}).filter(key=>!['isdeleted','rowversion'].includes(key.toLowerCase()));
+    const preferred=['title','name','firstname','lastname','email','jobtitle','roundname','status','currentstage','source','location','scheduledat','appliedat','createdat','headcount','offeredSalary','applicationcount'];
+    const ordered=preferred.map(name=>allKeys.find(key=>key.toLowerCase()===name.toLowerCase())).filter(Boolean);
+    return ordered.concat(allKeys.filter(key=>!ordered.includes(key))).slice(0,7);
+  }
+
+  function createModuleButton(text,action,handler,primary=false){
+    const button=document.createElement('button'); button.type='button'; button.className='btn'+(primary?' btn-primary':''); button.textContent=text;
+    if(action)button.dataset.action=action;
+    button.addEventListener('click',handler);
+    return button;
+  }
+
+  function moduleState(container,message,type=''){
+    const state=document.createElement('div'); state.className='module-state'+(type?' '+type:'');
+    if(type==='loading'){
+      state.style.display='flex'; state.style.alignItems='center'; state.style.gap='10px';
+      const spinner=document.createElement('span'); spinner.className='loading-spinner'; spinner.setAttribute('aria-hidden','true'); state.append(spinner);
+    }
+    state.append(document.createTextNode(message)); container.replaceChildren(state);
+  }
+
+  function getModuleFieldSet(item,record){
+    if(!record||!item.updateFields)return item.fields||[];
+    return item.fields.filter(field=>item.updateFields.includes(field.key));
+  }
+
+  function showModuleForm(item,resource,index,record,formHost,status){
+    formHost.replaceChildren();
+    const form=document.createElement('form'); form.className='card module-form';
+    const heading=document.createElement('h3'); heading.textContent=(record?'Edit ':'New ')+resource.label.replace(/s$/,''); form.append(heading);
+    const fields=getModuleFieldSet(item,record);
+    fields.forEach(field=>{
+      const label=document.createElement('label'); label.textContent=field.label;
+      let input;
+      if(field.type==='textarea')input=document.createElement('textarea');
+      else{input=document.createElement('input');input.type=field.type||'text';}
+      input.name=field.key; input.required=Boolean(field.required);
+      if(field.maxLength)input.maxLength=field.maxLength;
+      if(record){
+        const value=getProperty(record,field.key);
+        if(value!==null&&value!==undefined){
+          input.value=field.type==='date'&&String(value).length>=10?String(value).slice(0,10):field.type==='datetime-local'?new Date(value).toISOString().slice(0,16):String(value);
+        }
+      }
+      label.append(input); form.append(label);
+    });
+    const error=document.createElement('div'); error.className='form-error login-error'; error.setAttribute('role','alert'); form.append(error);
+    const actions=document.createElement('div'); actions.className='form-actions';
+    actions.append(createModuleButton('Cancel','',()=>formHost.replaceChildren()));
+    const save=document.createElement('button'); save.type='submit'; save.className='btn btn-primary'; save.textContent=record?'Save changes':'Create'; actions.append(save); form.append(actions);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); save.disabled=true; error.textContent='';
+      const body={};
+      fields.forEach(field=>{
+        const input=form.elements.namedItem(field.key); const value=input.value.trim();
+        body[field.key]=value===''?null:field.type==='number'?Number(value):field.type==='datetime-local'?new Date(value).toISOString():value;
+      });
+      const id=record?getProperty(record,'id'):null;
+      try{
+        await apiRequest(resource.path+(record?'/'+encodeURIComponent(id):''),{method:record?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        await loadModuleResource(item,index,record?'Changes saved.':'Record created.');
+      }catch(requestError){
+        if(requestError.requiresLogin)showLogin();
+        error.textContent=requestError.message; save.disabled=false;
+      }
+    });
+    formHost.append(form);
+    form.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  function addRowAction(actions,label,handler){
+    actions.append(createModuleButton(label,'',handler));
+  }
+
+  function renderModuleActions(item,resource,record,actions,index,status){
+    const id=getProperty(record,'id'); if(!id)return;
+    const base=resource.path+'/'+encodeURIComponent(id);
+    if(item.updateFields)addRowAction(actions,'Edit',()=>showModuleForm(item,resource,index,record,document.getElementById('moduleFormHost'),document.getElementById('moduleState')));
+    if(item.action==='requisitions'){
+      if(status==='Draft')addRowAction(actions,'Submit',()=>runModuleAction(item,index,base+'/submit','POST'));
+      if(status==='PendingApproval'){
+        addRowAction(actions,'Approve',()=>runModuleAction(item,index,base+'/approve','POST'));
+        addRowAction(actions,'Reject',()=>runModuleAction(item,index,base+'/reject','POST'));
+      }
+    }else if(item.action==='jobs'){
+      if(status==='Paused')addRowAction(actions,'Publish',()=>runModuleAction(item,index,base+'/publish','POST'));
+      if(status==='Open')addRowAction(actions,'Close',()=>runModuleAction(item,index,base+'/close','POST'));
+      if(status==='Closed')addRowAction(actions,'Reopen',()=>runModuleAction(item,index,base+'/reopen','POST'));
+    }else if(item.action==='candidates'){
+      addRowAction(actions,'Delete',()=>{
+        if(window.confirm('Delete this candidate?'))runModuleAction(item,index,base,'DELETE');
+      });
+    }else if(item.action==='applications'){
+      if(status!=='Hired')addRowAction(actions,'Mark hired',()=>runModuleAction(item,index,base+'/status','PATCH',{status:'Hired'}));
+      if(status!=='Rejected')addRowAction(actions,'Reject',()=>runModuleAction(item,index,base+'/status','PATCH',{status:'Rejected'}));
+    }else if(item.action==='interviews'&&status==='Scheduled'){
+      addRowAction(actions,'Cancel',()=>runModuleAction(item,index,base+'/cancel','POST'));
+    }else if(item.action==='offers'){
+      if(status==='Draft')addRowAction(actions,'Send',()=>runModuleAction(item,index,base+'/send','POST'));
+      if(status==='Sent'){
+        addRowAction(actions,'Accept',()=>runModuleAction(item,index,base+'/accept','POST'));
+        addRowAction(actions,'Decline',()=>runModuleAction(item,index,base+'/decline','POST'));
+      }
+    }
+  }
+
+  async function runModuleAction(item,index,path,method,body){
+    try{
+      const options={method};
+      if(body){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body);}
+      await apiRequest(path,options);
+      await loadModuleResource(item,index,'Action completed.');
+    }catch(error){
+      if(error.requiresLogin)showLogin();
+      const state=document.getElementById('moduleState'); if(state)moduleState(state,error.message,'error');
+    }
+  }
+
+  async function loadModuleResource(item,index,notice=''){
+    activeModule=item; activeResourceIndex=index;
+    const version=++moduleLoadVersion; const workspace=document.getElementById('moduleWorkspace');
+    workspace.setAttribute('aria-busy','true'); workspace.replaceChildren();
+    const resource=item.resources[index];
+    const tabs=document.createElement('div'); tabs.className='module-tabs';
+    item.resources.forEach((entry,tabIndex)=>{
+      const tab=document.createElement('button'); tab.type='button'; tab.className='module-tab'+(tabIndex===index?' active':''); tab.textContent=entry.label;
+      tab.addEventListener('click',()=>loadModuleResource(item,tabIndex)); tabs.append(tab);
+    });
+    workspace.append(tabs);
+    const toolbar=document.createElement('div'); toolbar.className='module-toolbar';
+    const title=document.createElement('h2'); title.textContent=resource.label; toolbar.append(title);
+    const toolbarActions=document.createElement('div'); toolbarActions.className='module-toolbar-actions';
+    const search=document.createElement('input'); search.className='module-search'; search.type='search'; search.placeholder='Search '+resource.label.toLowerCase(); search.setAttribute('aria-label','Search '+resource.label);
+    const refresh=createModuleButton('Refresh','',()=>loadModuleResource(item,index)); toolbarActions.append(search);
+    if(item.fields&&resource.available&&resource.allowCreate!==false)toolbarActions.append(createModuleButton('New '+resource.label.replace(/s$/,''),'',()=>showModuleForm(item,resource,index,null,formHost,state),true));
+    toolbarActions.append(refresh); toolbar.append(toolbarActions); workspace.append(toolbar);
+    const formHost=document.createElement('div'); formHost.id='moduleFormHost'; workspace.append(formHost);
+    const state=document.createElement('div'); state.id='moduleState'; workspace.append(state);
+    const dataHost=document.createElement('div'); dataHost.className='card module-data'; workspace.append(dataHost);
+    moduleState(state,'Loading '+resource.label.toLowerCase()+'…','loading');
+    try{
+      const result=await apiRequest(resource.path);
+      if(version!==moduleLoadVersion)return;
+      workspace.setAttribute('aria-busy','false');
+      const records=Array.isArray(result)?result:result&&typeof result==='object'?[result]:[];
+      const keys=records.length?resourceKeys(records):[];
+      const table=document.createElement('table'); table.className='module-table';
+      const head=document.createElement('thead'); const headerRow=document.createElement('tr');
+      keys.forEach(key=>{const cell=document.createElement('th');cell.textContent=key.replace(/([a-z])([A-Z])/g,'$1 $2');headerRow.append(cell);});
+      if(item.action&&resource.actions!==false){const cell=document.createElement('th');cell.textContent='Actions';headerRow.append(cell);}
+      head.append(headerRow); table.append(head);
+      const body=document.createElement('tbody');
+      records.forEach(record=>{
+        const row=document.createElement('tr');
+        keys.forEach(key=>{const cell=document.createElement('td');cell.textContent=displayValue(getProperty(record,key));cell.title=cell.textContent;row.append(cell);});
+        if(item.action&&resource.actions!==false){
+            const cell=document.createElement('td'); const actions=document.createElement('div'); actions.className='module-row-actions';
+          renderModuleActions(item,resource,record,actions,index,String(getProperty(record,'status')||''));
+          cell.append(actions); row.append(cell);
+        }
+        body.append(row);
+      });
+      table.append(body); dataHost.replaceChildren(table);
+      if(records.length===0)moduleState(state,'No '+resource.label.toLowerCase()+' found.');
+      else moduleState(state,notice||numberFormat.format(records.length)+' records loaded.');
+      search.addEventListener('input',()=>{
+        const query=search.value.trim().toLowerCase();
+        Array.from(body.rows).forEach(row=>row.classList.toggle('hidden',!row.textContent.toLowerCase().includes(query)));
+      });
+    }catch(error){
+      if(version!==moduleLoadVersion)return;
+      workspace.setAttribute('aria-busy','false');
+      if(error.requiresLogin)showLogin();
+      const detail=error.status===501
+        ?resource.label+' is ready in the workspace, but its API handler is not implemented yet. '+error.message
+        :error.message;
+      moduleState(state,detail,'error');
+      dataHost.replaceChildren();
+    }
   }
 
   function svgElement(name,attributes={},text){
@@ -219,26 +427,34 @@
     defs.append(gradient);
     const viewBox=[0,0,320,200]; const padding=[8,24,32,24];
     const plotWidth=viewBox[2]-padding[1]-padding[3];const plotHeight=viewBox[3]-padding[0]-padding[2];
-    const xs=points.map(p=>p.x),ys=points.map(p=>p.apps).concat(points.map(p=>p.hires));
-    const xMin=0,xMax=Math.max(...xs),yMin=0,yMax=Math.max(...ys)||1;
-    const xScale=(value)=>(value-xMin)/(xMax-xMin)*plotWidth,yScale=(value)=>(plotHeight-(value-yMin)/(yMax-yMin)*plotHeight);
+    const maxIndex=Math.max(points.length-1,1);
+    const maxValue=Math.max(1,...points.flatMap(point=>[point.applications,point.hires]));
+    const xScale=index=>index/maxIndex*plotWidth;
+    const yScale=value=>plotHeight-value/maxValue*plotHeight;
     const gridlineY=50; const gridlineCount=Math.ceil(viewBox[3]/gridlineY);
     for(let i=1;i<gridlineCount;i++){
       svg.append(svgElement('line',{class:'gridline',x1:padding[3],x2:viewBox[2]-padding[1],y1:i*gridlineY,y2:i*gridlineY}));
     }
     svg.append(defs);
-    const areaPoints=[[padding[3],viewBox[3]-padding[2]],...points.map((p,i)=>[padding[3]+xScale(p.x),padding[0]+yScale(p.apps)]),[viewBox[2]-padding[1],viewBox[3]-padding[2]]];
-    svg.append(svgElement('polygon',{class:'area',points:areaPoints.map(p=>p.join(',')).join(' ')}));
-    const appPath='M '+points.map((p,i)=>(padding[3]+xScale(p.x))+','+(padding[0]+yScale(p.apps))).join(' L ');
-    svg.append(svgElement('path',{class:'line-apps',d:appPath}));
-    points.forEach(p=>{
-      svg.append(svgElement('circle',{class:'dot-apps',cx:padding[3]+xScale(p.x),cy:padding[0]+yScale(p.apps),r:3}));
-    });
-    const hirePath='M '+points.map((p,i)=>(padding[3]+xScale(p.x))+','+(padding[0]+yScale(p.hires))).join(' L ');
-    svg.append(svgElement('path',{class:'line-hires',d:hirePath}));
-    points.forEach(p=>{
-      svg.append(svgElement('circle',{class:'dot-hires',cx:padding[3]+xScale(p.x),cy:padding[0]+yScale(p.hires),r:2.5}));
-    });
+    if(points.length){
+      const areaPoints=[[padding[3],viewBox[3]-padding[2]],...points.map((point,index)=>[padding[3]+xScale(index),padding[0]+yScale(point.applications)]),[padding[3]+xScale(points.length-1),viewBox[3]-padding[2]]];
+      svg.append(svgElement('polygon',{class:'area',points:areaPoints.map(point=>point.join(',')).join(' ')}));
+      const appPath='M '+points.map((point,index)=>(padding[3]+xScale(index))+','+(padding[0]+yScale(point.applications))).join(' L ');
+      svg.append(svgElement('path',{class:'line-apps',d:appPath}));
+      points.forEach((point,index)=>{
+        const x=padding[3]+xScale(index),y=padding[0]+yScale(point.applications);
+        svg.append(svgElement('circle',{class:'dot-apps',cx:x,cy:y,r:3}));
+      });
+      const hirePath='M '+points.map((point,index)=>(padding[3]+xScale(index))+','+(padding[0]+yScale(point.hires))).join(' L ');
+      svg.append(svgElement('path',{class:'line-hires',d:hirePath}));
+      points.forEach((point,index)=>{
+        svg.append(svgElement('circle',{class:'dot-hires',cx:padding[3]+xScale(index),cy:padding[0]+yScale(point.hires),r:2.5}));
+      });
+      points.forEach((point,index)=>{
+        const month=new Date(point.month).toLocaleDateString(undefined,{month:'short'});
+        svg.append(svgElement('text',{x:padding[3]+xScale(index),y:viewBox[3]-5,'text-anchor':'middle'},month));
+      });
+    }
     const textX=viewBox[2]-padding[1]-24,textY=padding[0]+12;
     svg.append(svgElement('text',{x:textX,y:textY,fill:'#8a8f9f'},'Apps'));
     svg.append(svgElement('circle',{cx:textX-28,cy:textY-2,r:3,fill:'#695bd5'}));
@@ -256,32 +472,101 @@
     }
     try{
       dashboard.classList.remove('dashboard-loading');
-      const[summary,trends]=await Promise.all([apiGet('summary'),apiGet('trends')]);
+      setDashboardNotice('Loading dashboard data…','info',false,true);
+      const[summary,trends,funnel,recentApplications,upcomingInterviews,jobStatuses,recruiters]=await Promise.all([
+        apiGet('summary'),
+        apiGet('recruitment-trends'),
+        apiGet('application-funnel'),
+        apiGet('recent-applications'),
+        apiGet('upcoming-interviews'),
+        apiGet('job-status'),
+        apiGet('recruiter-performance')
+      ]);
       document.getElementById('metricOpenPositions').textContent=numberFormat.format(summary.openPositions);
-      document.getElementById('metricCandidates').textContent=numberFormat.format(summary.totalCandidates);
-      document.getElementById('metricInterviews').textContent=numberFormat.format(summary.scheduledInterviews);
+      document.getElementById('metricCandidates').textContent=numberFormat.format(summary.activeCandidates);
+      document.getElementById('metricInterviews').textContent=numberFormat.format(summary.interviewsThisWeek);
       document.getElementById('metricOffers').textContent=numberFormat.format(summary.pendingOffers);
-      renderTrends(trends.points);
-      const funnelContainer=document.getElementById('funnelData'); funnelContainer.replaceChildren();
-      trends.funnel.forEach(item=>{
-        const row=document.createElement('div'); row.className='funnel-row';
-        const label=document.createElement('div'); label.textContent=item.label;
-        const bar=document.createElement('div'); bar.className='bar';
-        const fill=document.createElement('i'); fill.style.width=(item.percentage||0)+'%'; bar.append(fill);
-        const value=document.createElement('b'); value.textContent=item.percentage+'%'; row.append(label,bar,value); funnelContainer.append(row);
-      });
-      const tableContainer=document.getElementById('applicationsTable'); tableContainer.replaceChildren();
-      if(trends.recentApplications.length===0){
-        const emptyRow=document.createElement('tr'); emptyRow.className='empty-row';
-        const cell=document.createElement('td'); cell.colSpan=4; cell.textContent='No recent applications'; emptyRow.append(cell); tableContainer.append(emptyRow);
+      renderTrends(trends);
+
+      const funnelContainer=document.getElementById('funnelRows'); funnelContainer.replaceChildren();
+      const funnelTotal=funnel.reduce((total,item)=>total+item.count,0);
+      document.getElementById('funnelTotal').textContent=numberFormat.format(funnelTotal)+' applications';
+      if(funnel.length===0){
+        const empty=document.createElement('div'); empty.className='table-empty'; empty.textContent='No application data yet.'; funnelContainer.append(empty);
       }else{
-        trends.recentApplications.forEach(app=>{
+        funnel.forEach(item=>{
+          const percentage=funnelTotal?Math.round(item.count/funnelTotal*100):0;
+          const row=document.createElement('div'); row.className='funnel-row';
+          const label=document.createElement('div'); label.textContent=item.status;
+          const bar=document.createElement('div'); bar.className='bar';
+          const fill=document.createElement('i'); fill.style.width=percentage+'%'; bar.append(fill);
+          const value=document.createElement('b'); value.textContent=numberFormat.format(item.count); row.append(label,bar,value); funnelContainer.append(row);
+        });
+      }
+      const hiredStage=funnel.find(item=>item.status.toLowerCase()==='hired');
+      const hiredCount=hiredStage?hiredStage.count:0;
+      document.getElementById('funnelConversion').textContent=funnelTotal
+        ? numberFormat.format(hiredCount)+' hired ('+Math.round(hiredCount/funnelTotal*100)+'% of applications)'
+        : 'No application data yet.';
+
+      const recentContainer=document.getElementById('recentApplicationsBody'); recentContainer.replaceChildren();
+      if(recentApplications.length===0){
+        const row=document.createElement('tr'); const cell=document.createElement('td');
+        cell.className='table-empty'; cell.colSpan=4; cell.textContent='No recent applications'; row.append(cell); recentContainer.append(row);
+      }else{
+        recentApplications.forEach(application=>{
           const row=document.createElement('tr');
-          const candidateName=document.createElement('td'); candidateName.textContent=app.candidateName;
-          const position=document.createElement('td'); position.textContent=app.position;
-          const status=document.createElement('td'); status.className='table strong'; status.textContent=app.status;
-          const date=document.createElement('td'); date.textContent=new Date(app.appliedDate).toLocaleDateString();
-          row.append(candidateName,position,status,date); tableContainer.append(row);
+          const candidate=document.createElement('td'); candidate.textContent=application.candidateName;
+          const position=document.createElement('td'); position.textContent=application.jobTitle;
+          const status=document.createElement('td'); status.className='table strong'; status.textContent=application.status;
+          const date=document.createElement('td'); date.textContent=new Date(application.appliedAtUtc).toLocaleDateString();
+          row.append(candidate,position,status,date); recentContainer.append(row);
+        });
+      }
+
+      const interviewsContainer=document.getElementById('upcomingInterviewsBody'); interviewsContainer.replaceChildren();
+      if(upcomingInterviews.length===0){
+        const row=document.createElement('tr'); const cell=document.createElement('td');
+        cell.className='table-empty'; cell.colSpan=3; cell.textContent='No upcoming interviews'; row.append(cell); interviewsContainer.append(row);
+      }else{
+        upcomingInterviews.forEach(interview=>{
+          const row=document.createElement('tr');
+          const candidate=document.createElement('td'); candidate.textContent=interview.candidateName;
+          const details=document.createElement('td'); details.textContent=interview.roundName+' - '+interview.jobTitle;
+          const date=document.createElement('td');
+          const time=interview.startTime.slice(0,5);
+          date.textContent=new Date(interview.interviewDate).toLocaleDateString()+' '+time;
+          row.append(candidate,details,date); interviewsContainer.append(row);
+        });
+      }
+
+      const jobStatusContainer=document.getElementById('jobStatusRows'); jobStatusContainer.replaceChildren();
+      const maxJobCount=Math.max(1,...jobStatuses.map(item=>item.count));
+      if(jobStatuses.length===0){
+        const empty=document.createElement('div'); empty.className='table-empty'; empty.textContent='No job data yet.'; jobStatusContainer.append(empty);
+      }else{
+        jobStatuses.forEach(item=>{
+          const row=document.createElement('div'); row.className='data-bar-row';
+          const label=document.createElement('span'); label.textContent=item.status;
+          const bar=document.createElement('div'); bar.className='data-bar';
+          const fill=document.createElement('i'); fill.style.width=(item.count/maxJobCount*100)+'%'; bar.append(fill);
+          const count=document.createElement('b'); count.textContent=numberFormat.format(item.count); row.append(label,bar,count); jobStatusContainer.append(row);
+        });
+      }
+
+      const recruiterContainer=document.getElementById('recruiterRows'); recruiterContainer.replaceChildren();
+      const maxApplications=Math.max(1,...recruiters.map(item=>item.applications));
+      if(recruiters.length===0){
+        const empty=document.createElement('div'); empty.className='table-empty'; empty.textContent='No recruiter data yet.'; recruiterContainer.append(empty);
+      }else{
+        recruiters.forEach(recruiter=>{
+          const row=document.createElement('div'); row.className='performance-row';
+          const name=document.createElement('span'); name.textContent=recruiter.recruiterName;
+          const bar=document.createElement('div'); bar.className='performance-bar';
+          const fill=document.createElement('i'); fill.style.width=(recruiter.applications/maxApplications*100)+'%'; bar.append(fill);
+          const hires=document.createElement('b'); hires.textContent=numberFormat.format(recruiter.hires);
+          hires.title='Hires'; hires.setAttribute('aria-label',numberFormat.format(recruiter.hires)+' hires');
+          row.append(name,bar,hires); recruiterContainer.append(row);
         });
       }
       setDashboardNotice('Dashboard updated.','success');
