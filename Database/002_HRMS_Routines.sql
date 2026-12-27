@@ -417,18 +417,21 @@ BEGIN
 	IF @EndDate < @StartDate OR @RequestedDays <= 0
 		THROW 51030, 'Leave dates or requested day count are invalid.', 1;
 
+	DECLARE @RequiresApproval BIT;
+	DECLARE @CurrentBalance DECIMAL(10,2);
+
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
-		IF NOT EXISTS (
-			SELECT 1
-			FROM dbo.Employees AS e
-			INNER JOIN dbo.LeaveTypes AS lt ON lt.CompanyId = e.CompanyId
-			WHERE e.EmployeeId = @EmployeeId
-			  AND e.TerminationDate IS NULL
-			  AND lt.LeaveTypeId = @LeaveTypeId
-			  AND lt.IsActive = 1
-		)
+		SELECT @RequiresApproval = lt.RequiresApproval
+		FROM dbo.Employees AS e
+		INNER JOIN dbo.LeaveTypes AS lt ON lt.CompanyId = e.CompanyId
+		WHERE e.EmployeeId = @EmployeeId
+		  AND e.TerminationDate IS NULL
+		  AND lt.LeaveTypeId = @LeaveTypeId
+		  AND lt.IsActive = 1;
+
+		IF @RequiresApproval IS NULL
 			THROW 51031, 'Employee is inactive or leave type is not available for the employee company.', 1;
 
 		IF EXISTS (
@@ -439,13 +442,49 @@ BEGIN
 		)
 			THROW 51032, 'The requested leave dates overlap an existing pending or approved request.', 1;
 
-		INSERT dbo.LeaveRequests (EmployeeId, LeaveTypeId, StartDate, EndDate, RequestedDays, Reason)
-		VALUES (@EmployeeId, @LeaveTypeId, @StartDate, @EndDate, @RequestedDays, @Reason);
+		IF @RequiresApproval = 0
+		BEGIN
+			SELECT @CurrentBalance = CONVERT(DECIMAL(10,2), COALESCE(SUM(DaysChange), 0))
+			FROM dbo.LeaveBalanceTransactions WITH (UPDLOCK, HOLDLOCK)
+			WHERE EmployeeId = @EmployeeId
+			  AND LeaveTypeId = @LeaveTypeId
+			  AND EffectiveDate <= @StartDate;
+
+			IF @CurrentBalance < @RequestedDays
+				THROW 51033, 'Insufficient leave balance for this request.', 1;
+		END;
+
+		INSERT dbo.LeaveRequests (
+			EmployeeId, LeaveTypeId, StartDate, EndDate, RequestedDays, Reason,
+			RequestStatus, ApprovedByEmployeeId, DecisionAt, DecisionNote
+		)
+		VALUES (
+			@EmployeeId, @LeaveTypeId, @StartDate, @EndDate, @RequestedDays, @Reason,
+			CASE WHEN @RequiresApproval = 1 THEN 'PENDING' ELSE 'APPROVED' END,
+			CASE WHEN @RequiresApproval = 1 THEN NULL ELSE @EmployeeId END,
+			CASE WHEN @RequiresApproval = 1 THEN NULL ELSE SYSUTCDATETIME() END,
+			CASE WHEN @RequiresApproval = 1 THEN NULL ELSE N'Automatically approved by leave type policy.' END
+		);
 
 		SET @LeaveRequestId = CONVERT(BIGINT, SCOPE_IDENTITY());
 
 		INSERT dbo.LeaveApprovalHistory (LeaveRequestId, ActionByEmployeeId, Action, Comments)
 		VALUES (@LeaveRequestId, @EmployeeId, 'SUBMITTED', @Reason);
+
+		IF @RequiresApproval = 0
+		BEGIN
+			INSERT dbo.LeaveBalanceTransactions (
+				EmployeeId, LeaveTypeId, EffectiveDate, DaysChange,
+				TransactionType, LeaveRequestId, Notes
+			)
+			VALUES (
+				@EmployeeId, @LeaveTypeId, @StartDate, -@RequestedDays,
+				'USAGE', @LeaveRequestId, N'Automatically approved by leave type policy.'
+			);
+
+			INSERT dbo.LeaveApprovalHistory (LeaveRequestId, ActionByEmployeeId, Action, Comments)
+			VALUES (@LeaveRequestId, @EmployeeId, 'APPROVED', N'Automatically approved by leave type policy.');
+		END;
 
 		COMMIT TRANSACTION;
 	END TRY
@@ -566,7 +605,7 @@ BEGIN
 			AttendanceStatusId = @AttendanceStatusId,
 			CheckInAt = @CheckInAt,
 			CheckOutAt = @CheckOutAt,
-			WorkedMinutes = @WorkedMinutes,
+			WorkedMinutes = COALESCE(@WorkedMinutes, CASE WHEN @CheckInAt IS NOT NULL AND @CheckOutAt IS NOT NULL THEN DATEDIFF(minute, @CheckInAt, @CheckOutAt) END),
 			OvertimeMinutes = @OvertimeMinutes,
 			Notes = @Notes
 		WHERE EmployeeId = @EmployeeId AND AttendanceDate = @AttendanceDate;
@@ -579,7 +618,9 @@ BEGIN
 			)
 			VALUES (
 				@EmployeeId, @AttendanceDate, @ShiftId, @AttendanceStatusId,
-				@CheckInAt, @CheckOutAt, @WorkedMinutes, @OvertimeMinutes, @Notes
+				@CheckInAt, @CheckOutAt,
+				COALESCE(@WorkedMinutes, CASE WHEN @CheckInAt IS NOT NULL AND @CheckOutAt IS NOT NULL THEN DATEDIFF(minute, @CheckInAt, @CheckOutAt) END),
+				@OvertimeMinutes, @Notes
 			);
 		END;
 

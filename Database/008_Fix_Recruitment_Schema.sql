@@ -170,5 +170,29 @@ IF COL_LENGTH(N'[recruitment].[Jobs]', N'PublishedAtUtc') IS NULL
 	ALTER TABLE [recruitment].[Jobs] ADD PublishedAtUtc DATETIME2(3) NULL;
 GO
 
+IF COL_LENGTH(N'[recruitment].[Jobs]', N'Requirements') IS NULL
+	ALTER TABLE [recruitment].[Jobs] ADD Requirements NVARCHAR(MAX) NULL;
+GO
+
+IF COL_LENGTH(N'[recruitment].[Jobs]', N'Location') IS NULL
+	ALTER TABLE [recruitment].[Jobs] ADD Location NVARCHAR(100) NULL;
+GO
+
+IF COL_LENGTH(N'[recruitment].[Jobs]', N'EmploymentType') IS NULL
+	ALTER TABLE [recruitment].[Jobs] ADD EmploymentType NVARCHAR(30) NULL;
+GO
+
+IF COL_LENGTH(N'[recruitment].[InterviewFeedback]', N'Strengths') IS NULL
+	ALTER TABLE [recruitment].[InterviewFeedback] ADD Strengths NVARCHAR(MAX) NULL;
+GO
+
+IF COL_LENGTH(N'[recruitment].[InterviewFeedback]', N'Concerns') IS NULL
+	ALTER TABLE [recruitment].[InterviewFeedback] ADD Concerns NVARCHAR(MAX) NULL;
+GO
+
+IF COL_LENGTH(N'[recruitment].[InterviewFeedback]', N'InterviewerUserId') IS NULL
+	ALTER TABLE [recruitment].[InterviewFeedback] ADD InterviewerUserId BIGINT NULL;
+GO
+
 PRINT 'Recruitment schema migration completed successfully';
 GO

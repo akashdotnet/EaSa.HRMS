@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
   <title>Recruitment Workspace | EaSa HRMS</title>
+  <script>try{if(!localStorage.getItem('EaSa.hrms.accessToken'))document.documentElement.classList.add('auth-required')}catch{document.documentElement.classList.add('auth-required')}</script>
   <style>
     :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#202536;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#7b8192;--line:#e9eaf0;--purple:#6658d3;--purple-soft:#f0efff;--surface:#fff;--green:#159b72;--orange:#df8c36;--shadow:0 8px 28px #25294a0a}
-    *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}html.auth-required .app{visibility:hidden}html.auth-required #loginOverlay.hidden{display:grid!important}.icon-svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-icon{display:grid;place-items:center}.nav-icon .icon-svg{width:17px;height:17px}.module-icon .icon-svg{width:20px;height:20px}.stat-icon .icon-svg{width:17px;height:17px}
     aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px;font-weight:750;letter-spacing:-.3px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#8173ee,#5145ba);display:grid;place-items:center;color:#fff;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px;letter-spacing:.2px}.nav-label{padding:14px 10px 7px;color:#a0a4b2;font-size:10px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#6e7485;text-align:left;padding:10px;border-radius:9px;font-size:13px;margin:2px 0}.nav-item:hover{background:#f6f5ff;color:var(--purple)}.nav-item.active{background:var(--purple-soft);color:var(--purple);font-weight:650}.nav-icon{width:19px;text-align:center;font-size:15px}.nav-count{margin-left:auto;font-size:10px;background:#f0f1f5;padding:3px 7px;border-radius:10px;color:#73798a}.side-footer{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:11px;line-height:1.6}
     main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;position:sticky;top:0;z-index:2}.breadcrumb{font-size:13px;color:var(--muted)}.breadcrumb strong{color:#282d3c}.top-actions{display:flex;align-items:center;gap:13px}.icon-button{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#676d7d}.avatar{width:35px;height:35px;background:#e8e6ff;color:var(--purple);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}.content{max-width:1420px;margin:0 auto;padding:31px 36px 50px}.heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:23px}.eyebrow{color:var(--purple);font-size:11px;font-weight:750;letter-spacing:1px;text-transform:uppercase}.heading-row h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 6px}.subtitle{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 13px;color:#53596a;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}.btn-primary{background:var(--purple);color:white;border-color:var(--purple)}.btn:hover{filter:brightness(.98)}
     .banner{border:1px solid #e8e6ff;background:linear-gradient(110deg,#f1f0ff,#fff);border-radius:12px;padding:14px 17px;display:flex;align-items:center;gap:12px;color:#626780;font-size:12px;margin-bottom:20px}.banner-icon{width:30px;height:30px;display:grid;place-items:center;background:#fff;border-radius:9px;color:var(--purple);font-weight:800}.banner strong{color:#36324f}.banner a{color:var(--purple);font-weight:650;text-decoration:none;margin-left:auto;white-space:nowrap}
     .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:17px 18px;min-height:116px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:#f0efff;color:var(--purple)}.stat-value{font-size:25px;font-weight:700;letter-spacing:-.7px;margin:11px 0 4px;color:#24293a}.stat-note{font-size:10px;color:#a0a4b2}.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:18px}.panel{padding:18px 19px;min-height:262px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.panel h2{font-size:14px;margin:0;color:#2e3343}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}.select{border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:#666c7c;background:#fff;font-size:11px}.chart-empty{height:174px;display:grid;place-items:center;text-align:center;color:#a1a5b2;font-size:11px;position:relative}.chart-empty:before{content:"";position:absolute;left:7px;right:7px;top:32px;bottom:25px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 38px,#f0f1f5 39px,#f0f1f5 40px);border-bottom:1px solid #edeef3}.chart-empty span{position:relative;background:#fff;padding:9px 12px}.funnel{display:grid;gap:10px;padding-top:12px}.funnel-row{display:grid;grid-template-columns:74px 1fr 24px;gap:10px;align-items:center;font-size:11px;color:#777d8c}.bar{height:8px;background:#f1f0ff;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:#8377e8;width:0}.funnel-row b{font-weight:600;text-align:right;color:#4a5060}
     .lower-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.table-wrap{overflow:auto;margin-top:15px}.table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.table th{font-size:10px;color:#9a9eab;font-weight:650;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{padding:12px 8px;border-bottom:1px solid #f2f2f5;color:#8e93a1;font-size:11px}.empty-row{text-align:center!important;padding:34px 10px!important}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card{padding:17px;transition:transform .15s,border-color .15s;cursor:pointer}.module-card:hover{transform:translateY(-2px);border-color:#d6d2ff}.module-card-head{display:flex;align-items:center;gap:11px}.module-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:#f1f0ff;color:var(--purple);font-size:17px}.module-card h3{font-size:13px;margin:0}.module-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0}.module-link{font-size:10px;color:var(--purple);font-weight:650}.route-list{display:grid;gap:9px;margin-top:18px}.route{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:11px}.method{font-size:9px;font-weight:750;color:var(--green);background:#eaf8f3;border-radius:5px;padding:4px 6px;text-align:center}.route code{color:#505669}.route small{color:#a0a4b2}.hidden{display:none!important}
-    .trend-chart{height:190px;margin-top:7px}.trend-chart svg{width:100%;height:100%;overflow:visible}.trend-chart text{font-family:inherit;font-size:10px;fill:#969bab}.trend-chart .gridline{stroke:#eeeef3;stroke-width:1}.trend-chart .area{fill:url(#trendFill)}.trend-chart .line-apps{fill:none;stroke:#695bd5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.trend-chart .line-hires{fill:none;stroke:#36b58a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.trend-chart .dot-apps{fill:#fff;stroke:#695bd5;stroke-width:2.5}.trend-chart .dot-hires{fill:#fff;stroke:#36b58a;stroke-width:2.5}.chart-legend{display:flex;gap:15px;align-items:center;font-size:10px;color:#858a99;margin:4px 0 0 39px}.legend-dot{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px;background:#695bd5}.legend-dot.green{background:#36b58a}.funnel-row .bar i{display:block;height:100%;border-radius:10px;background:#8377e8;transition:width .3s}.stat-change{color:#159b72;font-weight:650}.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:#eaf8f3;color:#159b72}.badge.interview{background:#f0efff;color:#6658d3}.badge.review{background:#fff4e8;color:#ba7626}.status-banner{padding:10px 13px;border-radius:9px;font-size:12px;margin-bottom:15px}.status-banner.error{background:#fff0f0;color:#a63b3b;border:1px solid #f5d4d4}.status-banner.info{background:#f0efff;color:#5148a8;border:1px solid #e5e2ff}.status-banner.success{background:#eaf8f3;color:#167653;border:1px solid #d5f0e5}.login-overlay{position:fixed;inset:0;background:#17172c66;z-index:10;display:grid;place-items:center;padding:18px}.login-card{width:min(420px,100%);padding:26px}.login-card h2{margin:0 0 7px}.login-card p{color:var(--muted);font-size:12px;line-height:1.6}.login-card label{display:block;font-size:11px;font-weight:650;margin:14px 0 6px}.login-card input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}.login-card .btn{margin-top:16px;justify-content:center;width:100%}.login-error{min-height:18px;color:#ad3d3d;font-size:11px;margin-top:9px}.dashboard-loading{opacity:.55;pointer-events:none}.table strong{color:#343949}.dashboard-grid.secondary{grid-template-columns:1fr 1fr}.bars-list{display:grid;gap:12px;margin-top:17px}.data-bar-row{display:grid;grid-template-columns:minmax(76px,1fr) 3fr 30px;align-items:center;gap:10px;color:#727888;font-size:11px}.data-bar{height:8px;background:#f0eff6;border-radius:8px;overflow:hidden}.data-bar i{display:block;height:100%;background:#8275e2;border-radius:8px}.performance-row{display:grid;grid-template-columns:1fr 2fr 44px;gap:9px;align-items:center;font-size:11px;color:#6f7585;margin:12px 0}.performance-bar{height:7px;background:#f0eff6;border-radius:8px;overflow:hidden}.performance-bar i{display:block;height:100%;background:#42b28a;border-radius:8px}.table-empty{color:#9a9eab;text-align:center;padding:25px 8px!important}
+    .trend-chart{height:190px;margin-top:7px}.trend-chart svg{width:100%;height:100%;overflow:visible}.trend-chart text{font-family:inherit;font-size:10px;fill:#969bab}.trend-chart .gridline{stroke:#eeeef3;stroke-width:1}.trend-chart .area{fill:url(#trendFill)}.trend-chart .line-apps{fill:none;stroke:#695bd5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.trend-chart .line-hires{fill:none;stroke:#36b58a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.trend-chart .dot-apps{fill:#fff;stroke:#695bd5;stroke-width:2.5}.trend-chart .dot-hires{fill:#fff;stroke:#36b58a;stroke-width:2.5}.chart-legend{display:flex;gap:15px;align-items:center;font-size:10px;color:#858a99;margin:4px 0 0 39px}.legend-dot{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px;background:#695bd5}.legend-dot.green{background:#36b58a}.funnel-row .bar i{display:block;height:100%;border-radius:10px;background:#8377e8;transition:width .3s}.stat-change{color:#159b72;font-weight:650}.badge{font-size:10px;padding:4px 8px;border-radius:20px;background:#eaf8f3;color:#159b72}.badge.interview{background:#f0efff;color:#6658d3}.badge.review{background:#fff4e8;color:#ba7626}.status-banner{padding:10px 13px;border-radius:9px;font-size:12px;margin-bottom:15px}.status-banner.error{background:#fff0f0;color:#a63b3b;border:1px solid #f5d4d4}.status-banner.info{background:#f0efff;color:#5148a8;border:1px solid #e5e2ff}.status-banner.success{background:#eaf8f3;color:#167653;border:1px solid #d5f0e5}.login-overlay{position:fixed;inset:0;background:#f6f7fb;z-index:10;display:grid;place-items:center;padding:18px}.login-card{width:min(420px,100%);padding:32px;box-shadow:0 18px 60px #25294a12}.login-card .brand-mark{margin-bottom:20px}.login-card h2{margin:0 0 7px}.login-card p{color:var(--muted);font-size:12px;line-height:1.6}.login-card label{display:block;font-size:11px;font-weight:650;margin:14px 0 6px}.login-card input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}.login-card .btn{margin-top:16px;justify-content:center;width:100%}.login-error{min-height:18px;color:#ad3d3d;font-size:11px;margin-top:9px}.dashboard-loading{opacity:.55;pointer-events:none}.table strong{color:#343949}.dashboard-grid.secondary{grid-template-columns:1fr 1fr}.bars-list{display:grid;gap:12px;margin-top:17px}.data-bar-row{display:grid;grid-template-columns:minmax(76px,1fr) 3fr 30px;align-items:center;gap:10px;color:#727888;font-size:11px}.data-bar{height:8px;background:#f0eff6;border-radius:8px;overflow:hidden}.data-bar i{display:block;height:100%;background:#8275e2;border-radius:8px}.performance-row{display:grid;grid-template-columns:1fr 2fr 44px;gap:9px;align-items:center;font-size:11px;color:#6f7585;margin:12px 0}.performance-bar{height:7px;background:#f0eff6;border-radius:8px;overflow:hidden}.performance-bar i{display:block;height:100%;background:#42b28a;border-radius:8px}.table-empty{color:#9a9eab;text-align:center;padding:25px 8px!important}
 
     @media(max-width:1050px){.app{grid-template-columns:215px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:26px 22px}.topbar{padding:0 22px}}
     @media(max-width:720px){.app{display:block}aside{position:fixed;z-index:4;left:0;top:0;width:252px;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.topbar{height:62px;padding:0 15px}.content{padding:22px 15px}.heading-row{display:block}.actions{margin-top:15px}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.module-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:13px;min-height:105px}.stat-value{font-size:22px}.banner{align-items:flex-start}.banner a{margin-left:0}.top-actions{gap:7px}}
@@ -21,8 +22,10 @@
     @keyframes spin{to{transform:rotate(360deg)}}
   </style>
   <style>
-    .module-workspace{display:grid;gap:15px}.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.module-toolbar h2{margin:0;font-size:16px}.module-toolbar-actions,.module-tabs,.module-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.module-search,.module-form input,.module-form textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}.module-search{min-width:220px;background:#fff}.module-tabs{border-bottom:1px solid var(--line);padding-bottom:10px}.module-tab{border:1px solid var(--line);border-radius:8px;background:#fff;color:#606779;padding:8px 11px;font-size:11px}.module-tab.active{background:var(--purple-soft);border-color:#dedaff;color:var(--purple);font-weight:650}.module-data{overflow:auto}.module-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.module-table th{font-size:10px;color:#9297a5;text-transform:uppercase;letter-spacing:.5px;padding:11px 10px;border-bottom:1px solid var(--line)}.module-table td{font-size:12px;color:#555b6c;padding:11px 10px;border-bottom:1px solid #f0f0f4;max-width:280px;overflow:hidden;text-overflow:ellipsis}.module-state{padding:22px;border-radius:9px;background:#f8f8fb;color:var(--muted);font-size:12px}.module-state.error{background:#fff0f0;color:#a63b3b}.module-form{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:1/-1}.module-form h3{margin:0;font-size:14px}.module-form label{display:grid;gap:6px;font-size:11px;color:#5e6474}.module-form textarea{min-height:85px;resize:vertical}.module-form .form-actions{display:flex;justify-content:flex-end;gap:8px}.module-row-actions .btn{padding:6px 8px;font-size:10px}.module-count{font-size:11px;color:var(--muted)}
-    @media(max-width:720px){.module-form{grid-template-columns:1fr}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:auto}.module-search{min-width:0;width:100%}}
+    .module-workspace{display:grid;gap:15px}.module-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.module-toolbar h2{margin:0;font-size:16px}.module-toolbar-actions,.module-tabs,.module-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.module-search,.module-form input,.module-form textarea,.module-form select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}.module-search{min-width:220px;background:#fff}.module-form select{background-color:#fff;cursor:pointer}.module-tabs{border-bottom:1px solid var(--line);padding-bottom:10px}.module-tab{border:1px solid var(--line);border-radius:8px;background:#fff;color:#606779;padding:8px 11px;font-size:11px}.module-tab.active{background:var(--purple-soft);border-color:#dedaff;color:var(--purple);font-weight:650}.module-data{overflow:auto}.module-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.module-table th{font-size:10px;color:#9297a5;text-transform:uppercase;letter-spacing:.5px;padding:11px 10px;border-bottom:1px solid var(--line)}.module-table td{font-size:12px;color:#555b6c;padding:11px 10px;border-bottom:1px solid #f0f0f4;max-width:280px;overflow:hidden;text-overflow:ellipsis}.module-state{padding:22px;border-radius:9px;background:#f8f8fb;color:var(--muted);font-size:12px}.module-state.error{background:#fff0f0;color:#a63b3b}.module-form{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:1/-1}.module-form h3{margin:0;font-size:14px}.module-form label{display:grid;gap:6px;font-size:11px;color:#5e6474}.module-form textarea{min-height:85px;resize:vertical}.module-form .form-actions{display:flex;justify-content:flex-end;gap:8px}.module-row-actions .btn{padding:6px 8px;font-size:10px}.module-count{font-size:11px;color:var(--muted)}
+    .record-details{padding:18px}.record-details h3{margin:0 0 12px;font-size:14px}.record-details dl{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:8px 14px;margin:0}.record-details dt{font-size:11px;color:var(--muted)}.record-details dd{margin:0;font-size:12px;overflow-wrap:anywhere}
+    .attendance-calendar{min-width:690px;padding:14px}.attendance-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.attendance-weekday{padding:7px 5px;text-align:center;color:#858a99;font-size:10px;font-weight:700;text-transform:uppercase}.attendance-day{min-height:112px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#fff}.attendance-day.outside{background:#f8f8fb;border-color:transparent}.attendance-day.today{border-color:#9c92ec;box-shadow:inset 0 0 0 1px #9c92ec}.attendance-day-number{font-size:11px;font-weight:700;color:#52586a;margin-bottom:7px}.attendance-day.outside .attendance-day-number{color:#b4b8c2}.attendance-event{display:block;width:100%;margin:4px 0;padding:5px 6px;border:0;border-radius:6px;background:#eaf8f3;color:#187759;text-align:left;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attendance-event.present{background:#eaf8f3;color:#187759}.attendance-event.late{background:#fff4e8;color:#a86b20}.attendance-event.absent{background:#fff0f0;color:#a63b3b}.attendance-event.half-day{background:#f0efff;color:#5a50b7}.attendance-event.on-leave{background:#eaf2ff;color:#3c63a0}.attendance-event.holiday,.attendance-event.week-off{background:#f2f3f6;color:#676d7d}.attendance-more{display:block;width:100%;border:0;background:transparent;text-align:left;font-size:10px;color:var(--purple);padding:3px 5px}.attendance-calendar-legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 0 12px;color:var(--muted);font-size:10px}.attendance-legend-item{display:flex;align-items:center;gap:5px}.attendance-legend-dot{width:8px;height:8px;border-radius:50%;background:#159b72}.attendance-legend-dot.late{background:#df8c36}.attendance-legend-dot.absent{background:#d85c5c}.attendance-legend-dot.half-day{background:#6658d3}.attendance-legend-dot.on-leave{background:#4b78bb}.attendance-month-nav{display:flex;align-items:center;gap:7px}.attendance-month-label{min-width:120px;text-align:center;font-size:12px;font-weight:650;color:#454b5c}
+    @media(max-width:720px){.module-form{grid-template-columns:1fr}.module-form h3,.module-form .form-actions,.module-form .form-error{grid-column:auto}.module-search{min-width:0;width:100%}.record-details dl{grid-template-columns:1fr}.attendance-calendar{min-width:620px;padding:9px}.attendance-day{min-height:90px;padding:5px}.attendance-calendar-grid{gap:4px}}
   </style>
 </head>
 <body>
@@ -30,45 +33,48 @@
   <aside id="sidebar">
     <div class="brand"><div class="brand-mark">B</div><div>EaSa HRMS<small>RECRUITMENT WORKSPACE</small></div></div>
     <div class="nav-label">Workspace</div>
-    <button class="nav-item active" data-page="dashboard"><span class="nav-icon">â–¦</span>Dashboard</button>
+    <button class="nav-item active" data-page="dashboard"><span class="nav-icon" aria-hidden="true"></span>Dashboard</button>
     <div class="nav-label">Recruitment</div>
-    <button class="nav-item" data-page="requisitions"><span class="nav-icon">â–¤</span>Requisitions</button>
-    <button class="nav-item" data-page="jobs"><span class="nav-icon">â–£</span>Jobs</button>
-    <button class="nav-item" data-page="candidates"><span class="nav-icon">â™™</span>Candidates &amp; Resumes</button>
-    <button class="nav-item" data-page="applications"><span class="nav-icon">â–§</span>Applications</button>
-    <button class="nav-item" data-page="interviews"><span class="nav-icon">â—·</span>Interviews</button>
-    <button class="nav-item" data-page="assessments"><span class="nav-icon">âœ“</span>Assessments</button>
-    <button class="nav-item" data-page="offers"><span class="nav-icon">â—‡</span>Offers</button>
-    <button class="nav-item" data-page="onboarding"><span class="nav-icon">â‡¥</span>Onboarding</button>
+    <button class="nav-item" data-page="requisitions"><span class="nav-icon" aria-hidden="true"></span>Requisitions</button>
+    <button class="nav-item" data-page="jobs"><span class="nav-icon" aria-hidden="true"></span>Jobs</button>
+    <button class="nav-item" data-page="candidates"><span class="nav-icon" aria-hidden="true"></span>Candidates &amp; Resumes</button>
+    <button class="nav-item" data-page="applications"><span class="nav-icon" aria-hidden="true"></span>Applications</button>
+    <button class="nav-item" data-page="interviews"><span class="nav-icon" aria-hidden="true"></span>Interviews</button>
+    <button class="nav-item" data-page="assessments"><span class="nav-icon" aria-hidden="true"></span>Assessments</button>
+    <button class="nav-item" data-page="offers"><span class="nav-icon" aria-hidden="true"></span>Offers</button>
+    <button class="nav-item" data-page="onboarding"><span class="nav-icon" aria-hidden="true"></span>Onboarding</button>
+    <div class="nav-label">People</div>
+    <button class="nav-item" data-page="leave"><span class="nav-icon" aria-hidden="true"></span>Leave</button>
+    <button class="nav-item" data-page="attendance"><span class="nav-icon" aria-hidden="true"></span>Attendance</button>
     <div class="nav-label">Administration</div>
-    <button class="nav-item" data-page="organization"><span class="nav-icon">âŒ‚</span>Organization &amp; Masters</button>
-    <button class="nav-item" data-page="users"><span class="nav-icon">â™§</span>Users &amp; Roles</button>
-    <button class="nav-item" data-page="communications"><span class="nav-icon">âœ‰</span>Email &amp; Notifications</button>
-    <button class="nav-item" data-page="reports"><span class="nav-icon">â–¥</span>Reports</button>
+    <button class="nav-item" data-page="organization"><span class="nav-icon" aria-hidden="true"></span>Organization &amp; Masters</button>
+    <button class="nav-item" data-page="users"><span class="nav-icon" aria-hidden="true"></span>Users &amp; Roles</button>
+    <button class="nav-item" data-page="communications"><span class="nav-icon" aria-hidden="true"></span>Email &amp; Notifications</button>
+    <button class="nav-item" data-page="reports"><span class="nav-icon" aria-hidden="true"></span>Reports</button>
     <div class="side-footer">Recruitment Management<br>API v1 | Recruitment workspace</div>
   </aside>
   <main>
     <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px"><button class="icon-button" id="menuToggle" aria-label="Toggle navigation">â˜°</button><div class="breadcrumb">Workspace <span style="color:#c3c5ce">/</span> <strong id="crumb">Dashboard</strong></div></div>
-      <div class="top-actions"><a class="btn" href="/swagger" target="_blank" rel="noreferrer">API docs â†—</a><button class="btn btn-primary" id="signInButton" type="button">Sign in</button><button class="btn hidden" id="signOutButton" type="button">Sign out</button><div class="avatar" id="userBadge">HR</div></div>
+      <div style="display:flex;align-items:center;gap:12px"><button class="icon-button" id="menuToggle" aria-label="Toggle navigation"></button><div class="breadcrumb">Workspace <span style="color:#c3c5ce">/</span> <strong id="crumb">Dashboard</strong></div></div>
+      <div class="top-actions"><a class="btn" href="/swagger" target="_blank" rel="noreferrer">API docs</a><button class="btn btn-primary" id="signInButton" type="button">Sign in</button><button class="btn hidden" id="signOutButton" type="button">Sign out</button><div class="avatar" id="userBadge">HR</div></div>
     </header>
     <div class="content">
       <section id="dashboardPage">
-        <div class="heading-row"><div><div class="eyebrow">Recruitment overview</div><h1>Good morning, welcome back</h1><div class="subtitle">Hereâ€™s whatâ€™s happening across your hiring pipeline.</div></div><div class="actions"><button class="btn" id="refreshBtn">â†» &nbsp;Refresh</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">ï¼‹ &nbsp;Open API</a></div></div>
-        <div class="banner" id="dashboardStatus"><div class="banner-icon">â†»</div><div><strong>Connecting to recruitment data</strong> &nbsp; Sign in to load live dashboard metrics from your company database.</div><button class="btn btn-primary" id="bannerSignIn" type="button">Sign in</button></div>
+        <div class="heading-row"><div><div class="eyebrow">Recruitment overview</div><h1>Good morning, welcome back</h1><div class="subtitle">Here is what is happening across your hiring pipeline.</div></div><div class="actions"><button class="btn" id="refreshBtn">Refresh</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API</a></div></div>
+        <div class="banner" id="dashboardStatus"><div class="banner-icon" aria-hidden="true"></div><div><strong>Connecting to recruitment data</strong> &nbsp; Sign in to load live dashboard metrics from your company database.</div><button class="btn btn-primary" id="bannerSignIn" type="button">Sign in</button></div>
         <div class="stats" id="dashboardMetrics">
-          <article class="card stat"><div class="stat-top">Open positions <span class="stat-icon">â–£</span></div><div class="stat-value" id="metricOpenPositions">â€”</div><div class="stat-note">Current open jobs</div></article>
-          <article class="card stat"><div class="stat-top">Candidates <span class="stat-icon" style="background:#eaf8f3;color:#159b72">â™™</span></div><div class="stat-value" id="metricCandidates">â€”</div><div class="stat-note">Candidates in your company</div></article>
-          <article class="card stat"><div class="stat-top">Interviews this week <span class="stat-icon" style="background:#fff4e8;color:#df8c36">â—·</span></div><div class="stat-value" id="metricInterviews">â€”</div><div class="stat-note">Scheduled in the next 7 days</div></article>
-          <article class="card stat"><div class="stat-top">Offers pending <span class="stat-icon" style="background:#fceef3;color:#c85b82">â—‡</span></div><div class="stat-value" id="metricOffers">â€”</div><div class="stat-note">Awaiting approval or response</div></article>
+          <article class="card stat"><div class="stat-top">Open positions <span class="stat-icon" aria-hidden="true"></span></div><div class="stat-value" id="metricOpenPositions">-</div><div class="stat-note">Current open jobs</div></article>
+          <article class="card stat"><div class="stat-top">Candidates <span class="stat-icon" style="background:#eaf8f3;color:#159b72" aria-hidden="true"></span></div><div class="stat-value" id="metricCandidates">-</div><div class="stat-note">Candidates in your company</div></article>
+          <article class="card stat"><div class="stat-top">Interviews this week <span class="stat-icon" style="background:#fff4e8;color:#df8c36" aria-hidden="true"></span></div><div class="stat-value" id="metricInterviews">-</div><div class="stat-note">Scheduled in the next 7 days</div></article>
+          <article class="card stat"><div class="stat-top">Offers pending <span class="stat-icon" style="background:#fceef3;color:#c85b82" aria-hidden="true"></span></div><div class="stat-value" id="metricOffers">-</div><div class="stat-note">Awaiting approval or response</div></article>
         </div>
         <div class="dashboard-grid">
           <article class="card panel"><div class="panel-head"><div><h2>Recruitment trends</h2><div class="panel-sub">Applications and hires over the last 6 months</div></div><span class="badge interview">Live data</span></div><div class="trend-chart"><svg id="trendSvg" viewBox="0 0 600 200" role="img" aria-label="Monthly applications and hires"></svg></div><div class="chart-legend"><span><i class="legend-dot"></i>Applications</span><span><i class="legend-dot green"></i>Hires</span></div></article>
           <article class="card panel"><div class="panel-head"><div><h2>Application funnel</h2><div class="panel-sub">Applications grouped by current status</div></div><span class="badge interview" id="funnelTotal">Live data</span></div><div class="funnel" id="funnelRows"><div class="table-empty">Sign in to load application stages.</div></div><div class="panel-sub" id="funnelConversion" style="margin-top:14px"></div></article>
         </div>
         <div class="lower-grid">
-          <article class="card panel"><div class="panel-head"><div><h2>Recent applications</h2><div class="panel-sub">Latest candidates in your pipeline</div></div><button class="btn" data-open="applications">View applications â†’</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Stage</th><th>Applied</th></tr></thead><tbody id="recentApplicationsBody"><tr><td class="table-empty" colspan="4">Sign in to load recent applications.</td></tr></tbody></table></div></article>
-          <article class="card panel"><div class="panel-head"><div><h2>Upcoming interviews</h2><div class="panel-sub">Your next scheduled conversations</div></div><button class="btn" data-open="interviews">View schedule â†’</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Interview</th><th>Date</th></tr></thead><tbody id="upcomingInterviewsBody"><tr><td class="table-empty" colspan="3">Sign in to load upcoming interviews.</td></tr></tbody></table></div></article>
+          <article class="card panel"><div class="panel-head"><div><h2>Recent applications</h2><div class="panel-sub">Latest candidates in your pipeline</div></div><button class="btn" data-open="applications">View applications</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Stage</th><th>Applied</th></tr></thead><tbody id="recentApplicationsBody"><tr><td class="table-empty" colspan="4">Sign in to load recent applications.</td></tr></tbody></table></div></article>
+          <article class="card panel"><div class="panel-head"><div><h2>Upcoming interviews</h2><div class="panel-sub">Your next scheduled conversations</div></div><button class="btn" data-open="interviews">View schedule</button></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Interview</th><th>Date</th></tr></thead><tbody id="upcomingInterviewsBody"><tr><td class="table-empty" colspan="3">Sign in to load upcoming interviews.</td></tr></tbody></table></div></article>
         </div>
         <div class="dashboard-grid secondary">
           <article class="card panel"><div class="panel-head"><div><h2>Job status</h2><div class="panel-sub">Open and closed jobs in your company</div></div></div><div class="bars-list" id="jobStatusRows"><div class="table-empty">Sign in to load job status.</div></div></article>
@@ -78,7 +84,7 @@
         <div class="module-grid" id="moduleGrid"></div>
       </section>
       <section id="modulePage" class="hidden">
-        <div class="heading-row"><div><div class="eyebrow">Recruitment workspace</div><h1 id="moduleTitle">Module</h1><div class="subtitle" id="moduleDescription"></div></div><div class="actions"><button class="btn" id="backBtn">â† &nbsp;Dashboard</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API docs â†—</a></div></div>
+        <div class="heading-row"><div><div class="eyebrow">Recruitment workspace</div><h1 id="moduleTitle">Module</h1><div class="subtitle" id="moduleDescription"></div></div><div class="actions"><button class="btn" id="backBtn">Dashboard</button><a class="btn btn-primary" href="/swagger" target="_blank" rel="noreferrer">Open API docs</a></div></div>
         <div id="moduleWorkspace" class="module-workspace" aria-live="polite"></div>
       </section>
     </div>
@@ -86,13 +92,13 @@
 </div>
 <div class="login-overlay hidden" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <form class="card login-card" id="loginForm">
+    <div class="brand-mark" aria-hidden="true">B</div>
     <div class="eyebrow">EaSa HRMS</div><h2 id="loginTitle">Sign in to your workspace</h2>
     <p>Use your recruitment account to load company dashboard metrics and activity.</p>
     <label for="loginEmail">Email</label><input id="loginEmail" name="email" type="email" autocomplete="username" required>
     <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
     <div class="login-error" id="loginError" role="alert"></div>
     <button class="btn btn-primary" id="loginSubmit" type="submit">Sign in</button>
-    <button class="btn" id="loginCancel" type="button">Cancel</button>
   </form>
 </div>
 
@@ -101,22 +107,27 @@
 
 <script>
   const modules = [
-    {id:'requisitions',name:'Requisitions',icon:'â–¤',description:'Create hiring requests and manage approval workflows.',action:'requisitions',resources:[{label:'Requisitions',path:'requisitions',available:true}],fields:[{key:'departmentId',label:'Department ID',required:true},{key:'requestedById',label:'Requested by user ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'headcount',label:'Headcount',type:'number',required:true},{key:'budgetMin',label:'Minimum budget',type:'number',required:true},{key:'budgetMax',label:'Maximum budget',type:'number',required:true}],updateFields:['departmentId','title','headcount','budgetMin','budgetMax']},
-    {id:'jobs',name:'Jobs',icon:'â–£',description:'Manage job postings, publishing, and hiring metrics.',action:'jobs',resources:[{label:'Jobs',path:'jobs',available:true}],fields:[{key:'requisitionId',label:'Approved requisition ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'slug',label:'Slug',required:true,maxLength:180},{key:'description',label:'Description',type:'textarea',required:true},{key:'requirements',label:'Requirements',type:'textarea'},{key:'location',label:'Location',required:true,maxLength:100},{key:'employmentType',label:'Employment type',required:true,maxLength:30},{key:'closingDate',label:'Closing date',type:'date'}],updateFields:['title','slug','description','requirements','location','employmentType','closingDate']},
-    {id:'candidates',name:'Candidates & Resumes',icon:'â™™',description:'Keep candidate profiles, documents, notes, and resumes together.',action:'candidates',resources:[{label:'Candidates',path:'candidates',available:true}],fields:[{key:'firstName',label:'First name',required:true},{key:'lastName',label:'Last name',required:true},{key:'email',label:'Email',type:'email',required:true},{key:'phone',label:'Phone',required:true},{key:'linkedInUrl',label:'LinkedIn URL',type:'url'},{key:'portfolioUrl',label:'Portfolio URL',type:'url'},{key:'resumeUrl',label:'Resume URL',type:'url',required:true},{key:'source',label:'Source',required:true}],updateFields:['firstName','lastName','email','phone','linkedInUrl','portfolioUrl','resumeUrl','source']},
-    {id:'applications',name:'Applications',icon:'â–§',description:'Track candidate applications, assignments, status, and activity.',action:'applications',resources:[{label:'Applications',path:'applications',available:true}],fields:[{key:'jobPostingId',label:'Job ID',required:true},{key:'candidateId',label:'Candidate ID',required:true}]},
-    {id:'interviews',name:'Interviews',icon:'â—·',description:'Schedule interviews, manage feedback, and view the calendar.',action:'interviews',resources:[{label:'Interviews',path:'interviews',available:true},{label:'Calendar',path:'interviews/calendar',available:true,allowCreate:false,actions:false}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'roundName',label:'Interview round',required:true},{key:'scheduledAt',label:'Scheduled date and time',type:'datetime-local',required:true},{key:'durationMinutes',label:'Duration (minutes)',type:'number',required:true},{key:'meetingLink',label:'Meeting link',type:'url'},{key:'location',label:'Location'}],updateFields:['roundName','scheduledAt','durationMinutes','meetingLink','location']},
-    {id:'assessments',name:'Assessments',icon:'âœ“',description:'Create assessments and review candidate submissions and results.',resources:[{label:'Assessments',path:'assessments',available:false}]},
-    {id:'offers',name:'Offers',icon:'â—‡',description:'Prepare, approve, send, and track candidate offers.',action:'offers',resources:[{label:'Offers',path:'offers',available:true}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'offeredSalary',label:'Offered salary',type:'number',required:true},{key:'joiningDate',label:'Joining date',type:'date',required:true},{key:'expiryDate',label:'Expiry date',type:'date',required:true},{key:'offerLetterUrl',label:'Offer letter URL',type:'url'}],updateFields:['offeredSalary','joiningDate','expiryDate','offerLetterUrl']},
-    {id:'onboarding',name:'Onboarding',icon:'â‡¥',description:'Coordinate joining tasks, documents, and employee conversion.',resources:[{label:'Onboarding',path:'onboarding',available:false}]},
-    {id:'organization',name:'Organization & Masters',icon:'âŒ‚',description:'Maintain companies, departments, designations, locations, and skills.',resources:[{label:'Companies',path:'companies',available:false},{label:'Departments',path:'departments',available:false},{label:'Designations',path:'designations',available:false},{label:'Locations',path:'locations',available:false},{label:'Skills',path:'skills',available:false},{label:'Employment types',path:'employment-types',available:false}]},
-    {id:'users',name:'Users & Roles',icon:'â™§',description:'Manage recruiter accounts, access roles, and permissions.',resources:[{label:'Users',path:'users',available:false},{label:'Roles',path:'roles',available:false},{label:'Permissions',path:'permissions',available:false}]},
-    {id:'communications',name:'Email & Notifications',icon:'âœ‰',description:'Manage templates, email delivery logs, and user notifications.',resources:[{label:'Email templates',path:'email-templates',available:false},{label:'Email logs',path:'emails/logs',available:false},{label:'Notifications',path:'notifications',available:false}]},
-    {id:'reports',name:'Reports',icon:'â–¥',description:'Explore recruitment, sourcing, recruiter, offer, and interview reports.',resources:[{label:'Recruitment summary',path:'reports/recruitment-summary',available:false},{label:'Source analysis',path:'reports/source-analysis',available:false},{label:'Recruiter performance',path:'reports/recruiter-performance',available:false},{label:'Time to hire',path:'reports/time-to-hire',available:false},{label:'Offer conversion',path:'reports/offer-conversion',available:false},{label:'Interview analysis',path:'reports/interview-analysis',available:false}]}
+    {id:'requisitions',name:'Requisitions',icon:'requisitions',description:'Create hiring requests and manage approval workflows.',action:'requisitions',resources:[{label:'Requisitions',path:'requisitions',available:true}],fields:[{key:'departmentId',label:'Department ID',required:true},{key:'requestedById',label:'Requested by user ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'headcount',label:'Headcount',type:'number',required:true},{key:'budgetMin',label:'Minimum budget',type:'number',required:true},{key:'budgetMax',label:'Maximum budget',type:'number',required:true}],updateFields:['departmentId','title','headcount','budgetMin','budgetMax']},
+    {id:'jobs',name:'Jobs',icon:'jobs',description:'Manage job postings, publishing, and hiring metrics.',action:'jobs',resources:[{label:'Jobs',path:'jobs',available:true}],fields:[{key:'requisitionId',label:'Approved requisition ID',required:true},{key:'title',label:'Title',required:true,maxLength:150},{key:'slug',label:'Slug',required:true,maxLength:180},{key:'description',label:'Description',type:'textarea',required:true},{key:'requirements',label:'Requirements',type:'textarea'},{key:'location',label:'Location',required:true,maxLength:100},{key:'employmentType',label:'Employment type',required:true,maxLength:30},{key:'closingDate',label:'Closing date',type:'date'}],updateFields:['title','slug','description','requirements','location','employmentType','closingDate']},
+    {id:'candidates',name:'Candidates & Resumes',icon:'candidates',description:'Keep candidate profiles, documents, notes, and resumes together.',action:'candidates',resources:[{label:'Candidates',path:'candidates',available:true}],fields:[{key:'firstName',label:'First name',required:true},{key:'lastName',label:'Last name',required:true},{key:'email',label:'Email',type:'email',required:true},{key:'phone',label:'Phone',required:true},{key:'linkedInUrl',label:'LinkedIn URL',type:'url'},{key:'portfolioUrl',label:'Portfolio URL',type:'url'},{key:'source',label:'Source',required:true}],updateFields:['firstName','lastName','email','phone','linkedInUrl','portfolioUrl','source']},
+    {id:'applications',name:'Applications',icon:'▧',description:'Track candidate applications, assignments, status, and activity.',action:'applications',resources:[{label:'Applications',path:'applications',available:true}],fields:[{key:'jobId',label:'Job ID',required:true},{key:'candidateId',label:'Candidate ID',required:true}]},
+    {id:'interviews',name:'Interviews',icon:'◷',description:'Schedule interviews, manage feedback, and view the calendar.',action:'interviews',resources:[{label:'Interviews',path:'interviews',available:true},{label:'Calendar',path:'interviews/calendar',available:true,allowCreate:false,actions:false}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'roundName',label:'Interview round',required:true},{key:'scheduledAtUtc',label:'Scheduled date and time',type:'datetime-local',required:true},{key:'durationMinutes',label:'Duration (minutes)',type:'number',required:true},{key:'meetingLink',label:'Meeting link',type:'url'},{key:'location',label:'Location'}],updateFields:['roundName','scheduledAtUtc','durationMinutes','meetingLink','location']},
+    {id:'assessments',name:'Assessments',icon:'✓',description:'Create assessments and review candidate submissions and results.',action:'assessments',resources:[{label:'Assessments',path:'assessments',available:true}],fields:[{key:'assessmentName',label:'Assessment name',required:true},{key:'assessmentType',label:'Assessment type',required:true}],updateFields:['assessmentName','assessmentType']},
+    {id:'offers',name:'Offers',icon:'offers',description:'Prepare, approve, send, and track candidate offers.',action:'offers',resources:[{label:'Offers',path:'offers',available:true}],fields:[{key:'applicationId',label:'Application ID',required:true},{key:'offeredSalary',label:'Offered salary',type:'number',required:true},{key:'joiningDate',label:'Joining date',type:'date',required:true},{key:'expiryDate',label:'Expiry date',type:'date',required:true},{key:'offerLetterUrl',label:'Offer letter URL',type:'url'}],updateFields:['offeredSalary','joiningDate','expiryDate','offerLetterUrl']},
+    {id:'onboarding',name:'Onboarding',icon:'⇥',description:'Coordinate joining tasks, documents, and employee conversion.',action:'onboarding',resources:[{label:'Onboarding',path:'onboarding',available:true}],fields:[{key:'candidateId',label:'Candidate ID',required:true},{key:'applicationId',label:'Application ID',required:true},{key:'joiningDate',label:'Joining date',type:'date',required:true}]},
+    {id:'leave',name:'Leave',icon:'leave',description:'Submit and review leave requests, balances, leave types, and adjustments.',action:'leave',resources:[{label:'Requests',path:'leave/requests',fields:[{key:'employeeId',label:'Employee',type:'select',optionPath:'leave/employees',optionValue:'employeeId',optionLabel:'employeeName',required:true},{key:'leaveTypeId',label:'Leave type',type:'select',optionPath:'leave/types?activeOnly=true',optionValue:'leaveTypeId',optionLabel:'leaveName',required:true},{key:'startDate',label:'Start date',type:'date',required:true},{key:'endDate',label:'End date',type:'date',required:true},{key:'requestedDays',label:'Requested days',type:'number',min:'0.5',step:'0.5',required:true},{key:'reason',label:'Reason',type:'textarea',maxLength:1000}],allowCreate:true},{label:'Balances',path:'leave/balances',allowCreate:false},{label:'Leave types',path:'leave/types',fields:[{key:'leaveCode',label:'Leave code',required:true,maxLength:20},{key:'leaveName',label:'Leave name',required:true,maxLength:100},{key:'isPaid',label:'Paid leave',type:'checkbox',defaultChecked:true},{key:'requiresApproval',label:'Requires approval',type:'checkbox',defaultChecked:true},{key:'isActive',label:'Active',type:'checkbox',defaultChecked:true}],updateFields:['leaveCode','leaveName','isPaid','requiresApproval','isActive'],allowCreate:true,managerOnly:true},{label:'Balance ledger',path:'leave/balances/transactions',fields:[{key:'employeeId',label:'Employee',type:'select',optionPath:'leave/employees',optionValue:'employeeId',optionLabel:'employeeName',required:true},{key:'leaveTypeId',label:'Leave type',type:'select',optionPath:'leave/types?activeOnly=true',optionValue:'leaveTypeId',optionLabel:'leaveName',required:true},{key:'effectiveDate',label:'Effective date',type:'date',required:true},{key:'daysChange',label:'Days change (+/-)',type:'number',step:'0.5',required:true},{key:'transactionType',label:'Transaction type',type:'select',options:[{value:'GRANT',label:'Grant'},{value:'ADJUSTMENT',label:'Adjustment'}],required:true},{key:'notes',label:'Notes',type:'textarea',maxLength:500}],allowCreate:true,managerOnly:true}]},
+    {id:'attendance',name:'Attendance',icon:'attendance',description:'Record daily attendance, manage shifts, review hours, and punch in or out.',action:'attendance',resources:[{label:'Daily records',path:'attendance/records',fields:[{key:'employeeId',label:'Employee',type:'select',optionPath:'attendance/employees',optionValue:'employeeId',optionLabel:'employeeName',required:true},{key:'attendanceDate',label:'Attendance date',type:'date',required:true},{key:'attendanceStatusId',label:'Status',type:'select',optionPath:'attendance/statuses',optionValue:'attendanceStatusId',optionLabel:'statusName',required:true},{key:'shiftId',label:'Shift',type:'select',optionPath:'attendance/shifts?activeOnly=true',optionValue:'shiftId',optionLabel:'shiftName'},{key:'checkInAt',label:'Check in',type:'datetime-local'},{key:'checkOutAt',label:'Check out',type:'datetime-local'},{key:'workedMinutes',label:'Worked minutes',type:'number',min:'0'},{key:'overtimeMinutes',label:'Overtime minutes',type:'number',min:'0',required:true,defaultValue:0},{key:'notes',label:'Notes',type:'textarea',maxLength:500}],updateFields:['employeeId','attendanceDate','attendanceStatusId','shiftId','checkInAt','checkOutAt','workedMinutes','overtimeMinutes','notes'],allowCreate:true},{label:'Monthly summary',path:'attendance/summary',allowCreate:false},{label:'Shifts',path:'attendance/shifts',fields:[{key:'shiftCode',label:'Shift code',required:true,maxLength:20},{key:'shiftName',label:'Shift name',required:true,maxLength:100},{key:'startTime',label:'Start time',type:'time',required:true},{key:'endTime',label:'End time',type:'time',required:true},{key:'isActive',label:'Active',type:'checkbox',defaultChecked:true}],updateFields:['shiftCode','shiftName','startTime','endTime','isActive'],allowCreate:true,managerOnly:true},{label:'Shift assignments',path:'attendance/assignments',fields:[{key:'employeeId',label:'Employee',type:'select',optionPath:'attendance/employees',optionValue:'employeeId',optionLabel:'employeeName',required:true},{key:'shiftId',label:'Shift',type:'select',optionPath:'attendance/shifts?activeOnly=true',optionValue:'shiftId',optionLabel:'shiftName',required:true},{key:'effectiveFrom',label:'Effective from',type:'date',required:true},{key:'effectiveTo',label:'Effective to',type:'date'}],updateFields:['employeeId','shiftId','effectiveFrom','effectiveTo'],allowCreate:true,managerOnly:true},{label:'Punch history',path:'attendance/punches',allowCreate:false}]},
+    {id:'organization',name:'Organization & Masters',icon:'⌂',description:'Maintain companies, departments, designations, locations, and skills.',resources:[{label:'Companies',path:'companies',available:true},{label:'Departments',path:'departments',available:true},{label:'Designations',path:'designations',available:true},{label:'Locations',path:'locations',available:true},{label:'Skills',path:'skills',available:true},{label:'Employment types',path:'employment-types',available:true}]},
+
+    {id:'users',name:'Users & Roles',icon:'♧',description:'Manage recruiter accounts, access roles, and permissions.',resources:[{label:'Users',path:'users',available:true},{label:'Roles',path:'roles',available:true},{label:'Permissions',path:'permissions',available:true}]},
+    {id:'communications',name:'Email & Notifications',icon:'✉',description:'Manage templates, email delivery logs, and user notifications.',resources:[{label:'Email templates',path:'email-templates',available:true},{label:'Email logs',path:'emails/logs',available:true},{label:'Notifications',path:'notifications',available:true}]},
+    {id:'reports',name:'Reports',icon:'▥',description:'Explore recruitment, sourcing, recruiter, offer, and interview reports.',resources:[{label:'Recruitment summary',path:'reports/recruitment-summary',available:true,allowCreate:false},{label:'Source analysis',path:'reports/source-analysis',available:true,allowCreate:false},{label:'Recruiter performance',path:'reports/recruiter-performance',available:true,allowCreate:false},{label:'Time to hire',path:'reports/time-to-hire',available:true,allowCreate:false},{label:'Offer conversion',path:'reports/offer-conversion',available:true,allowCreate:false},{label:'Interview analysis',path:'reports/interview-analysis',available:true,allowCreate:false}]}
   ];
   let activeModule=null;
   let activeResourceIndex=0;
   let moduleLoadVersion=0;
+  let attendanceCalendarMonth=new Date();
+  const moduleAccess={};
   const dashboard = document.getElementById('dashboardPage');
   const modulePage = document.getElementById('modulePage');
   const moduleGrid = document.getElementById('moduleGrid');
@@ -136,10 +147,10 @@
   modules.forEach(item=>{
     const card=document.createElement('article'); card.className='card module-card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-label','Open '+item.name+' module');
     const head=document.createElement('div'); head.className='module-card-head';
-    const icon=document.createElement('span'); icon.className='module-icon'; icon.textContent=item.icon;
+    const icon=document.createElement('span'); icon.className='module-icon';
     const title=document.createElement('h3'); title.textContent=item.name; head.append(icon,title);
     const description=document.createElement('p'); description.textContent=item.description;
-    const link=document.createElement('span'); link.className='module-link'; link.textContent='Explore module â†’';
+    const link=document.createElement('span'); link.className='module-link'; link.textContent='Explore module';
     card.append(head,description,link); card.addEventListener('click',()=>openPage(item.id));
     card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPage(item.id);}});
     moduleGrid.append(card);
@@ -155,6 +166,37 @@
   const loginOverlay=document.getElementById('loginOverlay');
   const numberFormat=new Intl.NumberFormat();
   const svgNamespace='http://www.w3.org/2000/svg';
+  const iconPaths={
+    dashboard:'M3 3h7v7H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 14h7v7H3z',
+    requisitions:'M7 3h10v18H5V5h2 M8 8h6 M8 12h8 M8 16h8',
+    jobs:'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2',
+    candidates:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21a8 8 0 0 1 16 0',
+    applications:'M7 3h10v18H5V5h2 M8 9h6 M8 13h8 M8 17h8',
+    interviews:'M3 5h18v16H3z M16 3v4 M8 3v4 M3 10h18 M8 14h3',
+    assessments:'M9 11l2 2 4-4 M5 3h14v18H5z',
+    offers:'M4 5h16v14H4z M8 9h8 M8 13h5',
+    leave:'M7 3v3 M17 3v3 M4 8h16 M5 5h14v16H5z M8 12h3 M8 16h7',
+    attendance:'M3 12h4l2-6 4 12 2-6h6',
+    onboarding:'M5 3h14v18H5z M8 8h8 M8 12h8 M8 16h5',
+    organization:'M3 21h18 M5 21V8l7-5 7 5v13 M9 21v-7h6v7',
+    users:'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M17 11h6',
+    communications:'M3 5h18v14H3z M3 7l9 6 9-6',
+    reports:'M4 19V5 M4 19h17 M8 15l3-4 3 2 5-7',
+    menu:'M3 6h18 M3 12h18 M3 18h18',
+    refresh:'M20 11a8 8 0 0 0-14-5L4 8 M4 4v4h4 M4 13a8 8 0 0 0 14 5l2-2 M20 20v-4h-4',
+    open:'M14 4h6v6 M20 4l-9 9 M18 13v6H4V5h6'
+  };
+  function renderIcon(element,name){
+    const path=iconPaths[name]||iconPaths.dashboard;
+    const svg=document.createElementNS(svgNamespace,'svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon-svg');svg.setAttribute('aria-hidden','true');
+    const shape=document.createElementNS(svgNamespace,'path');shape.setAttribute('d',path);svg.append(shape);element.replaceChildren(svg);
+  }
+  document.querySelectorAll('.nav-item').forEach(button=>renderIcon(button.querySelector('.nav-icon'),button.dataset.page));
+  document.querySelectorAll('.stat-icon').forEach((icon,index)=>renderIcon(icon,['jobs','candidates','interviews','offers'][index]));
+  document.querySelectorAll('.module-icon').forEach((icon,index)=>renderIcon(icon,modules[index].id));
+  document.querySelectorAll('.icon-button').forEach(icon=>renderIcon(icon,'menu'));
+  document.querySelectorAll('.banner-icon').forEach(icon=>renderIcon(icon,'refresh'));
 
   function showLogin(){
     document.getElementById('loginError').textContent='';
@@ -224,16 +266,48 @@
   }
 
   function displayValue(value){
-    if(value===null||value===undefined||value==='')return '—';
-    if(typeof value==='object')return JSON.stringify(value);
+    if(value===null||value===undefined)return '—';
+    if(typeof value==='string'&&!value.trim())return '—';
+    if(typeof value==='object')return JSON.stringify(value)||'—';
     return String(value);
   }
 
-  function resourceKeys(records){
+  function resourceKeys(records,item){
     const allKeys=Object.keys(records[0]||{}).filter(key=>!['isdeleted','rowversion'].includes(key.toLowerCase()));
-    const preferred=['title','name','firstname','lastname','email','jobtitle','roundname','status','currentstage','source','location','scheduledat','appliedat','createdat','headcount','offeredSalary','applicationcount'];
+    if(item.id==='requisitions'){
+      const preferred=['Title','Department','Headcount','BudgetMin','BudgetMax','Status','CreatedAtUtc'];
+      return preferred.map(name=>allKeys.find(key=>key.toLowerCase()===name.toLowerCase())).filter(Boolean);
+    }
+    const preferred=['title','name','firstname','lastname','employeename','leavename','leavetypename','attendanceStatus','requeststatus','status','currentstage','source','location','attendancedate','startdate','enddate','availabledays','pendingdays','workedminutes','overtimeminutes','punchedat','punchtype','jobtitle','roundname','scheduledat','appliedat','createdat','headcount','offeredSalary','applicationcount'];
     const ordered=preferred.map(name=>allKeys.find(key=>key.toLowerCase()===name.toLowerCase())).filter(Boolean);
     return ordered.concat(allKeys.filter(key=>!ordered.includes(key))).slice(0,7);
+  }
+
+  function recordId(item,record,resource){
+    const idFields={
+      requisitions:'requisitionId',jobs:'jobId',candidates:'candidateId',applications:'applicationId',interviews:'interviewId',offers:'offerId',
+      assessments:'assessmentId',onboarding:'onboardingId',companies:'companyId',departments:'departmentId',designations:'designationId',
+      locations:'locationId',skills:'skillId','employment-types':'employmentTypeId',users:'userId',roles:'roleId',permissions:'permissionId',
+      'email-templates':'templateId','emails/logs':'emailLogId',notifications:'notificationId',
+      'leave/requests':'leaveRequestId','leave/types':'leaveTypeId','leave/balances/transactions':'leaveBalanceTransactionId',
+      'attendance/records':'attendanceRecordId','attendance/shifts':'shiftId','attendance/assignments':'employeeShiftAssignmentId','attendance/punches':'attendancePunchId'
+    };
+    const resourcePath=resource?resource.path:item.id;
+    return getProperty(record,'id')??getProperty(record,idFields[resourcePath]||idFields[item.id]||'id');
+  }
+
+  function showRecordDetails(record,formHost){
+    const details=document.createElement('section');details.className='card record-details';details.setAttribute('aria-label','Record details');
+    const heading=document.createElement('h3');heading.textContent='Record details';details.append(heading);
+    const list=document.createElement('dl');
+    Object.entries(record||{}).filter(([key])=>!['rowversion','isdeleted'].includes(key.toLowerCase())).forEach(([key,value])=>{
+      const term=document.createElement('dt');term.textContent=key.replace(/([a-z])([A-Z])/g,'$1 $2');
+      const description=document.createElement('dd');description.textContent=displayValue(value);
+      list.append(term,description);
+    });
+    details.append(list);
+    formHost.replaceChildren(details);
+    details.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
 
   function createModuleButton(text,action,handler,primary=false){
@@ -252,27 +326,52 @@
     state.append(document.createTextNode(message)); container.replaceChildren(state);
   }
 
-  function getModuleFieldSet(item,record){
-    if(!record||!item.updateFields)return item.fields||[];
-    return item.fields.filter(field=>item.updateFields.includes(field.key));
+  function getModuleFieldSet(item,resource,record){
+    const fields=resource.fields||item.fields||[];
+    const updateFields=resource.updateFields||item.updateFields;
+    if(!record||!updateFields)return fields;
+    return fields.filter(field=>updateFields.includes(field.key));
   }
 
-  function showModuleForm(item,resource,index,record,formHost,status){
+  async function showModuleForm(item,resource,index,record,formHost,status){
+    const fields=getModuleFieldSet(item,resource,record);
+    const optionLists={};
+    try{
+      for(const field of fields){
+        if(field.optionPath)optionLists[field.key]=await apiRequest(field.optionPath);
+      }
+    }catch(error){
+      if(error.requiresLogin)showLogin();
+      const state=document.getElementById('moduleState');if(state)moduleState(state,error.message,'error');
+      return;
+    }
     formHost.replaceChildren();
     const form=document.createElement('form'); form.className='card module-form';
     const heading=document.createElement('h3'); heading.textContent=(record?'Edit ':'New ')+resource.label.replace(/s$/,''); form.append(heading);
-    const fields=getModuleFieldSet(item,record);
     fields.forEach(field=>{
       const label=document.createElement('label'); label.textContent=field.label;
       let input;
       if(field.type==='textarea')input=document.createElement('textarea');
+      else if(field.type==='select')input=document.createElement('select');
       else{input=document.createElement('input');input.type=field.type||'text';}
       input.name=field.key; input.required=Boolean(field.required);
       if(field.maxLength)input.maxLength=field.maxLength;
-      if(record){
+      if(field.min!==undefined)input.min=field.min;
+      if(field.step!==undefined)input.step=field.step;
+      if(field.type==='select'){
+        const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Select '+field.label.toLowerCase();input.append(placeholder);
+        const options=field.options||optionLists[field.key]||[];
+        options.forEach(option=>{
+          const choice=document.createElement('option');choice.value=String(field.optionValue?getProperty(option,field.optionValue):option.value);
+          choice.textContent=field.optionLabel?displayValue(getProperty(option,field.optionLabel)):option.label;input.append(choice);
+        });
+      }
+      if(field.type==='checkbox')input.checked=record?Boolean(getProperty(record,field.key)):Boolean(field.defaultChecked);
+      if(!record&&field.defaultValue!==undefined)input.value=String(field.defaultValue);
+      if(record&&field.type!=='checkbox'){
         const value=getProperty(record,field.key);
         if(value!==null&&value!==undefined){
-          input.value=field.type==='date'&&String(value).length>=10?String(value).slice(0,10):field.type==='datetime-local'?new Date(value).toISOString().slice(0,16):String(value);
+          input.value=field.type==='date'&&String(value).length>=10?String(value).slice(0,10):field.type==='datetime-local'?new Date(value).toISOString().slice(0,16):field.type==='time'?String(value).slice(0,5):String(value);
         }
       }
       label.append(input); form.append(label);
@@ -285,10 +384,12 @@
       event.preventDefault(); save.disabled=true; error.textContent='';
       const body={};
       fields.forEach(field=>{
-        const input=form.elements.namedItem(field.key); const value=input.value.trim();
-        body[field.key]=value===''?null:field.type==='number'?Number(value):field.type==='datetime-local'?new Date(value).toISOString():value;
+        const input=form.elements.namedItem(field.key);
+        if(field.type==='checkbox'){body[field.key]=input.checked;return;}
+        const value=input.value.trim();
+        body[field.key]=value===''?null:field.type==='number'?Number(value):field.type==='datetime-local'?new Date(value).toISOString():field.type==='time'?value+':00':value;
       });
-      const id=record?getProperty(record,'id'):null;
+      const id=record?recordId(item,record,resource):null;
       try{
         await apiRequest(resource.path+(record?'/'+encodeURIComponent(id):''),{method:record?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
         await loadModuleResource(item,index,record?'Changes saved.':'Record created.');
@@ -306,9 +407,11 @@
   }
 
   function renderModuleActions(item,resource,record,actions,index,status){
-    const id=getProperty(record,'id'); if(!id)return;
+    const formHost=document.getElementById('moduleFormHost');
+    addRowAction(actions,'View',()=>showRecordDetails(record,formHost));
+    const id=recordId(item,record,resource); if(id===undefined||id===null)return;
     const base=resource.path+'/'+encodeURIComponent(id);
-    if(item.updateFields)addRowAction(actions,'Edit',()=>showModuleForm(item,resource,index,record,document.getElementById('moduleFormHost'),document.getElementById('moduleState')));
+    if((resource.updateFields||item.updateFields)&&(!resource.managerOnly||moduleAccess[item.action]?.canManage)&&(item.action!=='requisitions'||status==='Draft'))addRowAction(actions,'Edit',()=>showModuleForm(item,resource,index,record,formHost,document.getElementById('moduleState')));
     if(item.action==='requisitions'){
       if(status==='Draft')addRowAction(actions,'Submit',()=>runModuleAction(item,index,base+'/submit','POST'));
       if(status==='PendingApproval'){
@@ -320,9 +423,19 @@
       if(status==='Open')addRowAction(actions,'Close',()=>runModuleAction(item,index,base+'/close','POST'));
       if(status==='Closed')addRowAction(actions,'Reopen',()=>runModuleAction(item,index,base+'/reopen','POST'));
     }else if(item.action==='candidates'){
+      addRowAction(actions,'Upload resume',()=>uploadCandidateResume(id,item,index));
+      if(getProperty(record,'resumeUrl'))addRowAction(actions,'Download resume',()=>downloadCandidateResume(id));
       addRowAction(actions,'Delete',()=>{
         if(window.confirm('Delete this candidate?'))runModuleAction(item,index,base,'DELETE');
       });
+    }else if(item.action==='leave'&&resource.path==='leave/requests'){
+      const requestStatus=String(getProperty(record,'requestStatus')||'').toUpperCase();
+      const access=moduleAccess.leave||{};
+      if(requestStatus==='PENDING'&&access.canManage){
+        addRowAction(actions,'Approve',()=>runModuleAction(item,index,base+'/approve','POST',{decisionNote:null}));
+        addRowAction(actions,'Reject',()=>runModuleAction(item,index,base+'/reject','POST',{decisionNote:null}));
+      }
+      if(requestStatus==='PENDING'&&String(getProperty(record,'employeeId'))===String(access.employeeId))addRowAction(actions,'Cancel',()=>runModuleAction(item,index,base+'/cancel','POST'));
     }else if(item.action==='applications'){
       if(status!=='Hired')addRowAction(actions,'Mark hired',()=>runModuleAction(item,index,base+'/status','PATCH',{status:'Hired'}));
       if(status!=='Rejected')addRowAction(actions,'Reject',()=>runModuleAction(item,index,base+'/status','PATCH',{status:'Rejected'}));
@@ -337,6 +450,33 @@
     }
   }
 
+  async function uploadCandidateResume(candidateId,item,index){
+    const picker=document.createElement('input');picker.type='file';picker.accept='.pdf,application/pdf';picker.hidden=true;
+    picker.addEventListener('change',async()=>{
+      const file=picker.files&&picker.files[0];picker.remove();if(!file)return;
+      if(file.size>10*1024*1024){moduleState(document.getElementById('moduleState'),'Resume files must be 10 MB or smaller.','error');return;}
+      const formData=new FormData();formData.append('file',file);
+      try{
+        await apiRequest('candidates/'+encodeURIComponent(candidateId)+'/resume/upload',{method:'POST',body:formData});
+        await loadModuleResource(item,index,'Resume uploaded.');
+      }catch(error){
+        if(error.requiresLogin)showLogin();
+        const state=document.getElementById('moduleState');if(state)moduleState(state,error.message,'error');
+      }
+    });
+    document.body.append(picker);picker.click();
+  }
+
+  async function downloadCandidateResume(candidateId){
+    try{
+      const blob=await apiRequest('candidates/'+encodeURIComponent(candidateId)+'/resume/download');
+      const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='candidate-'+candidateId+'-resume.pdf';link.click();URL.revokeObjectURL(url);
+    }catch(error){
+      if(error.requiresLogin)showLogin();
+      const state=document.getElementById('moduleState');if(state)moduleState(state,error.message,'error');
+    }
+  }
+
   async function runModuleAction(item,index,path,method,body){
     try{
       const options={method};
@@ -347,6 +487,89 @@
       if(error.requiresLogin)showLogin();
       const state=document.getElementById('moduleState'); if(state)moduleState(state,error.message,'error');
     }
+  }
+
+  function monthDateKey(year,month,day){
+    return year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  }
+
+  function showAttendanceRecord(record,item,resource,index,formHost,state){
+    showRecordDetails(record,formHost);
+    if(resource.updateFields){
+      const actions=document.createElement('div');actions.className='module-row-actions';
+      actions.append(createModuleButton('Edit record','',async ()=>await showModuleForm(item,resource,index,record,formHost,state)));
+      formHost.append(actions);
+    }
+  }
+
+  function renderAttendanceCalendar(dataHost,records,item,resource,index,formHost,state,searchTerm=''){
+    const year=attendanceCalendarMonth.getFullYear();
+    const month=attendanceCalendarMonth.getMonth();
+    const firstDay=new Date(year,month,1);
+    const dayCount=new Date(year,month+1,0).getDate();
+    const todayKey=monthDateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+    const visibleRecords=records.filter(record=>{
+      const searchable=[getProperty(record,'employeeName'),getProperty(record,'attendanceStatus'),getProperty(record,'notes')].join(' ').toLowerCase();
+      return !searchTerm||searchable.includes(searchTerm.toLowerCase());
+    });
+    const calendar=document.createElement('div');calendar.className='attendance-calendar';
+    const legend=document.createElement('div');legend.className='attendance-calendar-legend';
+    [['Present','present'],['Late','late'],['Absent','absent'],['Half day','half-day'],['On leave','on-leave']].forEach(([label,status])=>{
+      const item=document.createElement('span');item.className='attendance-legend-item';
+      const dot=document.createElement('i');dot.className='attendance-legend-dot '+status;dot.setAttribute('aria-hidden','true');
+      item.append(dot,document.createTextNode(label));legend.append(item);
+    });
+    calendar.append(legend);
+    const grid=document.createElement('div');grid.className='attendance-calendar-grid';
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(day=>{
+      const label=document.createElement('div');label.className='attendance-weekday';label.textContent=day;grid.append(label);
+    });
+    for(let i=0;i<firstDay.getDay();i++){
+      const blank=document.createElement('div');blank.className='attendance-day outside';blank.setAttribute('aria-hidden','true');grid.append(blank);
+    }
+    let recordCount=0;
+    for(let day=1;day<=dayCount;day++){
+      const key=monthDateKey(year,month,day);
+      const dayRecords=visibleRecords.filter(record=>String(getProperty(record,'attendanceDate')||'').slice(0,10)===key);
+      recordCount+=dayRecords.length;
+      const cell=document.createElement('div');cell.className='attendance-day'+(key===todayKey?' today':'');
+      const dayLabel=document.createElement('div');dayLabel.className='attendance-day-number';dayLabel.textContent=String(day);cell.append(dayLabel);
+      dayRecords.slice(0,3).forEach(record=>{
+        const status=String(getProperty(record,'attendanceStatus')||'').toLowerCase();
+        const statusClass=status.replace(/[^a-z0-9-]/g,'-');
+        const name=String(getProperty(record,'employeeName')||'Employee');
+        const checkIn=String(getProperty(record,'checkInAt')||'').slice(11,16);
+        const checkOut=String(getProperty(record,'checkOutAt')||'').slice(11,16);
+        const time=checkIn?(checkOut?checkIn+'-'+checkOut:checkIn):'';
+        const event=document.createElement('button');event.type='button';event.className='attendance-event '+statusClass;
+        event.textContent=name+' · '+(getProperty(record,'attendanceStatus')||'Recorded')+(time?' · '+time:'');
+        event.title=event.textContent;event.setAttribute('aria-label',event.textContent+' on '+key);
+        event.addEventListener('click',()=>showAttendanceRecord(record,item,resource,index,formHost,state));
+        cell.append(event);
+      });
+      if(dayRecords.length>3){
+        const more=document.createElement('button');more.type='button';more.className='attendance-more';more.textContent='+'+(dayRecords.length-3)+' more';
+        more.addEventListener('click',()=>{
+          const panel=document.createElement('section');panel.className='card record-details';
+          const heading=document.createElement('h3');heading.textContent='Attendance on '+key;panel.append(heading);
+          dayRecords.slice(3).forEach(record=>{
+            const status=String(getProperty(record,'attendanceStatus')||'Recorded');
+            const entry=createModuleButton(String(getProperty(record,'employeeName')||'Employee')+' · '+status, '',()=>showAttendanceRecord(record,item,resource,index,formHost,state));
+            panel.append(entry);
+          });
+          formHost.replaceChildren(panel);panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+        });
+        cell.append(more);
+      }
+      grid.append(cell);
+    }
+    const trailing=(7-(grid.children.length%7))%7;
+    for(let i=0;i<trailing;i++){
+      const blank=document.createElement('div');blank.className='attendance-day outside';blank.setAttribute('aria-hidden','true');grid.append(blank);
+    }
+    calendar.append(grid);dataHost.replaceChildren(calendar);
+    const dayTotal=new Set(visibleRecords.map(record=>String(getProperty(record,'attendanceDate')||'').slice(0,10))).size;
+    moduleState(state,numberFormat.format(dayTotal)+' days with attendance · '+numberFormat.format(recordCount)+' records for '+firstDay.toLocaleDateString(undefined,{month:'long',year:'numeric'}));
   }
 
   async function loadModuleResource(item,index,notice=''){
@@ -364,31 +587,55 @@
     const title=document.createElement('h2'); title.textContent=resource.label; toolbar.append(title);
     const toolbarActions=document.createElement('div'); toolbarActions.className='module-toolbar-actions';
     const search=document.createElement('input'); search.className='module-search'; search.type='search'; search.placeholder='Search '+resource.label.toLowerCase(); search.setAttribute('aria-label','Search '+resource.label);
-    const refresh=createModuleButton('Refresh','',()=>loadModuleResource(item,index)); toolbarActions.append(search);
-    if(item.fields&&resource.available&&resource.allowCreate!==false)toolbarActions.append(createModuleButton('New '+resource.label.replace(/s$/,''),'',()=>showModuleForm(item,resource,index,null,formHost,state),true));
-    toolbarActions.append(refresh); toolbar.append(toolbarActions); workspace.append(toolbar);
+    const isAttendanceCalendar=item.action==='attendance'&&resource.path==='attendance/records';
+    if(isAttendanceCalendar){
+      const monthNav=document.createElement('div');monthNav.className='attendance-month-nav';
+      const previous=createModuleButton('‹','',()=>{attendanceCalendarMonth=new Date(attendanceCalendarMonth.getFullYear(),attendanceCalendarMonth.getMonth()-1,1);loadModuleResource(item,index);});previous.setAttribute('aria-label','Previous month');
+      const monthLabel=document.createElement('span');monthLabel.className='attendance-month-label';monthLabel.textContent=attendanceCalendarMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+      const next=createModuleButton('›','',()=>{attendanceCalendarMonth=new Date(attendanceCalendarMonth.getFullYear(),attendanceCalendarMonth.getMonth()+1,1);loadModuleResource(item,index);});next.setAttribute('aria-label','Next month');
+      const today=createModuleButton('Today','',()=>{attendanceCalendarMonth=new Date();loadModuleResource(item,index);});
+      monthNav.append(previous,monthLabel,next,today);toolbarActions.append(monthNav);
+    }
+    toolbarActions.append(search);
+    if((resource.fields||item.fields)&&resource.available!==false&&resource.allowCreate!==false&&(!resource.managerOnly||moduleAccess[item.action]?.canManage))toolbarActions.append(createModuleButton('New '+resource.label.replace(/s$/,''),'',async ()=>await showModuleForm(item,resource,index,null,formHost,state),true));
+    if(isAttendanceCalendar){
+      toolbarActions.append(createModuleButton('Check in','',()=>runModuleAction(item,index,'attendance/punches','POST',{punchType:'IN'}),true));
+      toolbarActions.append(createModuleButton('Check out','',()=>runModuleAction(item,index,'attendance/punches','POST',{punchType:'OUT'})));
+    }
+    const refresh=createModuleButton('Refresh','',()=>loadModuleResource(item,index));toolbarActions.append(refresh); toolbar.append(toolbarActions); workspace.append(toolbar);
     const formHost=document.createElement('div'); formHost.id='moduleFormHost'; workspace.append(formHost);
     const state=document.createElement('div'); state.id='moduleState'; workspace.append(state);
     const dataHost=document.createElement('div'); dataHost.className='card module-data'; workspace.append(dataHost);
     moduleState(state,'Loading '+resource.label.toLowerCase()+'…','loading');
     try{
-      const result=await apiRequest(resource.path);
+      if(item.action==='leave'||item.action==='attendance'){
+        moduleAccess[item.action]=await apiRequest(item.action+'/access');
+        if(version!==moduleLoadVersion)return;
+      }
+      const requestPath=isAttendanceCalendar
+        ?resource.path+'?from='+monthDateKey(attendanceCalendarMonth.getFullYear(),attendanceCalendarMonth.getMonth(),1)+'&to='+monthDateKey(attendanceCalendarMonth.getFullYear(),attendanceCalendarMonth.getMonth(),new Date(attendanceCalendarMonth.getFullYear(),attendanceCalendarMonth.getMonth()+1,0).getDate())
+        :resource.path;
+      const result=await apiRequest(requestPath);
       if(version!==moduleLoadVersion)return;
       workspace.setAttribute('aria-busy','false');
       const records=Array.isArray(result)?result:result&&typeof result==='object'?[result]:[];
-      const keys=records.length?resourceKeys(records):[];
+      if(isAttendanceCalendar){
+        renderAttendanceCalendar(dataHost,records,item,resource,index,formHost,state,search.value.trim());
+        search.addEventListener('input',()=>renderAttendanceCalendar(dataHost,records,item,resource,index,formHost,state,search.value.trim()));
+      }else{
+      const keys=records.length?resourceKeys(records,item):[];
       const table=document.createElement('table'); table.className='module-table';
       const head=document.createElement('thead'); const headerRow=document.createElement('tr');
       keys.forEach(key=>{const cell=document.createElement('th');cell.textContent=key.replace(/([a-z])([A-Z])/g,'$1 $2');headerRow.append(cell);});
-      if(item.action&&resource.actions!==false){const cell=document.createElement('th');cell.textContent='Actions';headerRow.append(cell);}
+      const cell=document.createElement('th');cell.textContent='Actions';headerRow.append(cell);
       head.append(headerRow); table.append(head);
       const body=document.createElement('tbody');
       records.forEach(record=>{
         const row=document.createElement('tr');
         keys.forEach(key=>{const cell=document.createElement('td');cell.textContent=displayValue(getProperty(record,key));cell.title=cell.textContent;row.append(cell);});
-        if(item.action&&resource.actions!==false){
-            const cell=document.createElement('td'); const actions=document.createElement('div'); actions.className='module-row-actions';
-          renderModuleActions(item,resource,record,actions,index,String(getProperty(record,'status')||''));
+        {
+          const cell=document.createElement('td'); const actions=document.createElement('div'); actions.className='module-row-actions';
+          renderModuleActions(item,resource,record,actions,index,String(getProperty(record,'status')||getProperty(record,'requestStatus')||''));
           cell.append(actions); row.append(cell);
         }
         body.append(row);
@@ -400,6 +647,7 @@
         const query=search.value.trim().toLowerCase();
         Array.from(body.rows).forEach(row=>row.classList.toggle('hidden',!row.textContent.toLowerCase().includes(query)));
       });
+      }
     }catch(error){
       if(version!==moduleLoadVersion)return;
       workspace.setAttribute('aria-busy','false');
@@ -597,7 +845,11 @@
 
   document.addEventListener('DOMContentLoaded',function(){
     updateAuthUi();
-    loadDashboard();
+    if(localStorage.getItem(tokenKey)){
+      loadDashboard();
+    }else{
+      showLogin();
+    }
   });
 
   document.getElementById('signOutButton').addEventListener('click',async ()=>{
@@ -616,6 +868,8 @@
       }
     }
     clearAllData();
+    document.documentElement.classList.add('auth-required');
+    showLogin();
     setDashboardNotice('You have signed out successfully.','success',true);
     setTimeout(()=>{
       window.location.href='/';
@@ -635,6 +889,7 @@
       localStorage.setItem(tokenKey,data.accessToken);
       localStorage.setItem(userKey,data.name);
       updateAuthUi(data.name);
+      document.documentElement.classList.remove('auth-required');
       loginOverlay.classList.add('hidden');
       document.getElementById('loginForm').reset();
       setDashboardNotice('Successfully signed in.','success');

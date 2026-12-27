@@ -1,12 +1,13 @@
 using System.ComponentModel.DataAnnotations;
 using EaSa.HRMS.DataLayer.Interface;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
 
 namespace EaSa.HRMS.API.Controllers;
 
 [ApiController]
 [Route("api/v1")]
-public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepository) : ControllerBase
+public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepository, IWebHostEnvironment environment) : ControllerBase
 {
 
     [HttpGet("requisitions")]
@@ -14,7 +15,7 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
         [FromQuery, Range(1, 1_000_000)] int pageNumber = 1,
         [FromQuery, Range(1, 100)] int pageSize = 25,
         CancellationToken cancellationToken = default) => QueryAsync(
-        "SELECT * FROM recruitment.JobRequisitions WHERE 1=1 ORDER BY CreatedAtUtc DESC OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY",
+        "SELECT r.RequisitionId, COALESCE(NULLIF(r.Title, ''), dsg.Name, d.Name, CONCAT('Requisition ', r.RequisitionId)) AS Title, d.Name AS Department, r.DepartmentId, r.RequestedBy, r.Positions AS Headcount, r.BudgetMin, r.BudgetMax, r.Status, r.CreatedAtUtc, r.UpdatedAtUtc FROM recruitment.JobRequisitions r LEFT JOIN recruitment.Departments d ON d.DepartmentId = r.DepartmentId LEFT JOIN recruitment.Designations dsg ON dsg.DesignationId = r.DesignationId ORDER BY r.CreatedAtUtc DESC OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY",
         cancellationToken, ("@Offset", (pageNumber - 1) * pageSize), ("@PageSize", pageSize));
 
     [HttpPost("requisitions")]
@@ -24,42 +25,42 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
             return BadRequest(new ProblemDetails { Title = "BudgetMax must be greater than or equal to BudgetMin." });
 
         var requisition = await QuerySingleAsync(
-            "INSERT INTO recruitment.JobRequisitions (DepartmentId, RequestedById, Title, Headcount, BudgetMin, BudgetMax) OUTPUT INSERTED.* VALUES (@DepartmentId, @RequestedById, @Title, @Headcount, @BudgetMin, @BudgetMax)",
+            "INSERT INTO recruitment.JobRequisitions (CompanyId, DepartmentId, DesignationId, RequestedBy, Positions, Status, Title, Headcount, BudgetMin, BudgetMax) OUTPUT INSERTED.* SELECT d.CompanyId, d.DepartmentId, (SELECT TOP 1 de.DesignationId FROM recruitment.Designations de WHERE de.CompanyId=d.CompanyId ORDER BY de.DesignationId), @RequestedById, @Headcount, 'Draft', @Title, @Headcount, @BudgetMin, @BudgetMax FROM recruitment.Departments d WHERE d.DepartmentId=@DepartmentId",
             cancellationToken,
             ("@DepartmentId", request.DepartmentId), ("@RequestedById", request.RequestedById),
             ("@Title", request.Title), ("@Headcount", request.Headcount),
             ("@BudgetMin", request.BudgetMin), ("@BudgetMax", request.BudgetMax));
-        return Created($"/api/v1/requisitions/{requisition["Id"]}", requisition);
+        return Created($"/api/v1/requisitions/{requisition["RequisitionId"]}", requisition);
     }
 
-    [HttpGet("requisitions/{id:guid}")]
-    public async Task<IActionResult> GetRequisition(Guid id, CancellationToken cancellationToken)
+    [HttpGet("requisitions/{id:long}")]
+    public async Task<IActionResult> GetRequisition(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.JobRequisitions WHERE RequisitionId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("requisitions/{id:guid}")]
-    public async Task<IActionResult> UpdateRequisition(Guid id, UpdateRequisitionRequest request, CancellationToken cancellationToken)
+    [HttpPut("requisitions/{id:long}")]
+    public async Task<IActionResult> UpdateRequisition(long id, UpdateRequisitionRequest request, CancellationToken cancellationToken)
     {
         if (request.BudgetMax < request.BudgetMin)
             return BadRequest(new ProblemDetails { Title = "BudgetMax must be greater than or equal to BudgetMin." });
 
         var updated = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.JobRequisitions SET DepartmentId = @DepartmentId, Title = @Title, Headcount = @Headcount, BudgetMin = @BudgetMin, BudgetMax = @BudgetMax, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = 'Draft'",
+            "UPDATE recruitment.JobRequisitions SET DepartmentId = @DepartmentId, Title = @Title, Headcount = @Headcount, BudgetMin = @BudgetMin, BudgetMax = @BudgetMax, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE RequisitionId = @Id AND Status = 'Draft'",
             cancellationToken, ("@Id", id), ("@DepartmentId", request.DepartmentId), ("@Title", request.Title),
             ("@Headcount", request.Headcount), ("@BudgetMin", request.BudgetMin), ("@BudgetMax", request.BudgetMax));
         return updated is null ? await MissingOrConflictAsync("recruitment.JobRequisitions", id, cancellationToken) : Ok(updated);
     }
 
-    [HttpPost("requisitions/{id:guid}/submit")]
-    public Task<IActionResult> SubmitRequisition(Guid id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "Draft", "PendingApproval", cancellationToken);
+    [HttpPost("requisitions/{id:long}/submit")]
+    public Task<IActionResult> SubmitRequisition(long id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "Draft", "PendingApproval", cancellationToken);
 
-    [HttpPost("requisitions/{id:guid}/approve")]
-    public Task<IActionResult> ApproveRequisition(Guid id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "PendingApproval", "Approved", cancellationToken);
+    [HttpPost("requisitions/{id:long}/approve")]
+    public Task<IActionResult> ApproveRequisition(long id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "PendingApproval", "Approved", cancellationToken);
 
-    [HttpPost("requisitions/{id:guid}/reject")]
-    public Task<IActionResult> RejectRequisition(Guid id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "PendingApproval", "Rejected", cancellationToken);
+    [HttpPost("requisitions/{id:long}/reject")]
+    public Task<IActionResult> RejectRequisition(long id, CancellationToken cancellationToken) => ChangeRequisitionStatus(id, "PendingApproval", "Rejected", cancellationToken);
 
     [HttpGet("requisitions/pending-approvals")]
     public Task<IReadOnlyList<Dictionary<string, object?>>> GetPendingRequisitions(CancellationToken cancellationToken) => QueryAsync(
@@ -77,56 +78,55 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
     [HttpPost("jobs")]
     public async Task<IActionResult> CreateJob(CreateJobRequest request, CancellationToken cancellationToken)
     {
-        var jobId = Guid.NewGuid();
         var created = await recruitmentRepository.CreateJobAsync(
-            jobId, request.RequisitionId, request.Title, request.Slug, request.Description,
+            request.RequisitionId, request.Title, request.Slug, request.Description,
             request.Requirements, request.Location, request.EmploymentType, request.ClosingDate, cancellationToken);
         if (!created)
         {
             return Conflict(new ProblemDetails { Title = "The requisition must exist and be approved before creating a job." });
         }
 
-        var job = await QuerySingleAsync("SELECT * FROM recruitment.Jobs WHERE JobId = @Id", cancellationToken, ("@Id", jobId));
-        return Created($"/api/v1/jobs/{jobId}", job);
+        var job = await QuerySingleAsync("SELECT * FROM recruitment.Jobs WHERE Slug = @Slug", cancellationToken, ("@Slug", request.Slug));
+        return Created($"/api/v1/jobs/{job["JobId"]}", job);
     }
 
-    [HttpGet("jobs/{id:guid}")]
-    public async Task<IActionResult> GetJob(Guid id, CancellationToken cancellationToken)
+    [HttpGet("jobs/{id:long}")]
+    public async Task<IActionResult> GetJob(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.Jobs WHERE JobId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("jobs/{id:guid}")]
-    public async Task<IActionResult> UpdateJob(Guid id, UpdateJobRequest request, CancellationToken cancellationToken)
+    [HttpPut("jobs/{id:long}")]
+    public async Task<IActionResult> UpdateJob(long id, UpdateJobRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Jobs SET JobTitle = @Title, Slug = @Slug, Description = @Description, Requirements = @Requirements, Location = @Location, EmploymentType = @EmploymentType, ClosingDate = @ClosingDate, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status <> 'Closed'",
+            "UPDATE recruitment.Jobs SET JobTitle = @Title, Slug = @Slug, Description = @Description, Requirements = @Requirements, Location = @Location, EmploymentType = @EmploymentType, ClosingDate = @ClosingDate, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE JobId = @Id AND Status <> 'Closed'",
             cancellationToken, ("@Id", id), ("@Title", request.Title), ("@Slug", request.Slug),
             ("@Description", request.Description), ("@Requirements", request.Requirements),
             ("@Location", request.Location), ("@EmploymentType", request.EmploymentType), ("@ClosingDate", request.ClosingDate));
         return result is null ? await MissingOrConflictAsync("recruitment.Jobs", id, cancellationToken) : Ok(result);
     }
 
-    [HttpPost("jobs/{id:guid}/publish")]
-    public Task<IActionResult> PublishJob(Guid id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Paused", "Open", cancellationToken);
+    [HttpPost("jobs/{id:long}/publish")]
+    public Task<IActionResult> PublishJob(long id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Paused", "Open", cancellationToken);
 
-    [HttpPost("jobs/{id:guid}/close")]
-    public Task<IActionResult> CloseJob(Guid id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Open", "Closed", cancellationToken);
+    [HttpPost("jobs/{id:long}/close")]
+    public Task<IActionResult> CloseJob(long id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Open", "Closed", cancellationToken);
 
-    [HttpPost("jobs/{id:guid}/reopen")]
-    public Task<IActionResult> ReopenJob(Guid id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Closed", "Open", cancellationToken);
+    [HttpPost("jobs/{id:long}/reopen")]
+    public Task<IActionResult> ReopenJob(long id, CancellationToken cancellationToken) => ChangeJobStatus(id, "Closed", "Open", cancellationToken);
 
-    [HttpGet("jobs/{id:guid}/applications")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetJobApplications(Guid id, CancellationToken cancellationToken) => QueryAsync(
+    [HttpGet("jobs/{id:long}/applications")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetJobApplications(long id, CancellationToken cancellationToken) => QueryAsync(
         "SELECT a.*, c.FirstName, c.LastName, c.Email, s.StageName AS CurrentStage FROM recruitment.Applications a JOIN recruitment.Candidates c ON c.CandidateId = a.CandidateId JOIN recruitment.PipelineStages s ON s.StageId = a.CurrentStageId WHERE a.JobId = @Id ORDER BY a.AppliedAtUtc DESC",
         cancellationToken, ("@Id", id));
 
-    [HttpGet("jobs/{id:guid}/statistics")]
-    public async Task<IActionResult> GetJobStatistics(Guid id, CancellationToken cancellationToken)
+    [HttpGet("jobs/{id:long}/statistics")]
+    public async Task<IActionResult> GetJobStatistics(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "SELECT j.JobId AS JobId, COUNT(a.ApplicationId) AS ApplicationCount, SUM(CASE WHEN a.Status = 'Hired' THEN 1 ELSE 0 END) AS HiredCount, SUM(CASE WHEN a.Status = 'Rejected' THEN 1 ELSE 0 END) AS RejectedCount FROM recruitment.Jobs j LEFT JOIN recruitment.Applications a ON a.JobId = j.Id WHERE j.Id = @Id GROUP BY j.JobId",
+            "SELECT j.JobId AS JobId, COUNT(a.ApplicationId) AS ApplicationCount, SUM(CASE WHEN a.Status = 'Hired' THEN 1 ELSE 0 END) AS HiredCount, SUM(CASE WHEN a.Status = 'Rejected' THEN 1 ELSE 0 END) AS RejectedCount FROM recruitment.Jobs j LEFT JOIN recruitment.Applications a ON a.JobId = j.JobId WHERE j.JobId = @Id GROUP BY j.JobId",
             cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
@@ -137,73 +137,125 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
         [FromQuery, Range(1, 1_000_000)] int pageNumber = 1,
         [FromQuery, Range(1, 100)] int pageSize = 25,
         CancellationToken cancellationToken = default) => QueryAsync(
-        "SELECT * FROM recruitment.Candidates WHERE (@Search IS NULL OR FirstName LIKE @Pattern OR LastName LIKE @Pattern OR Email LIKE @Pattern) ORDER BY CreatedAtUtc DESC OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY",
+        "SELECT c.CandidateId, c.CompanyId, c.FirstName, c.LastName, c.Email, c.Phone, c.CurrentLocation, c.LinkedInUrl, c.PortfolioUrl, c.ResumeUrl, COALESCE(NULLIF(LTRIM(RTRIM(c.Source)), ''), source.SourceName, 'Not specified') AS Source, c.CreatedAtUtc, c.UpdatedAtUtc FROM recruitment.Candidates c OUTER APPLY (SELECT TOP (1) s.Name AS SourceName FROM recruitment.CandidateSources cs JOIN recruitment.Sources s ON s.SourceId = cs.SourceId WHERE cs.CandidateId = c.CandidateId ORDER BY s.Name) source WHERE (@Search IS NULL OR c.FirstName LIKE @Pattern OR c.LastName LIKE @Pattern OR c.Email LIKE @Pattern) ORDER BY c.CreatedAtUtc DESC OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY",
         cancellationToken, ("@Search", string.IsNullOrWhiteSpace(search) ? null : search),
         ("@Pattern", string.IsNullOrWhiteSpace(search) ? null : $"%{search}%"),
         ("@Offset", (pageNumber - 1) * pageSize), ("@PageSize", pageSize));
 
     [HttpGet("candidates/search")]
     public Task<IReadOnlyList<Dictionary<string, object?>>> SearchCandidates([FromQuery, Required] string q, CancellationToken cancellationToken) => QueryAsync(
-        "SELECT TOP (100) * FROM recruitment.Candidates WHERE (FirstName LIKE @Pattern OR LastName LIKE @Pattern OR Email LIKE @Pattern OR Phone LIKE @Pattern) ORDER BY LastName, FirstName",
+        "SELECT TOP (100) c.CandidateId, c.CompanyId, c.FirstName, c.LastName, c.Email, c.Phone, c.CurrentLocation, c.LinkedInUrl, c.PortfolioUrl, c.ResumeUrl, COALESCE(NULLIF(LTRIM(RTRIM(c.Source)), ''), source.SourceName, 'Not specified') AS Source, c.CreatedAtUtc, c.UpdatedAtUtc FROM recruitment.Candidates c OUTER APPLY (SELECT TOP (1) s.Name AS SourceName FROM recruitment.CandidateSources cs JOIN recruitment.Sources s ON s.SourceId = cs.SourceId WHERE cs.CandidateId = c.CandidateId ORDER BY s.Name) source WHERE (c.FirstName LIKE @Pattern OR c.LastName LIKE @Pattern OR c.Email LIKE @Pattern OR c.Phone LIKE @Pattern) ORDER BY c.LastName, c.FirstName",
         cancellationToken, ("@Pattern", $"%{q}%"));
 
     [HttpPost("candidates")]
     public async Task<IActionResult> CreateCandidate(CreateCandidateRequest request, CancellationToken cancellationToken)
     {
         var candidate = await QuerySingleAsync(
-            "INSERT INTO recruitment.Candidates (FirstName, LastName, Email, Phone, LinkedInUrl, PortfolioUrl, ResumeUrl, Source) OUTPUT INSERTED.* VALUES (@FirstName, @LastName, @Email, @Phone, @LinkedInUrl, @PortfolioUrl, @ResumeUrl, @Source)",
+            "INSERT INTO recruitment.Candidates (CompanyId, FirstName, LastName, Email, Phone, LinkedInUrl, PortfolioUrl, ResumeUrl, Source) OUTPUT INSERTED.* SELECT TOP 1 c.CompanyId, @FirstName, @LastName, @Email, @Phone, @LinkedInUrl, @PortfolioUrl, @ResumeUrl, @Source FROM recruitment.Companies c ORDER BY c.CompanyId",
             cancellationToken, ("@FirstName", request.FirstName), ("@LastName", request.LastName), ("@Email", request.Email),
             ("@Phone", request.Phone), ("@LinkedInUrl", request.LinkedInUrl), ("@PortfolioUrl", request.PortfolioUrl),
             ("@ResumeUrl", request.ResumeUrl), ("@Source", request.Source));
-        return Created($"/api/v1/candidates/{candidate["Id"]}", candidate);
+        return Created($"/api/v1/candidates/{candidate["CandidateId"]}", candidate);
     }
 
-    [HttpGet("candidates/{id:guid}")]
-    public async Task<IActionResult> GetCandidate(Guid id, CancellationToken cancellationToken)
+    [HttpGet("candidates/{id:long}")]
+    public async Task<IActionResult> GetCandidate(long id, CancellationToken cancellationToken)
     {
-        var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.Candidates WHERE CandidateId = @Id", cancellationToken, ("@Id", id));
+        var result = await QuerySingleOrDefaultAsync("SELECT c.CandidateId, c.CompanyId, c.FirstName, c.LastName, c.Email, c.Phone, c.CurrentLocation, c.LinkedInUrl, c.PortfolioUrl, c.ResumeUrl, COALESCE(NULLIF(LTRIM(RTRIM(c.Source)), ''), source.SourceName, 'Not specified') AS Source, c.CreatedAtUtc, c.UpdatedAtUtc FROM recruitment.Candidates c OUTER APPLY (SELECT TOP (1) s.Name AS SourceName FROM recruitment.CandidateSources cs JOIN recruitment.Sources s ON s.SourceId = cs.SourceId WHERE cs.CandidateId = c.CandidateId ORDER BY s.Name) source WHERE c.CandidateId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("candidates/{id:guid}")]
-    public async Task<IActionResult> UpdateCandidate(Guid id, UpdateCandidateRequest request, CancellationToken cancellationToken)
+    [HttpPut("candidates/{id:long}")]
+    public async Task<IActionResult> UpdateCandidate(long id, UpdateCandidateRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Candidates SET FirstName = @FirstName, LastName = @LastName, Email = @Email, Phone = @Phone, LinkedInUrl = @LinkedInUrl, PortfolioUrl = @PortfolioUrl, ResumeUrl = @ResumeUrl, Source = @Source, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id",
+            "UPDATE recruitment.Candidates SET FirstName = @FirstName, LastName = @LastName, Email = @Email, Phone = @Phone, LinkedInUrl = @LinkedInUrl, PortfolioUrl = @PortfolioUrl, ResumeUrl = COALESCE(@ResumeUrl, ResumeUrl), Source = @Source, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE CandidateId = @Id",
             cancellationToken, ("@Id", id), ("@FirstName", request.FirstName), ("@LastName", request.LastName),
             ("@Email", request.Email), ("@Phone", request.Phone), ("@LinkedInUrl", request.LinkedInUrl),
             ("@PortfolioUrl", request.PortfolioUrl), ("@ResumeUrl", request.ResumeUrl), ("@Source", request.Source));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpDelete("candidates/{id:guid}")]
-    public async Task<IActionResult> DeleteCandidate(Guid id, CancellationToken cancellationToken)
+    [HttpDelete("candidates/{id:long}")]
+    public async Task<IActionResult> DeleteCandidate(long id, CancellationToken cancellationToken)
     {
-        // Soft delete not supported in recruitment schema - skipping deletion for now
-            var count = 1; // Pretend deletion succeeded
-        return count == 0 ? NotFound() : NoContent();
+        var deleted = await recruitmentRepository.ExecuteAsync(
+            "DELETE FROM recruitment.Candidates WHERE CandidateId = @Id",
+            cancellationToken,
+            ("@Id", id));
+        return deleted == 0 ? NotFound() : NoContent();
     }
 
-    [HttpGet("candidates/{id:guid}/applications")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetCandidateApplications(Guid id, CancellationToken cancellationToken) => QueryAsync(
+    [HttpGet("candidates/{id:long}/applications")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetCandidateApplications(long id, CancellationToken cancellationToken) => QueryAsync(
         "SELECT a.*, j.JobTitle AS JobTitle, s.StageName AS CurrentStage FROM recruitment.Applications a JOIN recruitment.Jobs j ON j.JobId = a.JobId JOIN recruitment.PipelineStages s ON s.StageId = a.CurrentStageId WHERE a.CandidateId = @Id ORDER BY a.AppliedAtUtc DESC",
         cancellationToken, ("@Id", id));
 
-    [HttpGet("candidates/{id:guid}/documents")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetCandidateDocuments(Guid id, CancellationToken cancellationToken) => QueryAsync(
+    [HttpGet("candidates/{id:long}/documents")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetCandidateDocuments(long id, CancellationToken cancellationToken) => QueryAsync(
         "SELECT * FROM recruitment.CandidateDocuments WHERE CandidateId = @Id ORDER BY UploadedAtUtc DESC", cancellationToken, ("@Id", id));
 
-    [HttpPost("candidates/{id:guid}/resume")]
-    public async Task<IActionResult> UploadCandidateResume(Guid id, CandidateResumeRequest request, CancellationToken cancellationToken)
+    [HttpPost("candidates/{id:long}/resume")]
+    public async Task<IActionResult> UploadCandidateResume(long id, CandidateResumeRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Candidates SET ResumeUrl = @ResumeUrl, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id",
+            "UPDATE recruitment.Candidates SET ResumeUrl = @ResumeUrl, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE CandidateId = @Id",
             cancellationToken, ("@Id", id), ("@ResumeUrl", request.ResumeUrl));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPost("candidates/{id:guid}/documents")]
-    public async Task<IActionResult> AddCandidateDocument(Guid id, CandidateDocumentRequest request, CancellationToken cancellationToken)
+    [HttpPost("candidates/{id:long}/resume/upload")]
+    [RequestSizeLimit(10 * 1024 * 1024 + 64 * 1024)]
+    public async Task<IActionResult> UploadCandidateResumeFile(long id, [FromForm] IFormFile file, CancellationToken cancellationToken)
+    {
+        if (file is null || file.Length == 0) return BadRequest(new ProblemDetails { Title = "Select a PDF resume to upload." });
+        if (file.Length > 10 * 1024 * 1024) return BadRequest(new ProblemDetails { Title = "Resume files must be 10 MB or smaller." });
+        if (!await ExistsAsync("SELECT 1 FROM recruitment.Candidates WHERE CandidateId = @Id", id, cancellationToken)) return NotFound();
+
+        await using var input = file.OpenReadStream();
+        var signature = new byte[5];
+        var signatureLength = await input.ReadAsync(signature, cancellationToken);
+        if (signatureLength != signature.Length || !signature.AsSpan().SequenceEqual("%PDF-"u8))
+            return BadRequest(new ProblemDetails { Title = "Only valid PDF resumes are supported." });
+
+        var storageDirectory = Path.Combine(environment.ContentRootPath, "App_Data", "CandidateResumes");
+        Directory.CreateDirectory(storageDirectory);
+        var temporaryPath = Path.Combine(storageDirectory, $"{Guid.NewGuid():N}.tmp");
+        var resumePath = Path.Combine(storageDirectory, $"{id}.pdf");
+        try
+        {
+            await using (var output = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, FileOptions.Asynchronous))
+                await file.CopyToAsync(output, cancellationToken);
+
+            System.IO.File.Move(temporaryPath, resumePath, true);
+            var resumeUrl = $"/api/v1/candidates/{id}/resume/download";
+            var candidate = await QuerySingleOrDefaultAsync(
+                "UPDATE recruitment.Candidates SET ResumeUrl = @ResumeUrl, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.CandidateId WHERE CandidateId = @Id",
+                cancellationToken, ("@Id", id), ("@ResumeUrl", resumeUrl));
+            if (candidate is null)
+            {
+                System.IO.File.Delete(resumePath);
+                return NotFound();
+            }
+            return Ok(new { resumeUrl });
+        }
+        finally
+        {
+            if (System.IO.File.Exists(temporaryPath)) System.IO.File.Delete(temporaryPath);
+        }
+    }
+
+    [HttpGet("candidates/{id:long}/resume/download")]
+    public IActionResult DownloadCandidateResume(long id)
+    {
+        var resumePath = Path.Combine(environment.ContentRootPath, "App_Data", "CandidateResumes", $"{id}.pdf");
+        return System.IO.File.Exists(resumePath)
+            ? PhysicalFile(resumePath, "application/pdf", $"candidate-{id}-resume.pdf")
+            : NotFound();
+    }
+
+    [HttpPost("candidates/{id:long}/documents")]
+    public async Task<IActionResult> AddCandidateDocument(long id, CandidateDocumentRequest request, CancellationToken cancellationToken)
     {
         if (!await ExistsAsync("SELECT 1 FROM recruitment.Candidates WHERE CandidateId = @Id", id, cancellationToken)) return NotFound();
         var document = await QuerySingleAsync(
@@ -224,48 +276,48 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
     public async Task<IActionResult> CreateApplication(CreateApplicationRequest request, CancellationToken cancellationToken)
     {
         var application = await QuerySingleOrDefaultAsync(
-            "INSERT INTO recruitment.Applications (JobId, CandidateId, CurrentStageId) OUTPUT INSERTED.* SELECT @JobId, @CandidateId, s.StageId FROM recruitment.Jobs j JOIN recruitment.PipelineStages s ON s.JobId = j.JobId AND s.OrderIndex = 1 WHERE j.JobId = @JobId AND j.Status = 'Open' AND EXISTS (SELECT 1 FROM recruitment.Candidates c WHERE c.CandidateId = @CandidateId)",
+            "INSERT INTO recruitment.Applications (JobId, CandidateId, CurrentStageId, Status) OUTPUT INSERTED.* SELECT @JobId, @CandidateId, s.StageId, 'Active' FROM recruitment.Jobs j JOIN recruitment.PipelineStages s ON s.JobId = j.JobId AND s.OrderIndex = 1 WHERE j.JobId = @JobId AND j.Status = 'Open' AND EXISTS (SELECT 1 FROM recruitment.Candidates c WHERE c.CandidateId = @CandidateId)",
             cancellationToken, ("@JobId", request.JobId), ("@CandidateId", request.CandidateId));
         return application is null
             ? Conflict(new ProblemDetails { Title = "Application could not be created. Verify the job is open, the candidate exists, and no application already exists." })
             : Created($"/api/v1/applications/{application["Id"]}", application);
     }
 
-    [HttpGet("applications/{id:guid}")]
-    public async Task<IActionResult> GetApplication(Guid id, CancellationToken cancellationToken)
+    [HttpGet("applications/{id:long}")]
+    public async Task<IActionResult> GetApplication(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.Applications WHERE ApplicationId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("applications/{id:guid}")]
-    public async Task<IActionResult> UpdateApplication(Guid id, UpdateApplicationRequest request, CancellationToken cancellationToken)
+    [HttpPut("applications/{id:long}")]
+    public async Task<IActionResult> UpdateApplication(long id, UpdateApplicationRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Applications SET MatchScore = @MatchScore, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id",
+            "UPDATE recruitment.Applications SET MatchScore = @MatchScore, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE ApplicationId = @Id",
             cancellationToken, ("@Id", id), ("@MatchScore", request.MatchScore));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPatch("applications/{id:guid}/status")]
-    public async Task<IActionResult> UpdateApplicationStatus(Guid id, ApplicationStatusRequest request, CancellationToken cancellationToken)
+    [HttpPatch("applications/{id:long}/status")]
+    public async Task<IActionResult> UpdateApplicationStatus(long id, ApplicationStatusRequest request, CancellationToken cancellationToken)
     {
         if (request.Status is not ("Active" or "Hired" or "Rejected" or "Withdrawn"))
             return BadRequest(new ProblemDetails { Title = "Status must be Active, Hired, Rejected, or Withdrawn." });
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Applications SET Status = @Status, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id",
+            "UPDATE recruitment.Applications SET Status = @Status, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE ApplicationId = @Id",
             cancellationToken, ("@Id", id), ("@Status", request.Status));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpGet("applications/{id:guid}/history")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetApplicationHistory(Guid id, CancellationToken cancellationToken) => QueryAsync(
-        "SELECT l.*, fs.StageName AS FromStage, ts.StageName AS ToStage FROM recruitment.ApplicationStatusHistory l LEFT JOIN recruitment.InterviewRounds fs ON fs.Id = l.FromStageId JOIN recruitment.InterviewRounds ts ON ts.Id = l.ToStageId WHERE l.ApplicationId = @Id ORDER BY l.ChangedAtUtc DESC",
+    [HttpGet("applications/{id:long}/history")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetApplicationHistory(long id, CancellationToken cancellationToken) => QueryAsync(
+        "SELECT l.*, fs.StageName AS FromStage, ts.StageName AS ToStage FROM recruitment.ApplicationStatusHistory l LEFT JOIN recruitment.PipelineStages fs ON fs.StageId = l.FromStageId LEFT JOIN recruitment.PipelineStages ts ON ts.StageId = l.ToStageId WHERE l.ApplicationId = @Id ORDER BY l.ChangedAtUtc DESC",
         cancellationToken, ("@Id", id));
 
-    [HttpGet("applications/{id:guid}/timeline")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetApplicationTimeline(Guid id, CancellationToken cancellationToken) => QueryAsync(
-        "SELECT l.LogId, 'StageChanged' AS EventType, l.Notes AS Description, l.ChangedAtUtc AS OccurredAt, fs.StageName AS FromStage, ts.StageName AS ToStage FROM recruitment.ApplicationStatusHistory l LEFT JOIN recruitment.InterviewRounds fs ON fs.Id = l.FromStageId JOIN recruitment.InterviewRounds ts ON ts.Id = l.ToStageId WHERE l.ApplicationId = @Id UNION ALL SELECT i.Id, 'Interview' AS EventType, i.RoundName AS Description, i.ScheduledAtUtc AS OccurredAt, NULL, NULL FROM recruitment.Interviews i WHERE i.ApplicationId = @Id ORDER BY OccurredAt DESC",
+    [HttpGet("applications/{id:long}/timeline")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetApplicationTimeline(long id, CancellationToken cancellationToken) => QueryAsync(
+        "SELECT l.LogId, 'StageChanged' AS EventType, l.Notes AS Description, l.ChangedAtUtc AS OccurredAt, fs.StageName AS FromStage, ts.StageName AS ToStage FROM recruitment.ApplicationStatusHistory l LEFT JOIN recruitment.PipelineStages fs ON fs.StageId = l.FromStageId LEFT JOIN recruitment.PipelineStages ts ON ts.StageId = l.ToStageId WHERE l.ApplicationId = @Id UNION ALL SELECT i.InterviewId, 'Interview' AS EventType, i.RoundName AS Description, i.ScheduledAtUtc AS OccurredAt, NULL, NULL FROM recruitment.Interviews i WHERE i.ApplicationId = @Id ORDER BY OccurredAt DESC",
         cancellationToken, ("@Id", id));
 
     [HttpGet("interviews")]
@@ -279,63 +331,66 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
     [HttpPost("interviews")]
     public async Task<IActionResult> CreateInterview(CreateInterviewRequest request, CancellationToken cancellationToken)
     {
+        await recruitmentRepository.ExecuteAsync(
+            "IF NOT EXISTS (SELECT 1 FROM recruitment.InterviewRounds ir JOIN recruitment.Applications a ON a.JobId=ir.JobId WHERE a.ApplicationId=@ApplicationId) INSERT INTO recruitment.InterviewRounds (JobId, RoundName, RoundOrder) SELECT a.JobId, @RoundName, 1 FROM recruitment.Applications a WHERE a.ApplicationId=@ApplicationId",
+            cancellationToken, ("@ApplicationId", request.ApplicationId), ("@RoundName", request.RoundName));
         var interview = await QuerySingleAsync(
-            "INSERT INTO recruitment.Interviews (ApplicationId, RoundName, ScheduledAtUtc, DurationMinutes, MeetingLink, Location) OUTPUT INSERTED.* VALUES (@ApplicationId, @RoundName, @ScheduledAtUtc, @DurationMinutes, @MeetingLink, @Location)",
+            "INSERT INTO recruitment.Interviews (ApplicationId, RoundId, InterviewDateUtc, StartTime, EndTime, Mode, Status, RoundName, ScheduledAtUtc, DurationMinutes, MeetingLink, Location) OUTPUT INSERTED.* SELECT @ApplicationId, (SELECT TOP 1 ir.RoundId FROM recruitment.InterviewRounds ir JOIN recruitment.Applications a ON a.JobId=ir.JobId WHERE a.ApplicationId=@ApplicationId ORDER BY ir.RoundOrder), CAST(@ScheduledAtUtc AS DATE), CAST(@ScheduledAtUtc AS TIME), CAST(DATEADD(MINUTE, @DurationMinutes, @ScheduledAtUtc) AS TIME), 'Virtual', 'Scheduled', @RoundName, @ScheduledAtUtc, @DurationMinutes, @MeetingLink, @Location",
             cancellationToken, ("@ApplicationId", request.ApplicationId), ("@RoundName", request.RoundName),
             ("@ScheduledAtUtc", request.ScheduledAtUtc), ("@DurationMinutes", request.DurationMinutes),
             ("@MeetingLink", request.MeetingLink), ("@Location", request.Location));
         return Created($"/api/v1/interviews/{interview["Id"]}", interview);
     }
 
-    [HttpGet("interviews/{id:guid}")]
-    public async Task<IActionResult> GetInterview(Guid id, CancellationToken cancellationToken)
+    [HttpGet("interviews/{id:long}")]
+    public async Task<IActionResult> GetInterview(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.Interviews WHERE InterviewId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("interviews/{id:guid}")]
-    public async Task<IActionResult> UpdateInterview(Guid id, UpdateInterviewRequest request, CancellationToken cancellationToken)
+    [HttpPut("interviews/{id:long}")]
+    public async Task<IActionResult> UpdateInterview(long id, UpdateInterviewRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Interviews SET RoundName = @RoundName, ScheduledAtUtc = @ScheduledAtUtc, DurationMinutes = @DurationMinutes, MeetingLink = @MeetingLink, Location = @Location, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = 'Scheduled'",
+            "UPDATE recruitment.Interviews SET RoundName = @RoundName, ScheduledAtUtc = @ScheduledAtUtc, DurationMinutes = @DurationMinutes, MeetingLink = @MeetingLink, Location = @Location, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE InterviewId = @Id AND Status = 'Scheduled'",
             cancellationToken, ("@Id", id), ("@RoundName", request.RoundName), ("@ScheduledAtUtc", request.ScheduledAtUtc),
             ("@DurationMinutes", request.DurationMinutes), ("@MeetingLink", request.MeetingLink), ("@Location", request.Location));
         return result is null ? await MissingOrConflictAsync("recruitment.Interviews", id, cancellationToken) : Ok(result);
     }
 
-    [HttpPost("interviews/{id:guid}/reschedule")]
-    public async Task<IActionResult> RescheduleInterview(Guid id, RescheduleInterviewRequest request, CancellationToken cancellationToken)
+    [HttpPost("interviews/{id:long}/reschedule")]
+    public async Task<IActionResult> RescheduleInterview(long id, RescheduleInterviewRequest request, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Interviews SET ScheduledAtUtc = @ScheduledAtUtc, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = 'Scheduled'",
+            "UPDATE recruitment.Interviews SET ScheduledAtUtc = @ScheduledAtUtc, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE InterviewId = @Id AND Status = 'Scheduled'",
             cancellationToken, ("@Id", id), ("@ScheduledAtUtc", request.ScheduledAtUtc));
         return result is null ? await MissingOrConflictAsync("recruitment.Interviews", id, cancellationToken) : Ok(result);
     }
 
-    [HttpPost("interviews/{id:guid}/cancel")]
-    public async Task<IActionResult> CancelInterview(Guid id, CancellationToken cancellationToken)
+    [HttpPost("interviews/{id:long}/cancel")]
+    public async Task<IActionResult> CancelInterview(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Interviews SET Status = 'Cancelled', UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = 'Scheduled'",
+            "UPDATE recruitment.Interviews SET Status = 'Cancelled', UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE InterviewId = @Id AND Status = 'Scheduled'",
             cancellationToken, ("@Id", id));
         return result is null ? await MissingOrConflictAsync("recruitment.Interviews", id, cancellationToken) : Ok(result);
     }
 
-    [HttpPost("interviews/{id:guid}/feedback")]
-    public async Task<IActionResult> AddInterviewFeedback(Guid id, InterviewFeedbackRequest request, CancellationToken cancellationToken)
+    [HttpPost("interviews/{id:long}/feedback")]
+    public async Task<IActionResult> AddInterviewFeedback(long id, InterviewFeedbackRequest request, CancellationToken cancellationToken)
     {
         if (request.Rating is < 1 or > 5) return BadRequest(new ProblemDetails { Title = "Rating must be between 1 and 5." });
         if (!await ExistsAsync("SELECT 1 FROM recruitment.Interviews WHERE InterviewId = @Id", id, cancellationToken)) return NotFound();
         var feedback = await QuerySingleAsync(
-            "INSERT INTO recruitment.InterviewFeedback (InterviewId, InterviewerUserId, Rating, Strengths, Concerns, Recommendation) SELECT @InterviewId, @InterviewerUserId, @Rating, @Strengths, @Concerns, @Recommendation WHERE EXISTS (SELECT 1 FROM recruitment.Interviews WHERE Id = @InterviewId); SELECT TOP (1) * FROM recruitment.InterviewFeedback WHERE InterviewId = @InterviewId AND InterviewerUserId = @InterviewerUserId ORDER BY SubmittedAtUtc DESC",
+            "INSERT INTO recruitment.InterviewFeedback (InterviewId, InterviewerId, InterviewerUserId, Rating, Strengths, Concerns, Recommendation, Comments) SELECT @InterviewId, @InterviewerUserId, @InterviewerUserId, @Rating, @Strengths, @Concerns, @Recommendation, CONCAT(COALESCE(@Strengths, ''), CASE WHEN @Concerns IS NULL THEN '' ELSE CHAR(13)+CHAR(10)+@Concerns END) WHERE EXISTS (SELECT 1 FROM recruitment.Interviews WHERE InterviewId = @InterviewId); SELECT TOP (1) * FROM recruitment.InterviewFeedback WHERE InterviewId = @InterviewId AND InterviewerId = @InterviewerUserId ORDER BY SubmittedAtUtc DESC",
             cancellationToken, ("@InterviewId", id), ("@InterviewerUserId", request.InterviewerUserId), ("@Rating", request.Rating),
             ("@Strengths", request.Strengths), ("@Concerns", request.Concerns), ("@Recommendation", request.Recommendation));
         return Created($"/api/v1/interviews/{id}/feedback", feedback);
     }
 
-    [HttpGet("interviews/{id:guid}/feedback")]
-    public Task<IReadOnlyList<Dictionary<string, object?>>> GetInterviewFeedback(Guid id, CancellationToken cancellationToken) => QueryAsync(
+    [HttpGet("interviews/{id:long}/feedback")]
+    public Task<IReadOnlyList<Dictionary<string, object?>>> GetInterviewFeedback(long id, CancellationToken cancellationToken) => QueryAsync(
         "SELECT * FROM recruitment.InterviewFeedback WHERE InterviewId = @Id ORDER BY SubmittedAtUtc DESC", cancellationToken, ("@Id", id));
 
     [HttpGet("interviews/calendar")]
@@ -359,70 +414,80 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
     {
         if (request.ExpiryDate < request.JoiningDate) return BadRequest(new ProblemDetails { Title = "Expiry date must not be before the joining date." });
         var offer = await QuerySingleAsync(
-            "INSERT INTO recruitment.Offers (ApplicationId, OfferedSalary, JoiningDate, ExpiryDate, OfferLetterUrl) OUTPUT INSERTED.* VALUES (@ApplicationId, @OfferedSalary, @JoiningDate, @ExpiryDate, @OfferLetterUrl)",
+            "INSERT INTO recruitment.Offers (ApplicationId, OfferedCTC, OfferedSalary, JoiningDate, ExpiryDate, OfferLetterUrl, Status) OUTPUT INSERTED.* VALUES (@ApplicationId, @OfferedSalary, @OfferedSalary, @JoiningDate, @ExpiryDate, @OfferLetterUrl, 'Draft')",
             cancellationToken, ("@ApplicationId", request.ApplicationId), ("@OfferedSalary", request.OfferedSalary),
             ("@JoiningDate", request.JoiningDate), ("@ExpiryDate", request.ExpiryDate), ("@OfferLetterUrl", request.OfferLetterUrl));
         return Created($"/api/v1/offers/{offer["Id"]}", offer);
     }
 
-    [HttpGet("offers/{id:guid}")]
-    public async Task<IActionResult> GetOffer(Guid id, CancellationToken cancellationToken)
+    [HttpGet("offers/{id:long}")]
+    public async Task<IActionResult> GetOffer(long id, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync("SELECT * FROM recruitment.Offers WHERE OfferId = @Id", cancellationToken, ("@Id", id));
         return result is null ? NotFound() : Ok(result);
     }
 
-    [HttpPut("offers/{id:guid}")]
-    public async Task<IActionResult> UpdateOffer(Guid id, UpdateOfferRequest request, CancellationToken cancellationToken)
+    [HttpPut("offers/{id:long}")]
+    public async Task<IActionResult> UpdateOffer(long id, UpdateOfferRequest request, CancellationToken cancellationToken)
     {
         if (request.ExpiryDate < request.JoiningDate) return BadRequest(new ProblemDetails { Title = "Expiry date must not be before the joining date." });
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Offers SET OfferedSalary = @OfferedSalary, JoiningDate = @JoiningDate, ExpiryDate = @ExpiryDate, OfferLetterUrl = @OfferLetterUrl, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = 'Draft'",
+            "UPDATE recruitment.Offers SET OfferedSalary = @OfferedSalary, JoiningDate = @JoiningDate, ExpiryDate = @ExpiryDate, OfferLetterUrl = @OfferLetterUrl, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE OfferId = @Id AND Status = 'Draft'",
             cancellationToken, ("@Id", id), ("@OfferedSalary", request.OfferedSalary), ("@JoiningDate", request.JoiningDate),
             ("@ExpiryDate", request.ExpiryDate), ("@OfferLetterUrl", request.OfferLetterUrl));
         return result is null ? await MissingOrConflictAsync("recruitment.Offers", id, cancellationToken) : Ok(result);
     }
 
-    [HttpPost("offers/{id:guid}/send")]
-    public Task<IActionResult> SendOffer(Guid id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Draft", "Sent", true, cancellationToken);
+    [HttpPost("offers/{id:long}/send")]
+    public Task<IActionResult> SendOffer(long id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Draft", "Sent", true, cancellationToken);
 
-    [HttpPost("offers/{id:guid}/accept")]
-    public Task<IActionResult> AcceptOffer(Guid id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Sent", "Accepted", false, cancellationToken);
+    [HttpPost("offers/{id:long}/accept")]
+    public Task<IActionResult> AcceptOffer(long id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Sent", "Accepted", false, cancellationToken);
 
-    [HttpPost("offers/{id:guid}/decline")]
-    public Task<IActionResult> DeclineOffer(Guid id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Sent", "Declined", false, cancellationToken);
+    [HttpPost("offers/{id:long}/decline")]
+    public Task<IActionResult> DeclineOffer(long id, CancellationToken cancellationToken) => ChangeOfferStatus(id, "Sent", "Declined", false, cancellationToken);
 
-    private async Task<IActionResult> ChangeRequisitionStatus(Guid id, string from, string to, CancellationToken cancellationToken)
+    private async Task<IActionResult> ChangeRequisitionStatus(long id, string from, string to, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.JobRequisitions SET Status = @ToStatus, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = @FromStatus",
+            "UPDATE recruitment.JobRequisitions SET Status = @ToStatus, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE RequisitionId = @Id AND Status = @FromStatus",
             cancellationToken, ("@Id", id), ("@FromStatus", from), ("@ToStatus", to));
         return result is null ? await MissingOrConflictAsync("recruitment.JobRequisitions", id, cancellationToken) : Ok(result);
     }
 
-    private async Task<IActionResult> ChangeJobStatus(Guid id, string from, string to, CancellationToken cancellationToken)
+    private async Task<IActionResult> ChangeJobStatus(long id, string from, string to, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Jobs SET Status = @ToStatus, PublishedAtUtc = CASE WHEN @ToStatus = 'Open' THEN COALESCE(PublishedAtUtc, SYSUTCDATETIME()) ELSE PublishedAtUtc END, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = @FromStatus",
+            "UPDATE recruitment.Jobs SET Status = @ToStatus, PublishedAtUtc = CASE WHEN @ToStatus = 'Open' THEN COALESCE(PublishedAtUtc, SYSUTCDATETIME()) ELSE PublishedAtUtc END, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE JobId = @Id AND Status = @FromStatus",
             cancellationToken, ("@Id", id), ("@FromStatus", from), ("@ToStatus", to));
         return result is null ? await MissingOrConflictAsync("recruitment.Jobs", id, cancellationToken) : Ok(result);
     }
 
-    private async Task<IActionResult> ChangeOfferStatus(Guid id, string from, string to, bool setSentAt, CancellationToken cancellationToken)
+    private async Task<IActionResult> ChangeOfferStatus(long id, string from, string to, bool setSentAt, CancellationToken cancellationToken)
     {
         var result = await QuerySingleOrDefaultAsync(
-            "UPDATE recruitment.Offers SET Status = @ToStatus, SentAtUtc = CASE WHEN @SetSentAt = 1 THEN SYSUTCDATETIME() ELSE SentAtUtc END, RespondedAtUtc = CASE WHEN @SetSentAt = 0 THEN SYSUTCDATETIME() ELSE RespondedAtUtc END, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE Id = @Id AND Status = @FromStatus AND (ExpiryDate >= CAST(SYSUTCDATETIME() AS date) OR @ToStatus = 'Sent')",
+            "UPDATE recruitment.Offers SET Status = @ToStatus, SentAtUtc = CASE WHEN @SetSentAt = 1 THEN SYSUTCDATETIME() ELSE SentAtUtc END, RespondedAtUtc = CASE WHEN @SetSentAt = 0 THEN SYSUTCDATETIME() ELSE RespondedAtUtc END, UpdatedAtUtc = SYSUTCDATETIME() OUTPUT INSERTED.* WHERE OfferId = @Id AND Status = @FromStatus AND (ExpiryDate >= CAST(SYSUTCDATETIME() AS date) OR @ToStatus = 'Sent')",
             cancellationToken, ("@Id", id), ("@FromStatus", from), ("@ToStatus", to), ("@SetSentAt", setSentAt));
         return result is null ? await MissingOrConflictAsync("recruitment.Offers", id, cancellationToken) : Ok(result);
     }
 
-    private async Task<IActionResult> MissingOrConflictAsync(string table, Guid id, CancellationToken cancellationToken)
+    private async Task<IActionResult> MissingOrConflictAsync(string table, long id, CancellationToken cancellationToken)
     {
-        var exists = await ExistsAsync($"SELECT 1 FROM {table} WHERE Id = @Id", id, cancellationToken);
+        var primaryKey = table switch
+        {
+            "recruitment.JobRequisitions" => "RequisitionId",
+            "recruitment.Jobs" => "JobId",
+            "recruitment.Candidates" => "CandidateId",
+            "recruitment.Applications" => "ApplicationId",
+            "recruitment.Interviews" => "InterviewId",
+            "recruitment.Offers" => "OfferId",
+            _ => "Id"
+        };
+        var exists = await ExistsAsync($"SELECT 1 FROM {table} WHERE {primaryKey} = @Id", id, cancellationToken);
         return exists ? Conflict(new ProblemDetails { Title = "The resource is not in a state that allows this operation." }) : NotFound();
     }
 
-    private Task<bool> ExistsAsync(string sql, Guid id, CancellationToken cancellationToken) =>
+    private Task<bool> ExistsAsync(string sql, long id, CancellationToken cancellationToken) =>
         recruitmentRepository.ExistsAsync(sql, id, cancellationToken);
 
     private Task<int> ExecuteAsync(string sql, CancellationToken cancellationToken, params (string Name, object? Value)[] parameters) =>
@@ -440,22 +505,22 @@ public sealed class RecruitmentController(IRecruitmentRepository recruitmentRepo
 }
 
 public sealed record CreateRequisitionRequest(
-    [property: Required] Guid DepartmentId,
-    [property: Required] Guid RequestedById,
+    [property: Required] long DepartmentId,
+    [property: Required] long RequestedById,
     [property: Required, StringLength(150)] string Title,
     [property: Range(1, int.MaxValue)] int Headcount,
     [property: Range(typeof(decimal), "0", "9999999999999999")] decimal BudgetMin,
     [property: Range(typeof(decimal), "0", "9999999999999999")] decimal BudgetMax);
 
 public sealed record UpdateRequisitionRequest(
-    [property: Required] Guid DepartmentId,
+    [property: Required] long DepartmentId,
     [property: Required, StringLength(150)] string Title,
     [property: Range(1, int.MaxValue)] int Headcount,
     [property: Range(typeof(decimal), "0", "9999999999999999")] decimal BudgetMin,
     [property: Range(typeof(decimal), "0", "9999999999999999")] decimal BudgetMax);
 
 public sealed record CreateJobRequest(
-    [property: Required] Guid RequisitionId,
+    [property: Required] long RequisitionId,
     [property: Required, StringLength(150)] string Title,
     [property: Required, StringLength(180)] string Slug,
     [property: Required] string Description,
@@ -480,7 +545,7 @@ public sealed record CreateCandidateRequest(
     [property: Required, StringLength(20)] string Phone,
     [property: Url, StringLength(500)] string? LinkedInUrl,
     [property: Url, StringLength(500)] string? PortfolioUrl,
-    [property: Required, Url, StringLength(500)] string ResumeUrl,
+    [property: StringLength(1000)] string? ResumeUrl,
     [property: Required, StringLength(30)] string Source);
 
 public sealed record UpdateCandidateRequest(
@@ -490,7 +555,7 @@ public sealed record UpdateCandidateRequest(
     [property: Required, StringLength(20)] string Phone,
     [property: Url, StringLength(500)] string? LinkedInUrl,
     [property: Url, StringLength(500)] string? PortfolioUrl,
-    [property: Required, Url, StringLength(500)] string ResumeUrl,
+    [property: StringLength(1000)] string? ResumeUrl,
     [property: Required, StringLength(30)] string Source);
 
 public sealed record CandidateDocumentRequest(
@@ -499,12 +564,12 @@ public sealed record CandidateDocumentRequest(
 
 public sealed record CandidateResumeRequest([property: Required, Url, StringLength(500)] string ResumeUrl);
 
-public sealed record CreateApplicationRequest([property: Required] Guid JobId, [property: Required] Guid CandidateId);
+public sealed record CreateApplicationRequest([property: Required] long JobId, [property: Required] long CandidateId);
 public sealed record UpdateApplicationRequest([property: Range(typeof(decimal), "0", "100")] decimal? MatchScore);
 public sealed record ApplicationStatusRequest([property: Required] string Status);
 
 public sealed record CreateInterviewRequest(
-    [property: Required] Guid ApplicationId,
+    [property: Required] long ApplicationId,
     [property: Required, StringLength(100)] string RoundName,
     DateTime ScheduledAtUtc,
     [property: Range(1, 1440)] int DurationMinutes,
@@ -520,14 +585,14 @@ public sealed record UpdateInterviewRequest(
 
 public sealed record RescheduleInterviewRequest(DateTime ScheduledAtUtc);
 public sealed record InterviewFeedbackRequest(
-    [property: Required] Guid InterviewerUserId,
+    [property: Required] long InterviewerUserId,
     [property: Range(1, 5)] int Rating,
     string? Strengths,
     string? Concerns,
     [property: Required, StringLength(30)] string Recommendation);
 
 public sealed record CreateOfferRequest(
-    [property: Required] Guid ApplicationId,
+    [property: Required] long ApplicationId,
     [property: Range(typeof(decimal), "0.01", "9999999999999999")] decimal OfferedSalary,
     DateOnly JoiningDate,
     DateOnly ExpiryDate,

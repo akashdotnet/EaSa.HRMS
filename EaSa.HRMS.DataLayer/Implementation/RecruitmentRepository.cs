@@ -54,8 +54,7 @@ public sealed class RecruitmentRepository(string connectionString) : IRecruitmen
     }
 
     public async Task<bool> CreateJobAsync(
-        Guid jobId,
-        Guid requisitionId,
+        long requisitionId,
         string title,
         string slug,
         string description,
@@ -69,24 +68,24 @@ public sealed class RecruitmentRepository(string connectionString) : IRecruitmen
         await connection.OpenAsync(cancellationToken);
         await using var transaction = (SqlTransaction)await connection.BeginTransactionAsync(cancellationToken);
         await using (var command = new SqlCommand(
-            "INSERT INTO [recruitment].[Jobs] (JobId, RequisitionId, JobTitle, Slug, Description, Status, CreatedAtUtc) SELECT @Id, RequisitionId, @Title, @Slug, @Description, 'Paused', SYSUTCDATETIME() FROM [recruitment].[JobRequisitions] WHERE RequisitionId = @RequisitionId AND Status = 'Approved';",
+            "INSERT INTO [recruitment].[Jobs] (RequisitionId, JobTitle, Slug, Description, Requirements, Location, EmploymentType, ClosingDate, LocationId, EmploymentTypeId, Status, CreatedAtUtc) OUTPUT INSERTED.JobId SELECT RequisitionId, @Title, @Slug, @Description, @Requirements, @Location, @EmploymentType, @ClosingDate, (SELECT TOP 1 LocationId FROM [recruitment].[Locations] WHERE CompanyId=(SELECT TOP 1 CompanyId FROM [recruitment].[Companies]) ORDER BY LocationId), (SELECT TOP 1 EmploymentTypeId FROM [recruitment].[EmploymentTypes] ORDER BY EmploymentTypeId), 'Paused', SYSUTCDATETIME() FROM [recruitment].[JobRequisitions] WHERE RequisitionId = @RequisitionId AND Status = 'Approved';",
             connection, transaction))
         {
             AddParameters(command,
-                ("@Id", jobId), ("@RequisitionId", requisitionId), ("@Title", title), ("@Slug", slug),
+                ("@RequisitionId", requisitionId), ("@Title", title), ("@Slug", slug),
                 ("@Description", description), ("@Requirements", requirements), ("@Location", location),
                 ("@EmploymentType", employmentType), ("@ClosingDate", closingDate));
-            if (await command.ExecuteNonQueryAsync(cancellationToken) != 1)
+            var jobIdValue = await command.ExecuteScalarAsync(cancellationToken);
+            if (jobIdValue is null)
             {
                 await transaction.RollbackAsync(cancellationToken);
                 return false;
             }
-        }
 
-        await using (var stages = new SqlCommand(
-            "INSERT INTO [recruitment].[PipelineStages] (JobId, StageName, OrderIndex) VALUES (@Id, N'Applied', 1), (@Id, N'Screening', 2), (@Id, N'Interview', 3), (@Id, N'Offer', 4)",
-            connection, transaction))
-        {
+            var jobId = Convert.ToInt64(jobIdValue);
+            await using var stages = new SqlCommand(
+                "INSERT INTO [recruitment].[PipelineStages] (JobId, StageName, OrderIndex) VALUES (@Id, N'Applied', 1), (@Id, N'Screening', 2), (@Id, N'Interview', 3), (@Id, N'Offer', 4)",
+                connection, transaction);
             stages.Parameters.AddWithValue("@Id", jobId);
             await stages.ExecuteNonQueryAsync(cancellationToken);
         }
