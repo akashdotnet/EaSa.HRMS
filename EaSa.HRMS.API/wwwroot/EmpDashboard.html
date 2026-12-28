@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Employee Dashboard | EaSa HRMS</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#202536;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#7b8192;--line:#e9eaf0;--purple:#6658d3;--purple-soft:#f0efff;--surface:#fff;--green:#159b72;--orange:#df8c36;--shadow:0 8px 28px #25294a0a}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1200px)/2));gap:15px}.brand{font-weight:750;letter-spacing:-.3px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px;letter-spacing:.6px}.top-actions,.actions{display:flex;align-items:center;gap:9px}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 13px;color:#53596a;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer}.btn-primary{background:var(--purple);color:white;border-color:var(--purple)}main{max-width:1200px;margin:0 auto;padding:30px 24px 48px}.heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}.eyebrow{color:var(--purple);font-size:11px;font-weight:750;letter-spacing:1px;text-transform:uppercase}h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 6px}.subtitle,.panel-sub{color:var(--muted);font-size:12px}.banner{border:1px solid #e8e6ff;background:linear-gradient(110deg,#f1f0ff,#fff);border-radius:10px;padding:13px 15px;color:#626780;font-size:12px;margin-bottom:17px}.banner.error{background:#fff0f0;border-color:#f5d4d4;color:#a63b3b}.banner.success{background:#eaf8f3;border-color:#d5f0e5;color:#167653}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:17px;min-height:132px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:23px;font-weight:700;letter-spacing:-.5px;margin:13px 0 5px;color:#24293a}.stat-note{font-size:10px;color:#9297a5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}.panel{padding:18px;min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}.panel h2{font-size:14px;margin:0 0 5px;color:#2e3343}.panel-sub{font-size:11px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}.table th{font-size:10px;color:#9297a5;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:1px solid var(--line)}.table td{font-size:11px;color:#555b6c;padding:11px 8px;border-bottom:1px solid #f0f0f4}.empty{text-align:center!important;color:#9a9eab!important;padding:24px 8px!important}.badge{display:inline-block;font-size:10px;padding:4px 8px;border-radius:20px;background:#eaf8f3;color:#159b72}.badge.pending{background:#fff4e8;color:#a86b20}.badge.rejected,.badge.cancelled{background:#fff0f0;color:#a63b3b}.badge.other{background:#f0efff;color:#5a50b7}.leave-list{display:grid;gap:9px}.leave-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:9px;padding:11px 12px}.leave-item strong{display:block;font-size:12px}.leave-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.leave-numbers{text-align:right;font-size:11px;white-space:nowrap}.leave-numbers b{font-size:14px;color:#343949}.loading{opacity:.55;pointer-events:none}.note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:10px}@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topbar{padding:0 15px}.top-actions{gap:6px}.top-actions .btn{padding:8px}.brand{font-size:13px}main{padding:22px 14px 35px}.heading-row{display:block}.actions{margin-top:13px}.grid{grid-template-columns:1fr}.stat{padding:13px;min-height:115px}.stat-value{font-size:20px}h1{font-size:24px}}
+  </style>
+  <style>
+    .dashboard-actions{display:flex;gap:8px;flex-wrap:wrap}.form-section{padding:18px;margin:0 0 15px}.employee-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.employee-form h2,.form-message,.form-actions{grid-column:1/-1}.employee-form h2{font-size:15px;margin:0}.employee-form label{display:grid;gap:6px;color:#5e6474;font-size:11px}.employee-form input,.employee-form select,.employee-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#fff;color:#343949;font:inherit;font-size:12px}.employee-form textarea{min-height:75px;resize:vertical}.form-message{min-height:16px;margin:0;color:var(--muted);font-size:11px}.form-message.error{color:#a63b3b}.form-message.success{color:#167653}.form-actions{display:flex;justify-content:flex-end;gap:8px}.form-actions button:disabled{opacity:.6;cursor:wait}@media(max-width:650px){.employee-form{grid-template-columns:1fr}.employee-form h2,.form-message,.form-actions{grid-column:auto}.dashboard-actions{margin-top:13px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">EaSa HRMS<small>EMPLOYEE WORKSPACE</small></div>
+    <div class="top-actions"><a class="btn" href="/">Recruitment dashboard</a><button class="btn" id="refreshButton" type="button">Refresh</button></div>
+  </header>
+  <main>
+    <div class="heading-row"><div><div class="eyebrow">Employee overview</div><h1 id="welcomeHeading">Employee dashboard</h1><div class="subtitle">Your leave, work hours, and employment milestones.</div></div><div class="dashboard-actions"><button class="btn btn-primary" id="openLeaveForm" type="button">Apply leave</button><button class="btn" id="openTimesheetForm" type="button">Fill timesheet</button></div></div>
+    <div class="banner" id="statusMessage" role="status" aria-live="polite">Loading your employee dashboard…</div>
+    <section class="card form-section hidden" id="leaveFormSection" aria-labelledby="leaveFormTitle">
+      <form class="employee-form" id="leaveForm">
+        <h2 id="leaveFormTitle">Apply for leave</h2>
+        <label for="leaveType">Leave type<select id="leaveType" name="leaveTypeId" required><option value="">Loading leave types…</option></select></label>
+        <label for="leaveDays">Requested days<input id="leaveDays" name="requestedDays" type="number" min="0.5" max="366" step="0.5" value="1" required></label>
+        <label for="leaveStartDate">Start date<input id="leaveStartDate" name="startDate" type="date" required></label>
+        <label for="leaveEndDate">End date<input id="leaveEndDate" name="endDate" type="date" required></label>
+        <label for="leaveReason">Reason<textarea id="leaveReason" name="reason" maxlength="1000"></textarea></label>
+        <p class="form-message" id="leaveFormMessage" role="status" aria-live="polite"></p>
+        <div class="form-actions"><button class="btn" type="button" data-close-form="leaveFormSection">Cancel</button><button class="btn btn-primary" id="submitLeaveButton" type="submit" disabled>Submit leave request</button></div>
+      </form>
+    </section>
+    <section class="card form-section hidden" id="timesheetFormSection" aria-labelledby="timesheetFormTitle">
+      <form class="employee-form" id="timesheetForm">
+        <h2 id="timesheetFormTitle">Fill timesheet</h2>
+        <label for="attendanceDate">Work date<input id="attendanceDate" name="attendanceDate" type="date" required></label>
+        <label for="attendanceStatus">Attendance status<select id="attendanceStatus" name="attendanceStatusId" required><option value="">Loading statuses…</option></select></label>
+        <label for="shiftId">Shift<select id="shiftId" name="shiftId"><option value="">No shift selected</option></select></label>
+        <label for="checkInTime">Check-in time<input id="checkInTime" name="checkInTime" type="time" required></label>
+        <label for="checkOutTime">Check-out time<input id="checkOutTime" name="checkOutTime" type="time" required></label>
+        <label for="workedTimeDisplay">Calculated work time<input id="workedTimeDisplay" type="text" value="0 minutes" readonly></label>
+        <label for="overtimeMinutes">Overtime minutes<input id="overtimeMinutes" name="overtimeMinutes" type="number" min="0" max="1440" value="0" required></label>
+        <label for="attendanceNotes">Notes<textarea id="attendanceNotes" name="notes" maxlength="500"></textarea></label>
+        <p class="form-message" id="timesheetFormMessage" role="status" aria-live="polite"></p>
+        <div class="form-actions"><button class="btn" type="button" data-close-form="timesheetFormSection">Cancel</button><button class="btn btn-primary" id="submitTimesheetButton" type="submit" disabled>Save timesheet</button></div>
+      </form>
+    </section>
+    <section class="stats" id="dashboardStats" aria-label="Employee summary">
+      <article class="card stat"><div class="stat-label">Date of joining</div><div class="stat-value" id="hireDateValue">—</div><div class="stat-note" id="employeeNumberNote">Employment start date</div></article>
+      <article class="card stat"><div class="stat-label">Work anniversary</div><div class="stat-value" id="anniversaryValue">—</div><div class="stat-note" id="anniversaryNote">Next employment anniversary</div></article>
+      <article class="card stat"><div class="stat-label">Days recorded this month</div><div class="stat-value" id="daysRecordedValue">—</div><div class="stat-note">Based on your attendance records</div></article>
+      <article class="card stat"><div class="stat-label">Work hours this month</div><div class="stat-value" id="workHoursValue">—</div><div class="stat-note" id="overtimeNote">Includes recorded attendance hours</div></article>
+    </section>
+    <div class="grid">
+      <section class="card panel">
+        <div class="panel-head"><div><h2>Leave balances</h2><div class="panel-sub">Available and pending days by leave type</div></div></div>
+        <div class="leave-list" id="leaveBalances"><div class="empty">Loading leave balances…</div></div>
+      </section>
+      <section class="card panel">
+        <div class="panel-head"><div><h2>Recent leave requests</h2><div class="panel-sub">Your submitted leave requests</div></div></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Leave type</th><th>Dates</th><th>Days</th><th>Status</th></tr></thead><tbody id="leaveRequests"><tr><td class="empty" colspan="4">Loading leave requests…</td></tr></tbody></table></div>
+      </section>
+    </div>
+    <section class="card panel">
+      <div class="panel-head"><div><h2>Timesheet details</h2><div class="panel-sub" id="timesheetPeriod">Current month</div></div></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Shift</th><th>Status</th><th>Check in</th><th>Check out</th><th>Hours</th><th>Overtime</th></tr></thead><tbody id="timesheetRecords"><tr><td class="empty" colspan="7">Loading attendance records…</td></tr></tbody></table></div>
+      <div class="note">Timesheet hours are summarized from daily attendance records. Submitted or approved timesheets are not available in the current system.</div>
+    </section>
+  </main>
+  <script type="module">
+    (()=>{
+    const tokenKey='EaSa.hrms.accessToken';
+    const numberFormat=new Intl.NumberFormat(undefined,{maximumFractionDigits:2});
+    const today=new Date();
+    let employeeProfile=null;
+    const dateKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+    const monthStart=new Date(today.getFullYear(),today.getMonth(),1);
+    const fromDate=dateKey(monthStart);
+    const toDate=dateKey(today);
+    function property(record,name){return record?.[name]??record?.[name[0].toUpperCase()+name.slice(1)];}
+    function showStatus(message,type=''){
+      const status=document.getElementById('statusMessage');
+      status.className='banner'+(type?' '+type:'');
+      status.textContent=message;
+    }
+    async function apiGet(path){
+      const token=localStorage.getItem(tokenKey);
+      if(!token)throw new Error('You are signed out. Sign in from the recruitment dashboard, then open the employee dashboard again.');
+      const response=await fetch('/api/v1/'+path,{headers:{Authorization:'Bearer '+token}});
+      if(!response.ok){
+        let message='Request failed ('+response.status+').';
+        try{const problem=await response.json();message=problem.detail||problem.title||message;}catch{}
+        throw new Error(message);
+      }
+      return response.json();
+    }
+    async function apiPost(path,payload){
+      const token=localStorage.getItem(tokenKey);
+      if(!token)throw new Error('You are signed out. Sign in from the recruitment dashboard, then open the employee dashboard again.');
+      const response=await fetch('/api/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(payload)});
+      if(!response.ok){
+        let message='Request failed ('+response.status+').';
+        try{const problem=await response.json();message=problem.detail||problem.title||message;}catch{}
+        throw new Error(message);
+      }
+      return response.status===204?null:response.json();
+    }
+    function renderOptions(select,records,valueKey,labelKey,placeholder){
+      select.replaceChildren();
+      const first=document.createElement('option');first.value='';first.textContent=placeholder;select.append(first);
+      records.forEach(record=>{const option=document.createElement('option');option.value=property(record,valueKey);option.textContent=property(record,labelKey);select.append(option);});
+    }
+    function parsedDate(value){
+      if(!value)return null;
+      const date=new Date(String(value).slice(0,10)+'T00:00:00');
+      return Number.isNaN(date.getTime())?null:date;
+    }
+    function formatDate(value){
+      const date=parsedDate(value);
+      return date?date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—';
+    }
+    function minutesToHours(value){
+      const minutes=Number(value)||0;
+      const hours=Math.floor(minutes/60);
+      const remaining=minutes%60;
+      return hours+'h '+String(remaining).padStart(2,'0')+'m';
+    }
+    function renderAnniversary(hireDateValue){
+      const hireDate=parsedDate(hireDateValue);
+      if(!hireDate){document.getElementById('anniversaryValue').textContent='—';document.getElementById('anniversaryNote').textContent='Joining date is not available';return;}
+      const thisYearDate=new Date(today.getFullYear(),hireDate.getMonth(),hireDate.getDate());
+      const alreadyPassed=dateKey(today)>=dateKey(thisYearDate);
+      const nextDate=alreadyPassed?new Date(today.getFullYear()+1,hireDate.getMonth(),hireDate.getDate()):thisYearDate;
+      const yearsCompleted=today.getFullYear()-hireDate.getFullYear()-(alreadyPassed?0:1);
+      document.getElementById('anniversaryValue').textContent=yearsCompleted>=0?numberFormat.format(yearsCompleted)+' yr'+(yearsCompleted===1?'':'s'):'Upcoming';
+      document.getElementById('anniversaryNote').textContent=(dateKey(today)===dateKey(thisYearDate)?'Today is your work anniversary':(yearsCompleted+1)+' year anniversary · '+formatDate(dateKey(nextDate)));
+    }
+    function renderBalances(records,employeeId){
+      const host=document.getElementById('leaveBalances');host.replaceChildren();
+      const own=records.filter(record=>String(property(record,'employeeId'))===String(employeeId));
+      if(!own.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No leave balances found.';host.append(empty);return;}
+      own.forEach(record=>{
+        const row=document.createElement('div');row.className='leave-item';
+        const info=document.createElement('div');const title=document.createElement('strong');title.textContent=property(record,'leaveTypeName')||'Leave';
+        const pending=document.createElement('small');pending.textContent=numberFormat.format(Number(property(record,'pendingDays'))||0)+' days pending';info.append(title,pending);
+        const available=document.createElement('div');available.className='leave-numbers';const value=document.createElement('b');value.textContent=numberFormat.format(Number(property(record,'availableDays'))||0);
+        const unit=document.createElement('div');unit.textContent='days available';available.append(value,unit);row.append(info,available);host.append(row);
+      });
+    }
+    function renderRequests(records,employeeId){
+      const body=document.getElementById('leaveRequests');body.replaceChildren();
+      const own=records.filter(record=>String(property(record,'employeeId'))===String(employeeId)).slice(0,10);
+      if(!own.length){const row=document.createElement('tr');const cell=document.createElement('td');cell.className='empty';cell.colSpan=4;cell.textContent='No leave requests found.';row.append(cell);body.append(row);return;}
+      own.forEach(record=>{
+        const row=document.createElement('tr');
+        const type=document.createElement('td');type.textContent=property(record,'leaveTypeName')||'Leave';
+        const dates=document.createElement('td');dates.textContent=formatDate(property(record,'startDate'))+' – '+formatDate(property(record,'endDate'));
+        const days=document.createElement('td');days.textContent=numberFormat.format(Number(property(record,'requestedDays'))||0);
+        const status=document.createElement('td');const badge=document.createElement('span');const state=String(property(record,'requestStatus')||'Unknown');badge.className='badge '+(/pending/i.test(state)?'pending':/reject|cancel/i.test(state)?(/cancel/i.test(state)?'cancelled':'rejected'):'other');badge.textContent=state;status.append(badge);row.append(type,dates,days,status);body.append(row);
+      });
+    }
+    function renderTimesheet(records){
+      const body=document.getElementById('timesheetRecords');body.replaceChildren();
+      const sorted=records.slice().sort((left,right)=>String(property(right,'attendanceDate')).localeCompare(String(property(left,'attendanceDate'))));
+      let totalMinutes=0,totalOvertime=0;
+      sorted.forEach(record=>{totalMinutes+=Number(property(record,'workedMinutes'))||0;totalOvertime+=Number(property(record,'overtimeMinutes'))||0;});
+      document.getElementById('daysRecordedValue').textContent=numberFormat.format(sorted.length);
+      document.getElementById('workHoursValue').textContent=minutesToHours(totalMinutes);
+      document.getElementById('overtimeNote').textContent=minutesToHours(totalOvertime)+' recorded overtime';
+      if(!sorted.length){const row=document.createElement('tr');const cell=document.createElement('td');cell.className='empty';cell.colSpan=7;cell.textContent='No attendance records for this month.';row.append(cell);body.append(row);return;}
+      sorted.slice(0,31).forEach(record=>{
+        const row=document.createElement('tr');
+        const date=document.createElement('td');date.textContent=formatDate(property(record,'attendanceDate'));
+        const shift=document.createElement('td');shift.textContent=property(record,'shiftName')||'—';
+        const status=document.createElement('td');status.textContent=property(record,'attendanceStatus')||'—';
+        const checkIn=document.createElement('td');checkIn.textContent=property(record,'checkInAt')?new Date(property(record,'checkInAt')).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'—';
+        const checkOut=document.createElement('td');checkOut.textContent=property(record,'checkOutAt')?new Date(property(record,'checkOutAt')).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'—';
+        const hours=document.createElement('td');hours.textContent=property(record,'workedMinutes')==null?'—':minutesToHours(property(record,'workedMinutes'));
+        const overtime=document.createElement('td');overtime.textContent=minutesToHours(property(record,'overtimeMinutes'));
+        row.append(date,shift,status,checkIn,checkOut,hours,overtime);body.append(row);
+      });
+    }
+    async function loadDashboard(){
+      const stats=document.getElementById('dashboardStats');stats.classList.add('loading');
+      showStatus('Loading your employee details…');
+      document.getElementById('timesheetPeriod').textContent=today.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+      try{
+        const profile=await apiGet('employee-dashboard/profile');
+        employeeProfile=profile;
+        const employeeId=property(profile,'employeeId');
+        if(!employeeId)throw new Error('Employee profile did not include an employee ID.');
+        const employeeQuery='?employeeId='+encodeURIComponent(employeeId);
+        const [balances,requests,attendance,leaveTypes,attendanceStatuses,shifts]=await Promise.all([
+          apiGet('leave/balances'+employeeQuery),
+          apiGet('leave/requests'+employeeQuery),
+          apiGet('attendance/records?from='+encodeURIComponent(fromDate)+'&to='+encodeURIComponent(toDate)+'&employeeId='+encodeURIComponent(employeeId)),
+          apiGet('leave/types?activeOnly=true'),
+          apiGet('attendance/statuses'),
+          apiGet('attendance/shifts?activeOnly=true')
+        ]);
+        renderOptions(document.getElementById('leaveType'),leaveTypes,'leaveTypeId','leaveName','Select leave type');
+        renderOptions(document.getElementById('attendanceStatus'),attendanceStatuses,'attendanceStatusId','statusName','Select attendance status');
+        renderOptions(document.getElementById('shiftId'),shifts,'shiftId','shiftName','No shift selected');
+        document.getElementById('submitLeaveButton').disabled=leaveTypes.length===0;
+        document.getElementById('submitTimesheetButton').disabled=attendanceStatuses.length===0;
+        const firstName=property(profile,'firstName')||'';
+        document.getElementById('welcomeHeading').textContent=firstName?'Welcome, '+firstName:'Employee dashboard';
+        document.getElementById('hireDateValue').textContent=formatDate(property(profile,'hireDate'));
+        document.getElementById('employeeNumberNote').textContent='Employee '+(property(profile,'employeeNumber')||'profile');
+        renderAnniversary(property(profile,'hireDate'));
+        renderBalances(balances,employeeId);
+        renderRequests(requests,employeeId);
+        renderTimesheet(attendance.filter(record=>String(property(record,'employeeId'))===String(employeeId)));
+        showStatus('Your employee dashboard is up to date.','success');
+      }catch(error){showStatus(error.message,'error');}
+      finally{stats.classList.remove('loading');}
+    }
+    function showForm(sectionId){
+      document.querySelectorAll('.form-section').forEach(section=>section.classList.add('hidden'));
+      const section=document.getElementById(sectionId);section.classList.remove('hidden');section.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.getElementById('openLeaveForm').addEventListener('click',()=>showForm('leaveFormSection'));
+    document.getElementById('openTimesheetForm').addEventListener('click',()=>showForm('timesheetFormSection'));
+    document.querySelectorAll('[data-close-form]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.closeForm).classList.add('hidden')));
+    document.getElementById('refreshButton').addEventListener('click',loadDashboard);
+    document.getElementById('leaveStartDate').value=toDate;
+    document.getElementById('leaveEndDate').value=toDate;
+    document.getElementById('attendanceDate').value=toDate;
+    document.getElementById('attendanceDate').max=toDate;
+    function updateWorkedTime(){
+      const date=document.getElementById('attendanceDate').value;
+      const start=document.getElementById('checkInTime').value;
+      const end=document.getElementById('checkOutTime').value;
+      const display=document.getElementById('workedTimeDisplay');
+      if(!date||!start||!end){display.value='Enter check-in and check-out';return;}
+      const minutes=(new Date(date+'T'+end)-new Date(date+'T'+start))/60000;
+      display.value=minutes>0?minutesToHours(minutes):'Check-out must be later';
+    }
+    ['attendanceDate','checkInTime','checkOutTime'].forEach(id=>document.getElementById(id).addEventListener('input',updateWorkedTime));
+    document.getElementById('leaveForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=document.getElementById('submitLeaveButton');const message=document.getElementById('leaveFormMessage');
+      message.className='form-message';message.textContent='';button.disabled=true;
+      try{
+        await apiPost('leave/requests',{employeeId:property(employeeProfile,'employeeId'),leaveTypeId:Number(document.getElementById('leaveType').value),startDate:document.getElementById('leaveStartDate').value,endDate:document.getElementById('leaveEndDate').value,requestedDays:Number(document.getElementById('leaveDays').value),reason:document.getElementById('leaveReason').value||null});
+        message.className='form-message success';message.textContent='Leave request submitted.';
+        await loadDashboard();
+      }catch(error){message.className='form-message error';message.textContent=error.message;}
+      finally{button.disabled=false;}
+    });
+    document.getElementById('timesheetForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=document.getElementById('submitTimesheetButton');const message=document.getElementById('timesheetFormMessage');
+      message.className='form-message';message.textContent='';button.disabled=true;
+      try{
+        const date=document.getElementById('attendanceDate').value;
+        const checkIn=new Date(date+'T'+document.getElementById('checkInTime').value);
+        const checkOut=new Date(date+'T'+document.getElementById('checkOutTime').value);
+        const workedMinutes=Math.round((checkOut-checkIn)/60000);
+        if(!Number.isFinite(workedMinutes)||workedMinutes<=0)throw new Error('Check-out time must be later than check-in time.');
+        await apiPost('attendance/records',{employeeId:property(employeeProfile,'employeeId'),attendanceDate:date,attendanceStatusId:Number(document.getElementById('attendanceStatus').value),shiftId:Number(document.getElementById('shiftId').value)||null,checkInAt:checkIn.toISOString(),checkOutAt:checkOut.toISOString(),workedMinutes,overtimeMinutes:Number(document.getElementById('overtimeMinutes').value)||0,notes:document.getElementById('attendanceNotes').value||null});
+        message.className='form-message success';message.textContent='Timesheet saved.';
+        await loadDashboard();
+      }catch(error){message.className='form-message error';message.textContent=error.message;}
+      finally{button.disabled=false;}
+    });
+    loadDashboard();
+    })();
+  </script>
+</body>
+</html>

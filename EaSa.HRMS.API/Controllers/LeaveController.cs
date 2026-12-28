@@ -69,13 +69,14 @@ public sealed class LeaveController(IRecruitmentRepository repository) : HrmsEmp
     }
 
     [HttpGet("balances")]
-    public async Task<IActionResult> GetBalances(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetBalances([FromQuery] int? employeeId, CancellationToken cancellationToken)
     {
         var context = await ResolveEmployeeContextAsync(cancellationToken);
         if (context is null) return EmployeeAccessRequired();
+        if (!context.CanManage && employeeId is not null && employeeId != context.EmployeeId) return Forbid();
         var rows = await Repository.QueryAsync(
-            "SELECT e.EmployeeId,CONCAT(e.FirstName,N' ',e.LastName) AS EmployeeName,lt.LeaveTypeId,lt.LeaveName AS LeaveTypeName,CONVERT(decimal(10,2),COALESCE(balance.AvailableDays,0)) AS AvailableDays,CONVERT(decimal(10,2),COALESCE(pending.PendingDays,0)) AS PendingDays FROM dbo.Employees e JOIN dbo.EmployeeStatuses es ON es.EmployeeStatusId=e.EmployeeStatusId AND es.StatusCode=N'ACTIVE' CROSS JOIN dbo.LeaveTypes lt OUTER APPLY (SELECT SUM(t.DaysChange) AS AvailableDays FROM dbo.LeaveBalanceTransactions t WHERE t.EmployeeId=e.EmployeeId AND t.LeaveTypeId=lt.LeaveTypeId AND t.EffectiveDate<=CONVERT(date,SYSUTCDATETIME())) balance OUTER APPLY (SELECT SUM(r.RequestedDays) AS PendingDays FROM dbo.LeaveRequests r WHERE r.EmployeeId=e.EmployeeId AND r.LeaveTypeId=lt.LeaveTypeId AND r.RequestStatus=N'PENDING') pending WHERE e.CompanyId=@CompanyId AND e.IsDeleted=0 AND lt.CompanyId=e.CompanyId AND lt.IsActive=1 AND (@CanManage=1 OR e.EmployeeId=@EmployeeId) ORDER BY e.FirstName,e.LastName,lt.LeaveName",
-            cancellationToken, ("@CompanyId", context.CompanyId), ("@EmployeeId", context.EmployeeId), ("@CanManage", context.CanManage));
+            "SELECT e.EmployeeId,CONCAT(e.FirstName,N' ',e.LastName) AS EmployeeName,lt.LeaveTypeId,lt.LeaveName AS LeaveTypeName,CONVERT(decimal(10,2),COALESCE(balance.AvailableDays,0)) AS AvailableDays,CONVERT(decimal(10,2),COALESCE(pending.PendingDays,0)) AS PendingDays FROM dbo.Employees e JOIN dbo.EmployeeStatuses es ON es.EmployeeStatusId=e.EmployeeStatusId AND es.StatusCode=N'ACTIVE' CROSS JOIN dbo.LeaveTypes lt OUTER APPLY (SELECT SUM(t.DaysChange) AS AvailableDays FROM dbo.LeaveBalanceTransactions t WHERE t.EmployeeId=e.EmployeeId AND t.LeaveTypeId=lt.LeaveTypeId AND t.EffectiveDate<=CONVERT(date,SYSUTCDATETIME())) balance OUTER APPLY (SELECT SUM(r.RequestedDays) AS PendingDays FROM dbo.LeaveRequests r WHERE r.EmployeeId=e.EmployeeId AND r.LeaveTypeId=lt.LeaveTypeId AND r.RequestStatus=N'PENDING') pending WHERE e.CompanyId=@CompanyId AND e.IsDeleted=0 AND lt.CompanyId=e.CompanyId AND lt.IsActive=1 AND (@RequestedEmployeeId IS NULL OR e.EmployeeId=@RequestedEmployeeId) AND (@CanManage=1 OR e.EmployeeId=@EmployeeId) ORDER BY e.FirstName,e.LastName,lt.LeaveName",
+            cancellationToken, ("@CompanyId", context.CompanyId), ("@EmployeeId", context.EmployeeId), ("@CanManage", context.CanManage), ("@RequestedEmployeeId", employeeId));
         return Ok(rows);
     }
 
@@ -106,13 +107,14 @@ public sealed class LeaveController(IRecruitmentRepository repository) : HrmsEmp
     }
 
     [HttpGet("requests")]
-    public async Task<IActionResult> GetRequests(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetRequests([FromQuery] int? employeeId, CancellationToken cancellationToken)
     {
         var context = await ResolveEmployeeContextAsync(cancellationToken);
         if (context is null) return EmployeeAccessRequired();
+        if (!context.CanManage && employeeId is not null && employeeId != context.EmployeeId) return Forbid();
         return Ok(await Repository.QueryAsync(
-            "SELECT r.LeaveRequestId,r.EmployeeId,CONCAT(e.FirstName,N' ',e.LastName) AS EmployeeName,r.LeaveTypeId,lt.LeaveName AS LeaveTypeName,r.StartDate,r.EndDate,r.RequestedDays,r.Reason,r.RequestStatus,r.ApprovedByEmployeeId,CONCAT(a.FirstName,N' ',a.LastName) AS ApproverName,r.DecisionAt,r.DecisionNote,r.RequestedAt FROM dbo.LeaveRequests r JOIN dbo.Employees e ON e.EmployeeId=r.EmployeeId JOIN dbo.LeaveTypes lt ON lt.LeaveTypeId=r.LeaveTypeId LEFT JOIN dbo.Employees a ON a.EmployeeId=r.ApprovedByEmployeeId WHERE e.CompanyId=@CompanyId AND (@CanManage=1 OR r.EmployeeId=@EmployeeId) ORDER BY r.RequestedAt DESC",
-            cancellationToken, ("@CompanyId", context.CompanyId), ("@EmployeeId", context.EmployeeId), ("@CanManage", context.CanManage)));
+            "SELECT r.LeaveRequestId,r.EmployeeId,CONCAT(e.FirstName,N' ',e.LastName) AS EmployeeName,r.LeaveTypeId,lt.LeaveName AS LeaveTypeName,r.StartDate,r.EndDate,r.RequestedDays,r.Reason,r.RequestStatus,r.ApprovedByEmployeeId,CONCAT(a.FirstName,N' ',a.LastName) AS ApproverName,r.DecisionAt,r.DecisionNote,r.RequestedAt FROM dbo.LeaveRequests r JOIN dbo.Employees e ON e.EmployeeId=r.EmployeeId JOIN dbo.LeaveTypes lt ON lt.LeaveTypeId=r.LeaveTypeId LEFT JOIN dbo.Employees a ON a.EmployeeId=r.ApprovedByEmployeeId WHERE e.CompanyId=@CompanyId AND (@RequestedEmployeeId IS NULL OR r.EmployeeId=@RequestedEmployeeId) AND (@CanManage=1 OR r.EmployeeId=@EmployeeId) ORDER BY r.RequestedAt DESC",
+            cancellationToken, ("@CompanyId", context.CompanyId), ("@EmployeeId", context.EmployeeId), ("@CanManage", context.CanManage), ("@RequestedEmployeeId", employeeId)));
     }
 
     [HttpPost("requests")]
