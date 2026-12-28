@@ -22,7 +22,7 @@ public sealed class AuthenticationController(
 
     [HttpPost("login")]
     [AllowAnonymous]
-    public async Task<IActionResult> Login(LoginRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> Login(AuthLoginRequest request, CancellationToken cancellationToken)
     {
         var user = await authenticationRepository.GetUserForLoginAsync(request.UserName, cancellationToken);
         if (user is null)
@@ -54,12 +54,12 @@ public sealed class AuthenticationController(
             HttpContext.Connection.RemoteIpAddress?.ToString(),
             cancellationToken);
 
-        return Ok(new LoginResponse(user.UserId, user.Name, "Bearer", tokens.AccessToken, tokens.RefreshToken, tokens.AccessExpiresAt));
+        return Ok(new AuthLoginResponse(user.UserId, user.Name, "Bearer", tokens.AccessToken, tokens.RefreshToken, tokens.AccessExpiresAt));
     }
 
     [HttpPost("refresh-token")]
     [AllowAnonymous]
-    public async Task<IActionResult> RefreshToken(RefreshTokenRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> RefreshToken(AuthRefreshTokenRequest request, CancellationToken cancellationToken)
     {
         var tokens = CreateTokenPair();
         var principal = await authenticationRepository.RotateRefreshTokenAsync(
@@ -74,7 +74,7 @@ public sealed class AuthenticationController(
             return Unauthorized(new ProblemDetails { Title = "Refresh token is invalid, expired, or revoked." });
         }
 
-        return Ok(new TokenResponse("Bearer", tokens.AccessToken, tokens.RefreshToken, tokens.AccessExpiresAt, principal.UserId, principal.SessionId));
+        return Ok(new AuthTokenResponse("Bearer", tokens.AccessToken, tokens.RefreshToken, tokens.AccessExpiresAt, principal.UserId, principal.SessionId));
     }
 
     [HttpPost("logout")]
@@ -93,7 +93,7 @@ public sealed class AuthenticationController(
 
     [HttpPost("forgot-password")]
     [AllowAnonymous]
-    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> ForgotPassword(AuthForgotPasswordRequest request, CancellationToken cancellationToken)
     {
         var smtpHost = configuration["Smtp:Host"];
         var fromAddress = configuration["Smtp:From"];
@@ -134,7 +134,7 @@ public sealed class AuthenticationController(
 
     [HttpPost("reset-password")]
     [AllowAnonymous]
-    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request, CancellationToken cancellationToken)
+    public async Task<IActionResult> ResetPassword(AuthResetPasswordRequest request, CancellationToken cancellationToken)
     {
         var passwordHash = _passwordHasher.HashPassword(new object(), request.NewPassword);
         var reset = await authenticationRepository.ResetPasswordAsync(HashToken(request.ResetToken), passwordHash, cancellationToken);
@@ -203,17 +203,17 @@ public sealed class AuthenticationController(
     private sealed record TokenPair(string AccessToken, string RefreshToken, DateTime AccessExpiresAt, DateTime RefreshExpiresAt);
 }
 
-public sealed record LoginRequest(
+public sealed record AuthLoginRequest(
     [Required, StringLength(256)] string UserName,
     [Required, StringLength(256)] string Password);
 
-public sealed record RefreshTokenRequest([Required, StringLength(200)] string RefreshToken);
-public sealed record ForgotPasswordRequest([Required, StringLength(256)] string UserName);
-public sealed record ResetPasswordRequest(
+public sealed record AuthRefreshTokenRequest([Required, StringLength(200)] string RefreshToken);
+public sealed record AuthForgotPasswordRequest([Required, StringLength(256)] string UserName);
+public sealed record AuthResetPasswordRequest(
     [Required, StringLength(200)] string ResetToken,
     [Required, MinLength(12), StringLength(256)] string NewPassword);
 
-public sealed record LoginResponse(
+public sealed record AuthLoginResponse(
     long UserId,
     string Name,
     string TokenType,
@@ -221,7 +221,7 @@ public sealed record LoginResponse(
     string RefreshToken,
     DateTime AccessTokenExpiresAt);
 
-public sealed record TokenResponse(
+public sealed record AuthTokenResponse(
     string TokenType,
     string AccessToken,
     string RefreshToken,
